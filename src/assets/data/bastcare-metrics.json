@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:08:31Z",
+  "generatedAt": "2026-12-01T06:06:00Z",
   "metrics": {
     "inputTokens": 5837376,
     "outputTokens": 865157,
@@ -9,7 +9,7 @@
     "totalTokens": 6702533
   },
   "period": {
-    "endsAt": "2026-12-01T00:08:31Z",
+    "endsAt": "2026-12-01T06:06:00Z",
     "kind": "all-time",
     "startsAt": null
   },
