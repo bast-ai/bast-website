@@ -71,3 +71,4 @@
 .manifesto-sources { font-size: var(--fs-body-sm); line-height: 1.7; }
 .manifesto-sources p { margin: 0 0 1rem; overflow-wrap: anywhere; scroll-margin-top: 2rem; }
 .manifesto-sources p:target { background: var(--line); }
+.manifesto-changelog-head { margin: 1.5rem 0 0.5rem; font-size: var(--fs-title); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--ink); }

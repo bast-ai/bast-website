@@ -74,14 +74,16 @@ Mark the revision date while retaining the original publication timestamp and
 fourth-anniversary context. A collapsed editorial-lineage note credits Bob and
 links to his unchanged, author-supplied PDF. The site keeps one current manifesto.
 
-## Part II – 26 November 2026
+## Part II – 6 December 2026
 
 At Beth’s direction, publish **The Ontological Rosetta Stone, Part II** at
 `https://www.bast.ai/manifesto/part-ii/`, reusing the opening's template. The
-text is Beth's final manuscript of 26 November 2026, converted without
-rewriting; her numbered sources stay as written and each citation links to its
-source. Six Wikimedia Commons images carry their credits and licences in their
-captions. The opening keeps one current text, gains a dated publication-history
-entry linking Part II, and updates its modified dates and sitemap `lastmod`.
-Her manuscript wording is allowlisted in the marketing-confidence check as
-author prose, not marketing copy.
+text is Beth's final v2 manuscript (December 2026), converted without
+rewriting; its ten sources are numbered by first citation and each citation
+links to its source. Six Wikimedia Commons images carry their credits and
+licences in their captions. Part II is a living essay: a version line and
+changelog close the page, and later revisions add a changelog entry. The
+opening keeps one current text, gains a dated publication-history entry
+linking Part II, and updates its modified dates and sitemap `lastmod`. Her
+manuscript wording is allowlisted in the marketing-confidence check as author
+prose, not marketing copy.

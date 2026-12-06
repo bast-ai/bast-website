@@ -1126,7 +1126,7 @@ assertIncludes(aboutHtml, "Dave Snowden", "about page Cynefin attribution");
 assertIncludes(aboutHtml, 'href="/manifesto/"', "about page manifesto link");
 assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.png", "about page manifesto artwork");
 
-// Manifesto Part II (Beth Rudden, 2026-11-26): linked from the opening's
+// Manifesto Part II (Beth Rudden, 2026-12-06): linked from the opening's
 // publication history, in the sitemap, sources anchored, images credited.
 {
   const openingHtml = await readFile(path.join(distDir, "manifesto/index.html"), "utf8");
@@ -1134,7 +1134,7 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
   assertIncludes(openingHtml, 'href="/manifesto/part-ii/"', "opening manifesto link to Part II");
   assertIncludes(sitemapXml, "/manifesto/part-ii/</loc>", "manifesto Part II sitemap route");
   assertIncludes(partTwoHtml, 'href="/manifesto/"', "Part II link to the opening");
-  for (let n = 1; n <= 39; n += 1) assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II source ${n}`);
+  for (let n = 1; n <= 10; n += 1) assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II source ${n}`);
   for (const [, n] of partTwoHtml.matchAll(/href="#source-(\d+)"/g)) {
     assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II citation target ${n}`);
   }
@@ -1142,6 +1142,11 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
     throw new Error("Part II must credit all six Wikimedia Commons images");
   }
   assertExcludes(partTwoHtml, "\u2014", "em dash in manifesto Part II");
+  assertExcludes(partTwoHtml, 'id="source-11"', "Part II has ten sources");
+  assertIncludes(partTwoHtml, 'id="changelog"', "Part II changelog");
+  assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title en dash");
+  assertIncludes(partTwoHtml, "Bast holds 5 patents", "Part II five-patent count");
+  assertExcludes(openingHtml, "\u2014", "em dash in the opening manifesto");
 }
 assertIncludes(aboutHtml, 'href="/principles.html"', "about page principles from nature link");
 assertExcludes(aboutHtml, 'id="team"', "about page has no team section");
