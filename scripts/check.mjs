@@ -1147,6 +1147,17 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
   assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title en dash");
   assertIncludes(partTwoHtml, "Bast holds 5 patents", "Part II five-patent count");
   assertExcludes(openingHtml, "\u2014", "em dash in the opening manifesto");
+  // Editorial pull quotes: aria-hidden asides that repeat Beth's exact sentences.
+  const quoteBlocks = [...partTwoHtml.matchAll(/<aside class="manifesto-pullquote"([^>]*)>([\s\S]*?)<\/aside>/g)];
+  if (quoteBlocks.length < 4) throw new Error("Part II needs at least four pull quotes");
+  const asText = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const bodyOnly = asText(partTwoHtml.replace(/<aside class="manifesto-pullquote"[\s\S]*?<\/aside>/g, ""));
+  for (const [, attrs, inner] of quoteBlocks) {
+    if (!attrs.includes('aria-hidden="true"')) throw new Error("Pull quote must be aria-hidden");
+    const q = asText(inner);
+    if (!bodyOnly.includes(q)) throw new Error(`Pull quote is not verbatim body text: ${q.slice(0, 60)}`);
+  }
+  assertIncludes(bodyOnly, "Ontologies belong to those who have done the work to have the intelligence to choose what matters to them and their business. Someone else\u2019s ontology is none of your business any more than their thoughts are.", "Part II ontologies passage, first two sentences");
 }
 assertIncludes(aboutHtml, 'href="/principles.html"', "about page principles from nature link");
 assertExcludes(aboutHtml, 'id="team"', "about page has no team section");

@@ -87,3 +87,10 @@ opening keeps one current text, gains a dated publication-history entry
 linking Part II, and updates its modified dates and sitemap `lastmod`. Her
 manuscript wording is allowlisted in the marketing-confidence check as author
 prose, not marketing copy.
+
+Editorial layout (6 December 2026): layout only, no wording changes. Pull quotes are
+`<aside class="manifesto-pullquote" aria-hidden="true">` blocks placed after the
+paragraph they quote, repeating Beth's exact sentences; the check fails if one is
+not verbatim body text. To add one, paste a new aside after its paragraph.
+Living people named in the body carry an invisible `data-person` hook so vetted
+profile links can be added without touching the prose.

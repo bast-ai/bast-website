@@ -421,7 +421,7 @@
   },
   {
     "file": "manifesto/part-ii/index.html",
-    "phrase": " build it comes down to two rights. The first is the right not to be inferred: a mode",
+    "phrase": " build it comes down to two rights. The first is the right not to be inferred : a mod",
     "reason": "Manifesto Part II: Beth Rudden’s manuscript prose and sources, verbatim. Author’s essay, not marketing copy."
   },
   {
@@ -466,7 +466,12 @@
   },
   {
     "file": "manifesto/part-ii/index.html",
-    "phrase": "ou use. It’s a neat definition, and I’m still actively working on it. Complexity Dema",
+    "phrase": "ou use. It’s a neat definition, and I’m still actively working on it. A catalog is a ",
+    "reason": "Manifesto Part II: Beth Rudden’s manuscript prose and sources, verbatim. Author’s essay, not marketing copy."
+  },
+  {
+    "file": "manifesto/part-ii/index.html",
+    "phrase": "ing ontology is a record of what we are still learning. Complexity Demands Structure ",
     "reason": "Manifesto Part II: Beth Rudden’s manuscript prose and sources, verbatim. Author’s essay, not marketing copy."
   },
   {
