@@ -62,3 +62,126 @@
 @media print {
   .manifesto-art-toggle { display: none; }
 }
+
+/* Part II: in-text figures, citations, and sources. */
+.manifesto-text .manifesto-figure { margin: 2.5rem 0; }
+.manifesto-figure-portrait img { max-width: 520px; margin-inline: auto; }
+.manifesto-art figcaption a { color: var(--accent-text); }
+.manifesto-cite { white-space: nowrap; }
+.manifesto-sources { font-size: var(--fs-body-sm); line-height: 1.7; }
+.manifesto-sources p { margin: 0 0 1rem; overflow-wrap: anywhere; scroll-margin-top: 2rem; }
+.manifesto-sources p:target { background: var(--line); }
+.manifesto-changelog-head { margin: 1.5rem 0 0.5rem; font-size: var(--fs-title); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--ink); }
+
+/* ==== Part II editorial design (Dec 2026). Layout only. Bast tokens: Estedad,
+   accent #0090cc (deep #075985 for text), 16px radius, 4px spacing grid.
+   Readers 70+: body 19-21px, near-black ink, nothing light or thin. ==== */
+.manifesto-part-two {
+  --mp-blue: #0090cc;
+  --mp-blue-deep: #075985;
+  --mp-measure: 46rem;
+  --mp-wide: 960px;
+}
+.manifesto-part-two .manifesto { width: min(100% - 48px, var(--mp-wide)); padding-top: clamp(2.5rem, 6vw, 5rem); }
+.manifesto-part-two .manifesto-text a, .manifesto-part-two .manifesto-head a,
+.manifesto-part-two .manifesto-edition a { color: var(--mp-blue-deep); text-decoration-thickness: 1px; }
+
+/* Hero */
+.manifesto-part-two .manifesto-head { max-width: 56rem; margin: 0 auto clamp(3rem, 7vw, 5.5rem); }
+.manifesto-part-two .manifesto-head .eyebrow { color: var(--mp-blue-deep); font-weight: var(--fw-semibold); letter-spacing: 0.14em; text-transform: uppercase; }
+.manifesto-part-two .manifesto-head h1 {
+  margin: 1rem 0 1.5rem; font-size: clamp(3rem, 1.4rem + 6.4vw, 6rem);
+  font-weight: var(--fw-semibold); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; color: var(--ink);
+}
+.manifesto-dek {
+  margin: 0 0 2rem; padding-left: 1.25rem; border-left: 6px solid var(--mp-blue);
+  max-width: 30ch; font-size: clamp(1.6rem, 1.1rem + 1.9vw, 2.4rem); font-weight: var(--fw-medium);
+  line-height: 1.25; letter-spacing: -0.015em; color: var(--mp-blue-deep);
+}
+.manifesto-meta { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.manifesto-meta p { margin: 0 0 0.35rem; color: var(--ink); font-size: var(--fs-body); }
+.manifesto-meta .manifesto-subtitle { font-weight: var(--fw-semibold); margin-bottom: 0.35rem; }
+
+/* Reading column */
+.manifesto-part-two .manifesto-text { font-size: clamp(1.1875rem, 0.9rem + 0.7vw, 1.3125rem); line-height: 1.72; color: var(--ink); }
+.manifesto-part-two .manifesto-text > * { max-width: var(--mp-measure); margin-left: auto; margin-right: auto; }
+.manifesto-part-two .manifesto-text p { margin-bottom: 1.35em; }
+.manifesto-part-two .manifesto-text strong { font-weight: var(--fw-semibold); }
+.manifesto-part-two .manifesto-text code, .manifesto-part-two .manifesto-edition code {
+  font-family: var(--font-mono); font-size: 0.9em; color: var(--mp-blue-deep); background: rgba(0, 144, 204, 0.1); padding: 0.05em 0.35em; border-radius: 8px;
+}
+
+/* Lead paragraph with drop cap */
+.manifesto-lead { font-size: clamp(1.45rem, 1rem + 1.7vw, 1.95rem); line-height: 1.5; font-weight: var(--fw-medium); }
+.manifesto-lead::first-letter {
+  float: left; font-size: 3.7em; line-height: 0.82; padding: 0.06em 0.1em 0 0;
+  font-weight: var(--fw-semibold); color: #0078a8;
+}
+.manifesto-part-two .manifesto-text p.manifesto-beat { font-size: 1.2em; font-weight: var(--fw-medium); line-height: 1.45; margin-top: 2rem; }
+.manifesto-part-two .manifesto-text p.manifesto-question { font-size: 1.35em; font-weight: var(--fw-medium); line-height: 1.45; color: var(--mp-blue-deep); margin: 1.75rem auto 2rem; }
+.manifesto-part-two .manifesto-text p.manifesto-closing {
+  margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 1.75rem; border-top: 5px solid var(--mp-blue);
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.2rem); font-weight: var(--fw-semibold); line-height: 1.3; letter-spacing: -0.015em; color: var(--mp-blue-deep);
+}
+.manifesto-dialogue { margin-top: 0.5rem; margin-bottom: 1.5rem; padding-left: 1.25rem; border-left: 3px solid var(--mp-blue); }
+.manifesto-dialogue p { margin-bottom: 0.75em; }
+.manifesto-dialogue p:last-child { margin-bottom: 0; }
+
+/* Section headings and ornament */
+.manifesto-part-two .manifesto-text h2 {
+  margin-top: clamp(4.5rem, 10vw, 7rem); margin-bottom: 1.5rem;
+  font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.4rem); font-weight: var(--fw-semibold); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; color: var(--ink);
+}
+.manifesto-part-two .manifesto-text h2::before {
+  content: ""; display: block; width: 3.5rem; height: 5px; margin-bottom: 1.25rem; border-radius: 3px; background: var(--grad);
+}
+
+/* Lists (only where Beth's sentences already form a list) */
+.manifesto-list { margin-top: 0; margin-bottom: 1.5em; padding-left: 1.4em; list-style: disc; }
+.manifesto-list li { margin-bottom: 0.7em; padding-left: 0.25em; }
+.manifesto-list li::marker { color: var(--mp-blue); }
+.manifesto-list-lead { font-weight: var(--fw-semibold); color: var(--mp-blue-deep); }
+.manifesto-questions { font-size: 1.12em; font-weight: var(--fw-medium); }
+
+/* Pull quotes. To add one: copy an aside after the paragraph it quotes and paste her exact sentence. */
+.manifesto-pullquote {
+  position: relative; box-sizing: border-box; width: min(100%, 52rem); margin: clamp(3rem, 6vw, 4.5rem) auto;
+  padding: 0.25rem 0 0.25rem clamp(1.25rem, 3vw, 2.25rem); border-left: 6px solid var(--mp-blue);
+}
+.manifesto-pullquote::before {
+  content: "\201C"; display: block; height: 3.4rem; margin-left: -0.05em;
+  font-size: 8rem; line-height: 0.85; font-weight: var(--fw-semibold); color: var(--mp-blue);
+}
+.manifesto-part-two .manifesto-text .manifesto-pullquote p {
+  margin: 0; font-size: clamp(1.65rem, 1.1rem + 2.1vw, 2.6rem); font-weight: var(--fw-semibold);
+  line-height: 1.26; letter-spacing: -0.02em; color: var(--mp-blue-deep);
+}
+.manifesto-part-two .manifesto-text > .manifesto-pullquote { max-width: 52rem; }
+
+/* Images break out of the text column */
+.manifesto-part-two .manifesto-text > .manifesto-figure { max-width: var(--mp-wide); margin: clamp(3rem, 6vw, 4.5rem) auto; }
+.manifesto-part-two .manifesto-figure img { max-width: none; width: 100%; margin: 0; border-radius: var(--radius); }
+.manifesto-part-two .manifesto-figure figcaption { margin-top: 0.9rem; font-size: 1.125rem; line-height: 1.6; color: var(--ink); max-width: var(--mp-measure); }
+.manifesto-part-two .manifesto-figure figcaption a { color: var(--mp-blue-deep); }
+.manifesto-part-two .manifesto-figure-portrait {
+  display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); gap: 0 clamp(1.5rem, 3vw, 2.5rem); align-items: end;
+}
+.manifesto-part-two .manifesto-figure-portrait figcaption { margin: 0; padding-bottom: 0.25rem; }
+
+/* Sources and changelog */
+.manifesto-part-two .manifesto-sources { font-size: 1.125rem; line-height: 1.65; color: var(--ink); }
+.manifesto-part-two .manifesto-edition { max-width: var(--mp-measure); margin-left: auto; margin-right: auto; color: var(--ink); font-size: 1.125rem; }
+.manifesto-part-two .manifesto-note { max-width: var(--mp-measure); margin-left: auto; margin-right: auto; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .manifesto-part-two .manifesto-figure-portrait { grid-template-columns: minmax(0, 1fr); gap: 0.9rem 0; }
+  .manifesto-part-two .manifesto-figure-portrait figcaption { margin-top: 0; }
+  /* pull quotes run edge to edge on phones */
+  .manifesto-part-two .manifesto-text > .manifesto-pullquote {
+    width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: 1.25rem; padding-right: 1.25rem;
+  }
+}
+@media print {
+  .manifesto-pullquote { break-inside: avoid; }
+}
+.manifesto-person { text-decoration-thickness: 1px; }

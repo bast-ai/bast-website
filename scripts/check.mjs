@@ -13,6 +13,14 @@ const requiredFiles = [
   "assets/manifesto/data-belonging-periwinkle-organic.png",
   "assets/manifesto/data-belonging-periwinkle-organic.gif",
   "assets/manifesto/robert-w-beth-manifesto-retold.pdf",
+  "manifesto/part-ii/index.html",
+  "assets/manifesto/part-ii/rosetta-stone.jpg",
+  "assets/manifesto/part-ii/rosetta-stone-share.jpg",
+  "assets/manifesto/part-ii/gripsholm-lion.jpg",
+  "assets/manifesto/part-ii/leibniz-unicorn.png",
+  "assets/manifesto/part-ii/grace-hopper.jpg",
+  "assets/manifesto/part-ii/eniac-jennings-bilas.jpg",
+  "assets/manifesto/part-ii/san-clemente-mithraeum.jpg",
   "404.html",
   "privacy.html",
   "robots.txt",
@@ -1117,6 +1125,40 @@ assertIncludes(aboutHtml, "https://cynefin.io/wiki/Principles_for_managing_knowl
 assertIncludes(aboutHtml, "Dave Snowden", "about page Cynefin attribution");
 assertIncludes(aboutHtml, 'href="/manifesto/"', "about page manifesto link");
 assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.png", "about page manifesto artwork");
+
+// Manifesto Part II (Beth Rudden, 2026-12-06): linked from the opening's
+// publication history, in the sitemap, sources anchored, images credited.
+{
+  const openingHtml = await readFile(path.join(distDir, "manifesto/index.html"), "utf8");
+  const partTwoHtml = await readFile(path.join(distDir, "manifesto/part-ii/index.html"), "utf8");
+  assertIncludes(openingHtml, 'href="/manifesto/part-ii/"', "opening manifesto link to Part II");
+  assertIncludes(sitemapXml, "/manifesto/part-ii/</loc>", "manifesto Part II sitemap route");
+  assertIncludes(partTwoHtml, 'href="/manifesto/"', "Part II link to the opening");
+  for (let n = 1; n <= 10; n += 1) assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II source ${n}`);
+  for (const [, n] of partTwoHtml.matchAll(/href="#source-(\d+)"/g)) {
+    assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II citation target ${n}`);
+  }
+  if ((partTwoHtml.match(/via <a href="https:\/\/commons\.wikimedia\.org\//g) || []).length !== 6) {
+    throw new Error("Part II must credit all six Wikimedia Commons images");
+  }
+  assertExcludes(partTwoHtml, "\u2014", "em dash in manifesto Part II");
+  assertExcludes(partTwoHtml, 'id="source-11"', "Part II has ten sources");
+  assertIncludes(partTwoHtml, 'id="changelog"', "Part II changelog");
+  assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title en dash");
+  assertIncludes(partTwoHtml, "Bast holds 5 patents", "Part II five-patent count");
+  assertExcludes(openingHtml, "\u2014", "em dash in the opening manifesto");
+  // Editorial pull quotes: aria-hidden asides that repeat Beth's exact sentences.
+  const quoteBlocks = [...partTwoHtml.matchAll(/<aside class="manifesto-pullquote"([^>]*)>([\s\S]*?)<\/aside>/g)];
+  if (quoteBlocks.length < 4) throw new Error("Part II needs at least four pull quotes");
+  const asText = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const bodyOnly = asText(partTwoHtml.replace(/<aside class="manifesto-pullquote"[\s\S]*?<\/aside>/g, ""));
+  for (const [, attrs, inner] of quoteBlocks) {
+    if (!attrs.includes('aria-hidden="true"')) throw new Error("Pull quote must be aria-hidden");
+    const q = asText(inner);
+    if (!bodyOnly.includes(q)) throw new Error(`Pull quote is not verbatim body text: ${q.slice(0, 60)}`);
+  }
+  assertIncludes(bodyOnly, "Ontologies belong to those who have done the work to have the intelligence to choose what matters to them and their business. Someone else\u2019s ontology is none of your business any more than their thoughts are.", "Part II ontologies passage, first two sentences");
+}
 assertIncludes(aboutHtml, 'href="/principles.html"', "about page principles from nature link");
 assertExcludes(aboutHtml, 'id="team"', "about page has no team section");
 assertExcludes(aboutHtml, "Thanh Lam", "about page does not feature the team");
@@ -1238,7 +1280,10 @@ for (const file of files) {
   // BastCare carousel position, not a patent claim.
   const patentExt = path.extname(file).toLowerCase();
   if ([".html", ".js", ".css", ".xml", ".txt", ".json", ".pdf", ".md"].includes(patentExt)) {
-    const patentText = (await readFile(file)).toString("latin1").replaceAll("Review 2 of 5", "Review");
+    // Manifesto Part II quotes Beth's own sentence about the earlier IBM and
+    // Kyndryl patents; the Bast count rule applies to Bast, Inc. patents.
+    const patentText = (await readFile(file)).toString("latin1").replaceAll("Review 2 of 5", "Review")
+      .replaceAll("more than a dozen patents granted at IBM and Kyndryl", "");
     if (patentText.includes("2 of 5")) {
       throw new Error(`Unexpected "2 of 5" in ${path.relative(root, file)}`);
     }
