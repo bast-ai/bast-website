@@ -140,6 +140,7 @@
             const leadParams = {
               method: "contact_form",
               form_id: "contact",
+              lead_type: "contact",
               page_path: window.location.pathname
             };
             window.bastTrack("generate_lead", leadParams);

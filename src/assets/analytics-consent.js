@@ -102,6 +102,17 @@
         });
       }
 
+      const leadType = link.getAttribute("data-lead-type");
+      if (leadType) {
+        window.bastTrack("book_call_click", {
+          lead_type: leadType,
+          placement: link.getAttribute("data-lead-placement") || undefined,
+          link_domain: url.hostname,
+          page_path: window.location.pathname,
+          transport_type: "beacon"
+        });
+      }
+
       if (url.protocol === "mailto:") {
         window.bastTrack("mailto_click", eventBase);
       }

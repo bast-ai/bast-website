@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "title": "Bast AI evidence library",
   "status": "draft",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-09",
   "refresh": "weekly",
-  "source": "Copied verbatim from the Bast research canvas 'Bast AI evidence library: explainability, caregiving, who pays' (checked and updated October 28, 2026), including its study type and sample size fields. Internal usage notes and internal planning sections are intentionally not in this public repo. Five entries added November 3, 2026 with Beth Rudden's approval: A23, A24, A25, A26 and C9. Two entries added November 4, 2026 with Beth Rudden's approval: A27 and A28. Four entries added November 6, 2026 with Beth Rudden's approval: A29, A30, A31 and B14. Six entries added November 10, 2026 with Beth Rudden's approval: A32, A33, A34, A35, A36 and B15. Eleven entries added November 15, 2026 with Beth Rudden's approval: A37, A38, A39, A40, A41, A42, B16, B17, B18, B19 and B20. B12 removed November 15, 2026 with Beth Rudden's approval because the paper was retracted. Five entries added November 24, 2026: A43, A44, A45, C10 and C11.",
+  "source": "Copied verbatim from the Bast research canvas 'Bast AI evidence library: explainability, caregiving, who pays' (checked and updated October 28, 2026), including its study type and sample size fields. Internal usage notes and internal planning sections are intentionally not in this public repo. Five entries added November 3, 2026 with Beth Rudden's approval: A23, A24, A25, A26 and C9. Two entries added November 4, 2026 with Beth Rudden's approval: A27 and A28. Four entries added November 6, 2026 with Beth Rudden's approval: A29, A30, A31 and B14. Six entries added November 10, 2026 with Beth Rudden's approval: A32, A33, A34, A35, A36 and B15. Eleven entries added November 15, 2026 with Beth Rudden's approval: A37, A38, A39, A40, A41, A42, B16, B17, B18, B19 and B20. B12 removed November 15, 2026 with Beth Rudden's approval because the paper was retracted. Five entries added November 24, 2026: A43, A44, A45, C10 and C11. Eight entries added December 1, 2026: A46, A47, A48, A49, A50, A51, B21 and B22. One entry added December 9, 2026: A52.",
   "theses": {
     "A": {
       "short": "Explainability",
@@ -908,6 +908,23 @@
       "url": "https://doi.org/10.1038/s41746-026-03514-4",
       "published": "2026-11-30",
       "whyItMatters": "With the AI's intermediate evidence in view, radiologists agreed more and less-experienced readers gained most – the case for AI that shows its work."
+    },
+    {
+      "id": "A52",
+      "thesis": "A",
+      "title": "A universal log shows how medical AI performs in the field",
+      "finding": "MedLog is a protocol that creates a record each time a medical AI model interacts with a person, another algorithm, or an automated workflow. Each record holds nine core fields: header, model, user, target, inputs, artifacts, outputs, outcomes, and feedback. In four deployments in the US, Switzerland, and Vietnam, the records captured model behavior, workflow interactions, and downstream outcomes. They showed AI performance degradation during severe weather events in patient attendance prediction, and increased laboratory testing after ICU deterioration alerts.",
+      "source": "Noori et al., Nature",
+      "year": 2026,
+      "designAndSize": "Event-level logging protocol for medical AI, applied in four deployments: ICU deterioration prediction, tetanus progression monitoring from wearable signals, automated sepsis quality reporting, and patient attendance prediction",
+      "studyType": "Deployment study",
+      "sampleSize": "4 deployments; 3 countries",
+      "strength": "Moderate",
+      "direction": "Supports",
+      "caveats": "Describes a logging standard and four deployments, not a trial of patient outcomes.",
+      "url": "https://doi.org/10.1038/s41586-026-11510-7",
+      "published": "2026-12-08",
+      "whyItMatters": "A record of every AI interaction – how, when, by whom, and for whom – lets care teams see how a model performs in the field, beyond the lab."
     },
     {
       "id": "B1",

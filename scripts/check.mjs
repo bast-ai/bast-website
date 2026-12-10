@@ -663,6 +663,8 @@ assertExcludes(siteJs, 'function handlePdfDownloads()', "duplicate PDF click han
 assertIncludes(analyticsConsentJs, 'resource: link.getAttribute("data-resource") || undefined', "PDF resource tracking");
 assertIncludes(analyticsConsentJs, 'window.bastTrack("app_store_click"', "App Store conversion tracking");
 assertExcludes(analyticsConsentJs, 'window.bastTrack("generate_lead"', "unconfirmed email lead tracking");
+assertIncludes(analyticsConsentJs, 'window.bastTrack("book_call_click"', "founding partner booking click tracking");
+assertIncludes(siteJs, 'lead_type: "contact"', "contact lead type on confirmed leads");
 assertIncludes(appleAssociation, "N9WW75Q3VS.ai.bast.careloop", "BastCare App ID association");
 assertIncludes(appleAssociation, '"/careteam/invite"', "CareTeam invitation path");
 assertIncludes(careteamInvite, 'href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433"', "BastCare installation link");
@@ -1431,11 +1433,12 @@ assertExcludes(notFoundHtml, 'href="assets/', "relative 404 asset link");
 assertExcludes(notFoundHtml, 'src="assets/', "relative 404 asset script");
 const pilotBookHref = 'href="https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled"';
 assertIncludes(pilotHtml, '<section id="book" class="pilot-hero"', "pilot #book hero anchor");
-const pilotHeroCta = pilotHtml.indexOf(`<a class="pilot-cta" ${pilotBookHref}>Book a 30-minute call</a>`);
+const pilotHeroCta = pilotHtml.indexOf(`<a class="pilot-cta" ${pilotBookHref} data-lead-type="founding_partner" data-lead-placement="pilot-hero">Book a 30-minute call</a>`);
 if (pilotHeroCta < pilotHtml.indexOf('id="book"') || pilotHeroCta > pilotHtml.indexOf("pilot-photo")) {
   throw new Error("pilot booking CTA must sit in the #book hero, before the photo");
 }
 if (pilotHtml.split(pilotBookHref).length - 1 < 2) throw new Error("pilot page needs a repeated booking CTA");
+if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");
 assertIncludes(pilotHtml, `href="${bastcareEventUrl}"`, "pilot App Store link");
 assertExcludes(pilotHtml, 'href="/assets/bastcare-pilot-one-pager.pdf"', "pilot page does not feature the one-pager");
 assertIncludes(pilotHtml, 'alt="Beth Rudden with her sister"', "pilot photo alt text");
@@ -1512,9 +1515,9 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
   }
   assertIncludes(evidenceHtml, '<meta name="referrer" content="no-referrer">', "evidence referrer policy");
   assertIncludes(evidenceHtml, `<link rel="canonical" href="${evidenceSiteUrl}/evidence/">`, "evidence canonical URL");
-  assertIncludes(evidenceHtml, '<time datetime="2026-12-01">December 1, 2026</time>', "evidence last-updated date");
-  assertIncludes(evidenceHtml, '<span data-evidence-count>83</span> studies', "evidence header study count");
-  assertIncludes(evidenceHtml, 'All <span data-evidence-count>83</span> studies', "evidence library study count");
+  assertIncludes(evidenceHtml, '<time datetime="2026-12-09">December 9, 2026</time>', "evidence last-updated date");
+  assertIncludes(evidenceHtml, '<span data-evidence-count>84</span> studies', "evidence header study count");
+  assertIncludes(evidenceHtml, 'All <span data-evidence-count>84</span> studies', "evidence library study count");
   assertIncludes(evidenceHtml, "Updated when we add studies", "evidence updates when studies are added");
   assertExcludes(evidenceHtml, "weekly", "evidence page does not claim a weekly refresh");
   assertIncludes(evidenceHtml, "preliminary vendor report", "Kansas pilot vendor-report label");
@@ -1576,22 +1579,22 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
   {
     const libraryFile = path.join(distDir, "assets/data/library.json");
     const libraryBytes = await readFile(libraryFile);
-    if (libraryBytes.length !== 91356) {
-      throw new Error(`library.json must be 91356 bytes, found ${libraryBytes.length}`);
+    if (libraryBytes.length !== 93023) {
+      throw new Error(`library.json must be 93023 bytes, found ${libraryBytes.length}`);
     }
     const librarySha = createHash("sha256").update(libraryBytes).digest("hex");
-    if (librarySha !== "5480835057b17a2ccb43662737a491889566fc2fa65086c942a16f56d8b6825b") {
+    if (librarySha !== "37b238f05b7f5b1c75374c7ecd50e433c702148d444f5c5eaebc5c2d67acb51c") {
       throw new Error(`library.json sha256 mismatch: ${librarySha}`);
     }
     const libraryJson = JSON.parse(libraryBytes.toString("utf8"));
-    if (!Array.isArray(libraryJson.studies) || libraryJson.studies.length !== 83) {
-      throw new Error("library.json must contain 83 studies");
+    if (!Array.isArray(libraryJson.studies) || libraryJson.studies.length !== 84) {
+      throw new Error("library.json must contain 84 studies");
     }
     if (libraryJson.studies.some((study) => study && study.id === "B12")) {
       throw new Error("retracted study B12 is still in the library");
     }
-    if (libraryJson.lastUpdated !== "2026-12-01") {
-      throw new Error(`library.json lastUpdated must be 2026-12-01, found ${libraryJson.lastUpdated}`);
+    if (libraryJson.lastUpdated !== "2026-12-09") {
+      throw new Error(`library.json lastUpdated must be 2026-12-09, found ${libraryJson.lastUpdated}`);
     }
   }
   const evidenceUrls = evidenceJs.match(/https?:\/\/[^\s"'`)]+/g) || [];
