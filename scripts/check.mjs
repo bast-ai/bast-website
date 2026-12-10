@@ -663,6 +663,8 @@ assertExcludes(siteJs, 'function handlePdfDownloads()', "duplicate PDF click han
 assertIncludes(analyticsConsentJs, 'resource: link.getAttribute("data-resource") || undefined', "PDF resource tracking");
 assertIncludes(analyticsConsentJs, 'window.bastTrack("app_store_click"', "App Store conversion tracking");
 assertExcludes(analyticsConsentJs, 'window.bastTrack("generate_lead"', "unconfirmed email lead tracking");
+assertIncludes(analyticsConsentJs, 'window.bastTrack("book_call_click"', "founding partner booking click tracking");
+assertIncludes(siteJs, 'lead_type: "contact"', "contact lead type on confirmed leads");
 assertIncludes(appleAssociation, "N9WW75Q3VS.ai.bast.careloop", "BastCare App ID association");
 assertIncludes(appleAssociation, '"/careteam/invite"', "CareTeam invitation path");
 assertIncludes(careteamInvite, 'href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433"', "BastCare installation link");
@@ -1431,11 +1433,12 @@ assertExcludes(notFoundHtml, 'href="assets/', "relative 404 asset link");
 assertExcludes(notFoundHtml, 'src="assets/', "relative 404 asset script");
 const pilotBookHref = 'href="https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled"';
 assertIncludes(pilotHtml, '<section id="book" class="pilot-hero"', "pilot #book hero anchor");
-const pilotHeroCta = pilotHtml.indexOf(`<a class="pilot-cta" ${pilotBookHref}>Book a 30-minute call</a>`);
+const pilotHeroCta = pilotHtml.indexOf(`<a class="pilot-cta" ${pilotBookHref} data-lead-type="founding_partner" data-lead-placement="pilot-hero">Book a 30-minute call</a>`);
 if (pilotHeroCta < pilotHtml.indexOf('id="book"') || pilotHeroCta > pilotHtml.indexOf("pilot-photo")) {
   throw new Error("pilot booking CTA must sit in the #book hero, before the photo");
 }
 if (pilotHtml.split(pilotBookHref).length - 1 < 2) throw new Error("pilot page needs a repeated booking CTA");
+if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");
 assertIncludes(pilotHtml, `href="${bastcareEventUrl}"`, "pilot App Store link");
 assertExcludes(pilotHtml, 'href="/assets/bastcare-pilot-one-pager.pdf"', "pilot page does not feature the one-pager");
 assertIncludes(pilotHtml, 'alt="Beth Rudden with her sister"', "pilot photo alt text");
