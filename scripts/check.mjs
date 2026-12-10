@@ -663,6 +663,9 @@ assertExcludes(siteJs, 'function handlePdfDownloads()', "duplicate PDF click han
 assertIncludes(analyticsConsentJs, 'resource: link.getAttribute("data-resource") || undefined', "PDF resource tracking");
 assertIncludes(analyticsConsentJs, 'window.bastTrack("app_store_click"', "App Store conversion tracking");
 assertExcludes(analyticsConsentJs, 'window.bastTrack("generate_lead"', "unconfirmed email lead tracking");
+assertIncludes(analyticsConsentJs, 'link_domain: isMailto ? "mailto"', "outbound and mailto events send the domain only");
+assertExcludes(analyticsConsentJs, "link_url: link.href", "full link URLs stay out of analytics events");
+assertIncludes(analyticsConsentJs, 'data-lead-type', "lead_type from link attributes");
 assertIncludes(analyticsConsentJs, 'window.bastTrack("book_call_click"', "founding partner booking click tracking");
 assertIncludes(siteJs, 'lead_type: "contact"', "contact lead type on confirmed leads");
 assertIncludes(appleAssociation, "N9WW75Q3VS.ai.bast.careloop", "BastCare App ID association");
@@ -1438,6 +1441,9 @@ if (pilotHeroCta < pilotHtml.indexOf('id="book"') || pilotHeroCta > pilotHtml.in
   throw new Error("pilot booking CTA must sit in the #book hero, before the photo");
 }
 if (pilotHtml.split(pilotBookHref).length - 1 < 2) throw new Error("pilot page needs a repeated booking CTA");
+assertIncludes(bastcareHome, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="bastcare-page">See a demo on your own data</a>`, "BastCare page demo CTA");
+assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-next-step"`, "homepage demo CTA");
+assertIncludes(privacyHtml, "The evidence library uses the same consent-based analytics as the rest of the site.", "privacy page evidence analytics line");
 if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");
 assertIncludes(pilotHtml, `href="${bastcareEventUrl}"`, "pilot App Store link");
 assertExcludes(pilotHtml, 'href="/assets/bastcare-pilot-one-pager.pdf"', "pilot page does not feature the one-pager");
@@ -1630,10 +1636,23 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
     for (const link of links) assertIncludes(evidenceHtml, `href="${link}"`, `${id} preview source link`);
   }
   for (const [contents, label] of [[evidenceHtml, "evidence page"], [evidenceJs, "evidence script"]]) {
-    for (const banned of ["analytics-consent", "googletagmanager", "gtag(", "bastTrack", "document.cookie", "localStorage", "sessionStorage", "sendBeacon", "formspree", "hubspot", "mailchimp", "XMLHttpRequest"]) {
+    // Policy (Beth, Dec 10, 2026): the evidence library uses the site's consent flow. Nothing loads
+    // Google before consent, so the page and script never load or call Google directly.
+    for (const banned of ["googletagmanager", "gtag(", "document.cookie", "localStorage", "sessionStorage", "sendBeacon", "formspree", "hubspot", "mailchimp", "XMLHttpRequest"]) {
       assertExcludes(contents, banned, `tracking or storage on ${label}: ${banned}`);
     }
   }
+  assertIncludes(evidenceHtml, 'src="/assets/analytics-consent.js?v=', "evidence page loads the consent-gated analytics script");
+  assertIncludes(evidenceJs, 'window.bastTrack("generate_lead"', "evidence sign-up lead tracking");
+  assertIncludes(evidenceJs, 'lead_type: "evidence_signup"', "evidence sign-up lead type");
+  {
+    const signupBody = evidenceJs.slice(evidenceJs.indexOf('apiFetch("/signup"'));
+    const trackAt = signupBody.indexOf('window.bastTrack("generate_lead"');
+    const okAt = signupBody.indexOf("if (!response.ok)");
+    if (trackAt < 0 || okAt < 0 || trackAt < okAt) throw new Error("evidence sign-up lead must fire only after a confirmed successful response");
+  }
+  assertIncludes(analyticsConsentJs, "!hasAnalyticsConsent()", "analytics load waits for consent");
+  assertExcludes(evidenceHtml.replace(/<script>window\.BAST_GA[^<]*<\/script>/, ""), "G-", "no hard-coded measurement id on the evidence page");
   const evidenceCopy = `${evidenceHtml}\n${evidenceJs}\n${evidenceCss}`;
   for (const banned of [/\bfree (iPhone )?app\b/i, /Craig/i, /acquir/i, /Van Westendorp/i, /Gabor-Granger/i, /How Beth can use/i, /40% higher quality/i, /43% vs 17%/]) {
     if (banned.test(evidenceCopy)) throw new Error(`evidence library contains banned wording: ${banned}`);
