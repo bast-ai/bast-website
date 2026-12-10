@@ -74,9 +74,13 @@
 
       const href = link.getAttribute("href") || "";
       const url = new URL(href, window.location.href);
+      const external = Boolean(url.hostname) && url.hostname !== window.location.hostname;
+      const isMailto = url.protocol === "mailto:";
+      // Outbound and mailto links send the domain only, so an address inside a URL never reaches GA.
       const eventBase = {
-        link_text: (link.innerText || link.getAttribute("aria-label") || "").trim(),
-        link_url: link.href,
+        link_text: isMailto ? undefined : (link.innerText || link.getAttribute("aria-label") || "").trim(),
+        link_domain: isMailto ? "mailto" : (url.hostname || undefined),
+        link_url: external || isMailto ? undefined : url.pathname,
         page_path: window.location.pathname,
         transport_type: "beacon"
       };
@@ -113,11 +117,11 @@
         });
       }
 
-      if (url.protocol === "mailto:") {
+      if (isMailto) {
         window.bastTrack("mailto_click", eventBase);
       }
 
-      if (url.hostname && url.hostname !== window.location.hostname) {
+      if (external) {
         window.bastTrack("outbound_click", eventBase);
       }
     });

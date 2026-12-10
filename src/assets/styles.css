@@ -6092,6 +6092,19 @@ h1 span {
   padding-top: 1.75rem;
 }
 
+.home-next-card .home-next-demo {
+  padding-top: 1rem;
+}
+
+.home-next-demo .card-link {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.bastcare-demo-cta {
+  margin-top: var(--bast-space-6);
+}
+
 @media (max-width: 860px) {
   .home-next-grid {
     grid-template-columns: 1fr;
