@@ -91,6 +91,8 @@ const requiredFiles = [
   "frames/claim-level-source-grounding/index.html",
   "frames/zero-tolerance-ai-output-architecture/index.html",
   "evidence/index.html",
+  "market/index.html",
+  "assets/market.css",
   "assets/evidence.css",
   "assets/evidence.js",
   "assets/data/library.json",
@@ -1443,6 +1445,25 @@ if (pilotHeroCta < pilotHtml.indexOf('id="book"') || pilotHeroCta > pilotHtml.in
 if (pilotHtml.split(pilotBookHref).length - 1 < 2) throw new Error("pilot page needs a repeated booking CTA");
 assertIncludes(bastcareHome, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="bastcare-page">See a demo on your own data</a>`, "BastCare page demo CTA");
 assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-next-step"`, "homepage demo CTA");
+// Ontology market section (Dec 11, 2026): homepage block, /market/ list, tracked CTAs, sitemap.
+{
+  const marketHtml = await readFile(path.join(distDir, "market/index.html"), "utf8");
+  assertIncludes(indexHtml, 'data-market-block', "homepage ontology market block");
+  assertIncludes(indexHtml, 'href="/market/"', "homepage link to the full market list");
+  assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-market"`, "homepage market demo CTA");
+  assertIncludes(marketHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="market-page"`, "market page demo CTA");
+  assertIncludes(marketHtml, "Free to try right now", "market page try CTA");
+  assertIncludes(sitemapXml, "/market/</loc>", "market sitemap route");
+  const marketEntries = marketHtml.match(/<li class="card market-entry"/g) || [];
+  if (marketEntries.length !== 45) throw new Error(`market page lists ${marketEntries.length} entries, expected 44 companies and 1 standard`);
+  for (const entryHtml of marketHtml.split('<li class="card market-entry"').slice(1)) {
+    if (!/href="https?:\/\/[^"]+" target="_blank" rel="noopener">Source/.test(entryHtml.split("</li>")[0])) throw new Error("every market entry needs a source link");
+  }
+  const roundCells = [...marketHtml.split("<tbody>")[1].split("</tbody>")[0].matchAll(/<tr><th scope="row">[^<]+<\/th><td>\$([0-9.]+)M<\/td>/g)].map((m) => Number(m[1]));
+  const roundTotal = Math.round(roundCells.reduce((a, b) => a + b, 0) * 10) / 10;
+  if (roundCells.length !== 15 || roundTotal !== 430.8) throw new Error(`market rounds add to ${roundTotal} over ${roundCells.length} rounds, expected 430.8 over 15`);
+  assertIncludes(marketHtml, "In preview", "Microsoft ontology item marked in preview");
+}
 assertIncludes(privacyHtml, "The evidence library uses the same consent-based analytics as the rest of the site.", "privacy page evidence analytics line");
 if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");
 assertIncludes(pilotHtml, `href="${bastcareEventUrl}"`, "pilot App Store link");
