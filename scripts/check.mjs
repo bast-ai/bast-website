@@ -1521,9 +1521,9 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
   }
   assertIncludes(evidenceHtml, '<meta name="referrer" content="no-referrer">', "evidence referrer policy");
   assertIncludes(evidenceHtml, `<link rel="canonical" href="${evidenceSiteUrl}/evidence/">`, "evidence canonical URL");
-  assertIncludes(evidenceHtml, '<time datetime="2026-12-09">December 9, 2026</time>', "evidence last-updated date");
-  assertIncludes(evidenceHtml, '<span data-evidence-count>84</span> studies', "evidence header study count");
-  assertIncludes(evidenceHtml, 'All <span data-evidence-count>84</span> studies', "evidence library study count");
+  assertIncludes(evidenceHtml, '<time datetime="2026-12-11">December 11, 2026</time>', "evidence last-updated date");
+  assertIncludes(evidenceHtml, '<span data-evidence-count>92</span> studies', "evidence header study count");
+  assertIncludes(evidenceHtml, 'All <span data-evidence-count>92</span> studies', "evidence library study count");
   assertIncludes(evidenceHtml, "Updated when we add studies", "evidence updates when studies are added");
   assertExcludes(evidenceHtml, "weekly", "evidence page does not claim a weekly refresh");
   assertIncludes(evidenceHtml, "preliminary vendor report", "Kansas pilot vendor-report label");
@@ -1585,22 +1585,22 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
   {
     const libraryFile = path.join(distDir, "assets/data/library.json");
     const libraryBytes = await readFile(libraryFile);
-    if (libraryBytes.length !== 93023) {
-      throw new Error(`library.json must be 93023 bytes, found ${libraryBytes.length}`);
+    if (libraryBytes.length !== 104794) {
+      throw new Error(`library.json must be 104794 bytes, found ${libraryBytes.length}`);
     }
     const librarySha = createHash("sha256").update(libraryBytes).digest("hex");
-    if (librarySha !== "37b238f05b7f5b1c75374c7ecd50e433c702148d444f5c5eaebc5c2d67acb51c") {
+    if (librarySha !== "e0775f8dfec1aa37852765c6fa022563b03c885c5afd89674e8f3c2b7d4d9112") {
       throw new Error(`library.json sha256 mismatch: ${librarySha}`);
     }
     const libraryJson = JSON.parse(libraryBytes.toString("utf8"));
-    if (!Array.isArray(libraryJson.studies) || libraryJson.studies.length !== 84) {
-      throw new Error("library.json must contain 84 studies");
+    if (!Array.isArray(libraryJson.studies) || libraryJson.studies.length !== 92) {
+      throw new Error("library.json must contain 92 studies");
     }
     if (libraryJson.studies.some((study) => study && study.id === "B12")) {
       throw new Error("retracted study B12 is still in the library");
     }
-    if (libraryJson.lastUpdated !== "2026-12-09") {
-      throw new Error(`library.json lastUpdated must be 2026-12-09, found ${libraryJson.lastUpdated}`);
+    if (libraryJson.lastUpdated !== "2026-12-11") {
+      throw new Error(`library.json lastUpdated must be 2026-12-11, found ${libraryJson.lastUpdated}`);
     }
   }
   const evidenceUrls = evidenceJs.match(/https?:\/\/[^\s"'`)]+/g) || [];
