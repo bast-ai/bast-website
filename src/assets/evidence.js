@@ -450,6 +450,14 @@
           return;
         }
         const payload = await readBody(response);
+        if (typeof window.bastTrack === "function") {
+          window.bastTrack("generate_lead", {
+            method: "evidence_signup",
+            form_id: "evidence_signup",
+            lead_type: "evidence_signup",
+            page_path: window.location.pathname
+          });
+        }
         setFormStatus(safeMessage(payload, CONFIRM_MESSAGE), "success");
       } catch {
         setFormStatus("We couldn't send that. Please wait a moment and try again.", "error");

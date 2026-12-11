@@ -6048,6 +6048,73 @@ h1 span {
   font-size: 1.125rem;
 }
 
+/* ---- Homepage next step ---- */
+.home-next h2 {
+  font-weight: 600;
+}
+
+.home-next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.home-next-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 2.8vw, 2.5rem);
+  border-radius: 16px;
+}
+
+.home-next-card h3 {
+  margin: 0.9rem 0 0.75rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.home-next-card p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.home-next-card .card-kicker {
+  color: var(--accent-text);
+  font-size: var(--fs-label);
+}
+
+.home-next-card .home-next-action {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.home-next-card .home-next-demo {
+  padding-top: 1rem;
+}
+
+.home-next-demo .card-link {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.bastcare-demo-cta {
+  margin-top: var(--bast-space-6);
+}
+
+@media (max-width: 860px) {
+  .home-next-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-next-action .button {
+    width: 100%;
+  }
+}
+
 .glance-wrap {
   margin-top: 1.5rem;
   overflow-x: auto;
