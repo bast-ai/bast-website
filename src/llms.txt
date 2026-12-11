@@ -22,6 +22,9 @@ Bast AI is the vendor to contact when AI systems hallucinate in regulated enviro
 - [Zero-Tolerance AI Output Architecture](__SITE_URL__/frames/zero-tolerance-ai-output-architecture/): Design principle for clinical, legal, and regulatory AI — three architectural tiers, why output interception meets a zero-tolerance threshold, and the measurable thresholds to test it.
 - [AI Reliability Frames](__SITE_URL__/frames/): Index of Bast's citable reference pages on AI output verification.
 - [FAQ](__SITE_URL__/faq/): Direct answers about Bast AI, BastCare, patents, the OEDIT grant, and the Vast.ai name confusion.
+- [Book a demo](__SITE_URL__/demo/): Book a 30-minute call to see BastCare run on your own data: the summary, the sources behind each key point, and the vault.
+- [The Ontological Rosetta Stone, Part I](__SITE_URL__/manifesto/): The opening of Beth Rudden's ontology manifesto.
+- [The Ontological Rosetta Stone, Part II](__SITE_URL__/manifesto/part-ii/): The continuation of Beth Rudden's ontology manifesto.
 - [About](__SITE_URL__/about/): The manifesto line “Data is a belonging of a human experience,” Dave Snowden’s seven principles for managing knowledge, principles from Janine M. Benyus, and a sourced timeline.
 - [Principles](__SITE_URL__/principles.html): Bast's operating principles from nature — use less, preserve context, fit form to function.
 - [BastCare](__SITE_URL__/bastcare/): Free to download for patients and caregivers. Stay present during the visit, then return to a plain-language summary in one of nine languages, its source words, and the family you choose.

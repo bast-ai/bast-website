@@ -263,21 +263,25 @@ assertIncludes(indexHtml, '<body class="home-page">', "homepage editorial style 
 function assertGlobalHeader(contents, label) {
   const primaryNav = extractPrimaryNav(contents, label);
   const primaryLinkCount = (primaryNav.match(/<a\b/g) || []).length;
-  if (primaryLinkCount !== 6) {
-    throw new Error(`Expected exactly six primary links on ${label} page; found ${primaryLinkCount}`);
+  if (primaryLinkCount !== 9) {
+    throw new Error(`Expected exactly nine primary links on ${label} page; found ${primaryLinkCount}`);
   }
   const NAV_LINKS = [
+    ["/#why-ontology", "Why ontology"],
+    ["/about/#timeline-title", "Since 2022"],
     ["/bastcare/", "BastCare"],
     ["/pilot/", "Founding partners"],
     ["/evidence/", "Evidence library"],
     ["/platform/", "Platform"],
-    ["/about/", "About"],
+    ["/manifesto/", "Manifesto"],
     ["https://apps.apple.com/us/app/id6789669565?eventid=6830210433", "Download BastCare"],
+    ["https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled", "Book a demo"],
   ];
   for (const [href, text] of NAV_LINKS) {
     assertIncludes(primaryNav, `href="${href}"`, `${text} primary link on ${label} page`);
     assertIncludes(primaryNav, text, `${text} primary label on ${label} page`);
   }
+  assertIncludes(primaryNav, 'data-lead-type="bastcare_demo" data-lead-placement="site-header">Book a demo</a>', `header demo button tracking on ${label} page`);
   for (const legacyLabel of ["How it works", "Offerings", "Principles", "Investors", "Advisory", "Contact", ">Demos<"]) {
     assertExcludes(primaryNav, legacyLabel, `${legacyLabel} primary link on ${label} page`);
   }
@@ -1441,8 +1445,38 @@ if (pilotHeroCta < pilotHtml.indexOf('id="book"') || pilotHeroCta > pilotHtml.in
   throw new Error("pilot booking CTA must sit in the #book hero, before the photo");
 }
 if (pilotHtml.split(pilotBookHref).length - 1 < 2) throw new Error("pilot page needs a repeated booking CTA");
-assertIncludes(bastcareHome, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="bastcare-page">See a demo on your own data</a>`, "BastCare page demo CTA");
-assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-next-step"`, "homepage demo CTA");
+assertIncludes(bastcareHome, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="bastcare-page">Book a demo</a>`, "BastCare page demo CTA");
+assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-next-step"`, "homepage step 3 demo button");
+assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-hero">Book a demo</a>`, "homepage hero demo button");
+const demoLandingHtml = await readFile(path.join(distDir, "demo/index.html"), "utf8");
+assertGlobalHeader(demoLandingHtml, "demo");
+assertIncludes(demoLandingHtml, "<h1 id=\"demo-title\">See a demo on your own data.</h1>", "demo page headline");
+assertIncludes(demoLandingHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="demo-page">Book a demo</a>`, "demo page button");
+assertIncludes(demoLandingHtml, 'rel="canonical" href="https://www.bast.ai/demo/"', "demo page canonical");
+assertExcludes(demoLandingHtml, "http-equiv=\"refresh\"", "demo page is a real page, not a redirect");
+assertIncludes(demoLandingHtml, 'src="/assets/analytics-consent.js?v=', "demo page analytics after consent");
+assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
+// Proof strip: every tile must match its entry in library.json (strength, source, numbers).
+{
+  const proof = JSON.parse(await readFile(path.join(root, "src/assets/data/demo-proof.json"), "utf8"));
+  const library = JSON.parse(await readFile(path.join(root, "src/assets/data/library.json"), "utf8"));
+  if (proof.items.length < 3 || proof.items.length > 6) throw new Error("demo-proof.json needs 3 to 6 items");
+  for (const item of proof.items) {
+    const study = library.studies.find((entry) => entry.id === item.id);
+    if (!study) throw new Error(`demo-proof.json: ${item.id} is not in library.json`);
+    if (!Array.isArray(item.verify) || !item.verify.length) throw new Error(`demo-proof.json: ${item.id} needs verify strings`);
+    for (const text of item.verify) {
+      if (!study.finding.includes(text)) throw new Error(`demo-proof.json: "${text}" is not in the ${item.id} entry`);
+    }
+    for (const html of [indexHtml, demoLandingHtml]) {
+      assertIncludes(html, `href="/evidence/#library-${item.id}"`, `proof strip link to ${item.id}`);
+      assertIncludes(html, `${study.strength} evidence &middot; ${study.source}`, `proof strip source line for ${item.id}`);
+    }
+  }
+  assertIncludes(indexHtml, 'class="demo-proof"', "homepage step 3 proof strip");
+  assertIncludes(demoLandingHtml, 'class="demo-proof"', "demo page proof strip");
+  assertExcludes(indexHtml, "__DEMO_PROOF__", "proof strip placeholder resolved on home");
+}
 assertIncludes(privacyHtml, "The evidence library uses the same consent-based analytics as the rest of the site.", "privacy page evidence analytics line");
 if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");
 assertIncludes(pilotHtml, `href="${bastcareEventUrl}"`, "pilot App Store link");
