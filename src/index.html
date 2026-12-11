@@ -113,6 +113,7 @@
 <meta property="og:url" content="__SITE_URL__/">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/platform.css">
+<link rel="stylesheet" href="assets/market.css">
 <script>
   if (window.location.pathname.endsWith("/index.html")) {
     const canonicalPath = window.location.pathname.slice(0, -"index.html".length);
@@ -148,8 +149,6 @@
 </header>
 
 <main id="main">
-  <!-- Step 1 slot: the ontology market evidence block (branch cursor/ontology-market-home) goes here and carries id="why-ontology". Remove this anchor when it lands. -->
-  <span id="why-ontology"></span>
   <section class="hero home-hero" aria-labelledby="hero-title">
     <div class="hero-lead">
       <h1 id="hero-title">Retain more of the conversation, so you can be present in the room.</h1>
@@ -167,6 +166,73 @@
       </video>
       <figcaption>BastCare asks for consent before recording.</figcaption>
     </figure>
+  </section>
+
+  <section id="why-ontology" class="section home-market" aria-labelledby="market-title" data-market-block>
+    <div class="section-heading">
+      <p class="section-kicker">Market evidence &middot; 2026</p>
+      <h2 id="market-title">In 2026, the market moved to ontology.</h2>
+      <p>In 2026, 44 companies launched ontology, semantic-layer or source-linked knowledge-graph products, raised money to build them, or were acquired for them. The 15 confirmed funding rounds total $430.8M, and Palantir, Databricks, Snowflake, Microsoft, Google, Salesforce and SAP each announced or shipped an ontology or knowledge-graph layer. Bast builds the same layer for care, with ontologies the customer owns and every answer traced to its source.</p>
+    </div>
+    <ul class="market-tiles" aria-label="2026 ontology market in numbers">
+      <li><span class="market-big">44</span><span class="market-tile-label">companies launched, funded or acquired for ontology and knowledge-graph products</span></li>
+      <li><span class="market-big">$430.8M</span><span class="market-tile-label">across 15 confirmed funding rounds</span></li>
+      <li><span class="market-big">7</span><span class="market-tile-label">platform leaders announced or shipped an ontology or knowledge-graph layer</span></li>
+    </ul>
+    <div class="market-platforms">
+      <p class="card-kicker">Platform leaders</p>
+      <ul class="market-chips">
+        <li><a href="https://investors.palantir.com/news-details/2026/Palantir-Reports-Q3-2026" target="_blank" rel="noopener">Palantir<span class="visually-hidden"> (source)</span></a></li>
+        <li><a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683" target="_blank" rel="noopener">Microsoft <span class="market-chip-note">in preview</span><span class="visually-hidden"> (source)</span></a></li>
+        <li><a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener">Databricks<span class="visually-hidden"> (source)</span></a></li>
+        <li><a href="https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/" target="_blank" rel="noopener">Snowflake<span class="visually-hidden"> (source)</span></a></li>
+        <li><a href="https://cloud.google.com/blog/products/data-analytics/expanded-semantic-model-support-in-knowledge-catalog" target="_blank" rel="noopener">Google<span class="visually-hidden"> (source)</span></a></li>
+        <li><a href="https://www.salesforce.com/news/stories/tableau-agentic-analytics-platform-announcement/" target="_blank" rel="noopener">Salesforce<span class="visually-hidden"> (source)</span></a></li>
+        <li><a href="https://news.sap.com/2026/05/sap-bdc-accelerate-autonomous-enterprise/" target="_blank" rel="noopener">SAP<span class="visually-hidden"> (source)</span></a></li>
+      </ul>
+    </div>
+    <ul class="market-highlights">
+      <li class="card market-highlight">
+        <p class="market-big">$2.313B</p>
+        <h3>Palantir</h3>
+        <p>Quarterly revenue, up 96% year over year.</p>
+        <p class="market-meta"><span class="market-tag">Company-reported</span><a class="card-link" href="https://investors.palantir.com/news-details/2026/Palantir-Reports-Q3-2026" target="_blank" rel="noopener">Source <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> for Palantir</span></a></p>
+      </li>
+      <li class="card market-highlight">
+        <p class="market-big">GA</p>
+        <h3>Databricks</h3>
+        <p>Genie Ontology generally available, with an Ontology Manager for curation.</p>
+        <p class="market-meta"><span class="market-tag">Company-reported</span><a class="card-link" href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener">Source <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> for Databricks</span></a></p>
+      </li>
+      <li class="card market-highlight">
+        <p class="market-big">$120M</p>
+        <h3>Omni</h3>
+        <p>Series C at a $1.5B valuation for a BI platform on a governed semantic model.</p>
+        <p class="market-meta"><a class="card-link" href="https://siliconangle.com/2026/04/23/omni-raises-120m-round-backed-gv-ai-analytics-platform/" target="_blank" rel="noopener">Source <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> for Omni</span></a></p>
+      </li>
+      <li class="card market-highlight">
+        <p class="market-big">$37.3M</p>
+        <h3>Faro AI</h3>
+        <p>Series B for a clinical-development ontology used by six of the world’s ten largest pharma companies.</p>
+        <p class="market-meta"><span class="market-tag">Company-reported</span><a class="card-link" href="https://www.gunder.com/en/news-insights/client-news/faro-ai-announces-dollar373-million-series-b" target="_blank" rel="noopener">Source <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> for Faro AI</span></a></p>
+      </li>
+    </ul>
+    __MARKET_PROOF__
+    <p class="market-all"><a class="button button-secondary" href="/market/">See all 44 companies, with sources <span aria-hidden="true">&rarr;</span></a></p>
+    <div class="market-ctas">
+      <article class="card market-cta">
+        <p class="card-kicker">Free to try right now</p>
+        <h3>Try BastCare, in production today.</h3>
+        <p>BastCare turns a medical visit into a clear summary, with the full transcript behind it. Nine languages. It asks for consent before it records.</p>
+        <p class="market-cta-action"><a class="button button-primary" href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433" aria-label="Download BastCare, free to download on iPhone" data-app-store-placement="home-market">Download BastCare</a></p>
+      </article>
+      <article class="card market-cta">
+        <p class="card-kicker">For hospitals, clinics and senior living</p>
+        <h3>Book a demo with your own data.</h3>
+        <p>Book a 30-minute call. We run BastCare on your visits and walk you through the summary and the sources behind it.</p>
+        <p class="market-cta-action"><a class="button button-primary" href="https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled" data-lead-type="bastcare_demo" data-lead-placement="home-market">Book a demo on your own data</a></p>
+      </article>
+    </div>
   </section>
 
   <section id="since-2022" class="section home-record" aria-labelledby="record-title">
@@ -446,6 +512,7 @@
         <a href="/platform/">Overview</a>
         <a href="/platform/architecture/">Architecture</a>
         <a href="/demos/">Demos</a>
+        <a href="/market/">Ontology market</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">Company</p>

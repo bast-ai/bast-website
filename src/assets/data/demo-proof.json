@@ -6,31 +6,53 @@
       "id": "A6",
       "stat": "67% missed",
       "line": "A widely used sepsis model missed 67% of sepsis cases (1,709 of 2,552) and alerted on 18% of all hospitalized patients.",
-      "verify": ["missed 67% of sepsis cases (1,709 of 2,552)", "18% of all hospitalized patients"]
+      "verify": [
+        "missed 67% of sepsis cases (1,709 of 2,552)",
+        "18% of all hospitalized patients"
+      ]
     },
     {
       "id": "A39",
       "stat": "138 → 43 days",
       "line": "In a 2-year randomized study of 2,385 people, an interpretable model cut median time to autoimmune diagnosis.",
-      "verify": ["2-year randomized pragmatic study of 2,385", "138 to 43 days"]
+      "verify": [
+        "2-year randomized pragmatic study of 2,385",
+        "138 to 43 days"
+      ]
     },
     {
       "id": "A37",
       "stat": "7.77 vs 6.47",
       "line": "In a randomized evaluation of 202 patients, physicians shown the drivers behind each risk score wrote higher-quality care recommendations.",
-      "verify": ["randomized evaluation of 202 patients", "7.77 vs 6.47"]
+      "verify": [
+        "randomized evaluation of 202 patients",
+        "7.77 vs 6.47"
+      ]
     },
     {
       "id": "A53",
       "stat": "+4.96 points",
       "line": "Linking AI claims to sources raised accuracy more when the AI advice was misleading than when it was correct.",
-      "verify": ["4.96 percentage points larger under misleading AI advice than under correct advice"]
+      "verify": [
+        "4.96 percentage points larger under misleading AI advice than under correct advice"
+      ]
     },
     {
       "id": "B8",
       "stat": "25% fewer",
       "line": "Bringing family caregivers into discharge planning cut readmissions at 90 days (RR 0.75).",
-      "verify": ["cut readmissions by 25% at 90 days (RR 0.75)"]
+      "verify": [
+        "cut readmissions by 25% at 90 days (RR 0.75)"
+      ]
     }
-  ]
+  ],
+  "market": {
+    "kicker": "The field is moving to show-your-work",
+    "id": "A52",
+    "stat": "9 fields",
+    "line": "MedLog, published in Nature, logs every medical AI interaction in nine fields so care teams can see how a model performs in the field.",
+    "verify": [
+      "nine core fields"
+    ]
+  }
 }

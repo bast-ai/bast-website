@@ -43,25 +43,33 @@ const htmlEscape = (value) => String(value)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const demoProof = JSON.parse(await readFile(path.join(srcDir, "assets/data/demo-proof.json"), "utf8"));
 const proofLibrary = JSON.parse(await readFile(path.join(srcDir, "assets/data/library.json"), "utf8"));
-const demoProofHtml = `<div class="demo-proof">
-      <p class="section-kicker">${htmlEscape(demoProof.kicker)}</p>
-      <h3 class="demo-proof-title">${htmlEscape(demoProof.heading)}</h3>
-      <ul class="demo-proof-list" data-count="${demoProof.items.length}">
-${demoProof.items.map((item) => {
+const proofTile = (item) => {
   const study = proofLibrary.studies.find((entry) => entry.id === item.id);
   if (!study) throw new Error(`demo-proof.json: ${item.id} is not in library.json`);
-  return `        <li class="demo-proof-item">
+  return `<li class="demo-proof-item">
           <p class="demo-proof-stat">${htmlEscape(item.stat)}</p>
           <p class="demo-proof-line">${htmlEscape(item.line)}</p>
           <p class="demo-proof-source">${htmlEscape(study.strength)} evidence &middot; ${htmlEscape(study.source)}</p>
           <a class="card-link" href="/evidence/#library-${htmlEscape(study.id)}">See the study <span aria-hidden="true">&rarr;</span></a>
         </li>`;
-}).join("\n")}
+};
+const demoProofHtml = `<div class="demo-proof">
+      <p class="section-kicker">${htmlEscape(demoProof.kicker)}</p>
+      <h3 class="demo-proof-title">${htmlEscape(demoProof.heading)}</h3>
+      <ul class="demo-proof-list" data-count="${demoProof.items.length}">
+        ${demoProof.items.map(proofTile).join("\n        ")}
+      </ul>
+    </div>`;
+const marketProofHtml = `<div class="demo-proof demo-proof-market">
+      <p class="section-kicker">${htmlEscape(demoProof.market.kicker)}</p>
+      <ul class="demo-proof-list" data-count="1">
+        ${proofTile(demoProof.market)}
       </ul>
     </div>`;
 
 const replacements = new Map([
   ["__DEMO_PROOF__", demoProofHtml],
+  ["__MARKET_PROOF__", marketProofHtml],
   ["__BASTCARE_RATING_AVERAGE__", bastcareRating.average.toFixed(1)],
   ["__BASTCARE_RATING_COUNT_LABEL__", countLabel(bastcareRating.count, "rating", "ratings")],
   ["__BASTCARE_WRITTEN_REVIEW_COUNT_LABEL__",

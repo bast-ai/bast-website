@@ -91,6 +91,8 @@ const requiredFiles = [
   "frames/claim-level-source-grounding/index.html",
   "frames/zero-tolerance-ai-output-architecture/index.html",
   "evidence/index.html",
+  "market/index.html",
+  "assets/market.css",
   "assets/evidence.css",
   "assets/evidence.js",
   "assets/data/library.json",
@@ -1461,14 +1463,14 @@ assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
   const proof = JSON.parse(await readFile(path.join(root, "src/assets/data/demo-proof.json"), "utf8"));
   const library = JSON.parse(await readFile(path.join(root, "src/assets/data/library.json"), "utf8"));
   if (proof.items.length < 3 || proof.items.length > 6) throw new Error("demo-proof.json needs 3 to 6 items");
-  for (const item of proof.items) {
+  for (const item of [...proof.items, proof.market]) {
     const study = library.studies.find((entry) => entry.id === item.id);
     if (!study) throw new Error(`demo-proof.json: ${item.id} is not in library.json`);
     if (!Array.isArray(item.verify) || !item.verify.length) throw new Error(`demo-proof.json: ${item.id} needs verify strings`);
     for (const text of item.verify) {
       if (!study.finding.includes(text)) throw new Error(`demo-proof.json: "${text}" is not in the ${item.id} entry`);
     }
-    for (const html of [indexHtml, demoLandingHtml]) {
+    for (const html of (item === proof.market ? [indexHtml] : [indexHtml, demoLandingHtml])) {
       assertIncludes(html, `href="/evidence/#library-${item.id}"`, `proof strip link to ${item.id}`);
       assertIncludes(html, `${study.strength} evidence &middot; ${study.source}`, `proof strip source line for ${item.id}`);
     }
@@ -1476,6 +1478,27 @@ assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
   assertIncludes(indexHtml, 'class="demo-proof"', "homepage step 3 proof strip");
   assertIncludes(demoLandingHtml, 'class="demo-proof"', "demo page proof strip");
   assertExcludes(indexHtml, "__DEMO_PROOF__", "proof strip placeholder resolved on home");
+  assertExcludes(indexHtml, "__MARKET_PROOF__", "market proof placeholder resolved on home");
+  assertIncludes(indexHtml, "demo-proof-market", "MedLog tile beside the market block");
+}
+// Ontology market section (Dec 11, 2026): homepage block, /market/ list, tracked CTAs, sitemap.
+{
+  const marketHtml = await readFile(path.join(distDir, "market/index.html"), "utf8");
+  assertIncludes(indexHtml, 'data-market-block', "homepage ontology market block");
+  assertIncludes(indexHtml, 'href="/market/"', "homepage link to the full market list");
+  assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-market"`, "homepage market demo CTA");
+  assertIncludes(marketHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="market-page"`, "market page demo CTA");
+  assertIncludes(marketHtml, "Free to try right now", "market page try CTA");
+  assertIncludes(sitemapXml, "/market/</loc>", "market sitemap route");
+  const marketEntries = marketHtml.match(/<li class="card market-entry"/g) || [];
+  if (marketEntries.length !== 45) throw new Error(`market page lists ${marketEntries.length} entries, expected 44 companies and 1 standard`);
+  for (const entryHtml of marketHtml.split('<li class="card market-entry"').slice(1)) {
+    if (!/href="https?:\/\/[^"]+" target="_blank" rel="noopener">Source/.test(entryHtml.split("</li>")[0])) throw new Error("every market entry needs a source link");
+  }
+  const roundCells = [...marketHtml.split("<tbody>")[1].split("</tbody>")[0].matchAll(/<tr><th scope="row">[^<]+<\/th><td>\$([0-9.]+)M<\/td>/g)].map((m) => Number(m[1]));
+  const roundTotal = Math.round(roundCells.reduce((a, b) => a + b, 0) * 10) / 10;
+  if (roundCells.length !== 15 || roundTotal !== 430.8) throw new Error(`market rounds add to ${roundTotal} over ${roundCells.length} rounds, expected 430.8 over 15`);
+  assertIncludes(marketHtml, "In preview", "Microsoft ontology item marked in preview");
 }
 assertIncludes(privacyHtml, "The evidence library uses the same consent-based analytics as the rest of the site.", "privacy page evidence analytics line");
 if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");

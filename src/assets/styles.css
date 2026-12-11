@@ -6645,3 +6645,11 @@ h1 span {
     grid-column: span 3;
   }
 }
+
+.demo-proof-market {
+  margin: 2rem 0;
+}
+
+.demo-proof-market .demo-proof-list[data-count="1"] {
+  grid-template-columns: minmax(0, 36rem);
+}
