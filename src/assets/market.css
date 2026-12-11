@@ -1,0 +1,342 @@
+/* 2026 ontology market: homepage section and /market/ page.
+   Bast tokens from styles.css. Text is 18px or larger and near-black. */
+
+.market-page .visually-hidden,
+.home-market .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.market-big {
+  display: block;
+  margin: 0;
+  color: var(--accent-text);
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.market-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-tiles li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--neu-raise-sm);
+}
+
+.market-tile-label {
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+.market-platforms {
+  margin-top: 2rem;
+}
+
+.market-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--neu-btn);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.market-chips a:hover {
+  color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+.market-chip-note {
+  font-weight: var(--fw-medium);
+  color: var(--accent-text);
+}
+
+.market-highlights,
+.market-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-highlights {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.market-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.25rem;
+}
+
+.market-highlight h3,
+.market-entry h3 {
+  margin: 0.5rem 0 0.4rem;
+}
+
+.market-highlight p,
+.market-entry p {
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.market-highlight .market-big {
+  font-size: clamp(2.4rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.market-highlight .market-big + h3 {
+  margin-top: 0.75rem;
+}
+
+.market-what {
+  font-weight: var(--fw-medium);
+}
+
+.market-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 0.9rem 0 0;
+}
+
+.market-meta .card-link {
+  margin-top: 0;
+}
+
+.market-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 41, 53, 0.4);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+}
+
+.market-tag-preview {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.market-all {
+  margin: 2rem 0 0;
+}
+
+.market-ctas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.market-cta {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.market-cta h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+}
+
+.market-cta p {
+  color: var(--ink);
+  font-size: var(--fs-body-lg);
+}
+
+.market-cta-action {
+  margin: auto 0 0;
+  padding-top: 1rem;
+}
+
+.market-cta .button {
+  min-height: 56px;
+}
+
+/* ---- /market/ page ---- */
+.market-article {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+}
+
+.market-head h1 {
+  max-width: 20ch;
+  margin: 10px 0 16px;
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semibold);
+  line-height: 1.04;
+}
+
+.market-head .lede {
+  max-width: 62ch;
+}
+
+.market-article section {
+  margin-top: 4rem;
+}
+
+.market-article h2 {
+  max-width: 32ch;
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+}
+
+.market-article section > p,
+.market-article section p {
+  color: var(--ink);
+}
+
+.market-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+
+.market-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--neu-btn);
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.market-toc a:hover {
+  color: var(--accent-text);
+}
+
+.market-table-wrap {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--neu-raise-sm);
+}
+
+.market-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: var(--fs-body);
+}
+
+.market-table th,
+.market-table td {
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.market-table thead th {
+  background: var(--card-face);
+  font-weight: var(--fw-semibold);
+}
+
+.market-table tbody th,
+.market-table tfoot th {
+  font-weight: var(--fw-semibold);
+}
+
+.market-table tfoot th,
+.market-table tfoot td {
+  border-bottom: 0;
+  background: var(--card-face);
+  font-weight: var(--fw-semibold);
+}
+
+.market-table .card-link {
+  margin-top: 0;
+}
+
+.market-closing .market-ctas {
+  margin-top: 1.5rem;
+}
+
+.home-market .market-all .button {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .market-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .market-tiles,
+  .market-highlights,
+  .market-list,
+  .market-ctas {
+    grid-template-columns: 1fr;
+  }
+
+  .market-cta .button,
+  .home-market .market-all .button {
+    width: 100%;
+  }
+
+  .market-article {
+    padding-top: 32px;
+  }
+}
+
+.market-table-wrap,
+.market-entry,
+.market-highlight,
+.market-chips li {
+  position: relative;
+}

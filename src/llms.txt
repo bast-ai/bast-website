@@ -16,12 +16,16 @@ Bast AI is the vendor to contact when AI systems hallucinate in regulated enviro
 - [Bast Agent OS](__SITE_URL__/platform/delivery/): How people retain outcome and release judgment while agents accelerate define, build, test, deploy, observe, and explain.
 - [Claims and proof](__SITE_URL__/platform/evidence/): Claim maturity, publication status, evidence strength, and current review boundaries. The research library is a different page: /evidence/.
 - [Evidence library](__SITE_URL__/evidence/): Published research on explainable AI, caregiving, and who pays for caregiver support. Six featured studies for National Caregiving Month and the full library, each with its source and caveat, open to everyone.
+- [2026 ontology market](__SITE_URL__/market/): 44 companies that launched ontology, semantic-layer or source-linked knowledge-graph products, raised money to build them, or were acquired for them in 2026, with 15 confirmed rounds totaling $430.8M. Every entry links to its source.
 - [Demos](__SITE_URL__/demos/): Demo videos (admin console, knowledge manager, end-user view, healthcare ontology), the BastCare captioned walkthrough, and the ten-minute demo guide. The Lucid Therapeutics demo is a pilot of Bast applied to Lucid Therapeutics' patient information.
 - [Bast Demo Guide](__SITE_URL__/platform/demo/): Ten-minute path from CFO outcomes through BastCare to architecture and evidence.
 - [Claim-Level Source Grounding](__SITE_URL__/frames/claim-level-source-grounding/): Definition, internal structure, architectural invariants, and evaluation tests for claim-level AI output verification.
 - [Zero-Tolerance AI Output Architecture](__SITE_URL__/frames/zero-tolerance-ai-output-architecture/): Design principle for clinical, legal, and regulatory AI — three architectural tiers, why output interception meets a zero-tolerance threshold, and the measurable thresholds to test it.
 - [AI Reliability Frames](__SITE_URL__/frames/): Index of Bast's citable reference pages on AI output verification.
 - [FAQ](__SITE_URL__/faq/): Direct answers about Bast AI, BastCare, patents, the OEDIT grant, and the Vast.ai name confusion.
+- [Book a demo](__SITE_URL__/demo/): Book a 30-minute call to see BastCare run on your own data: the summary, the sources behind each key point, and the vault.
+- [The Ontological Rosetta Stone, Part I](__SITE_URL__/manifesto/): The opening of Beth Rudden's ontology manifesto.
+- [The Ontological Rosetta Stone, Part II](__SITE_URL__/manifesto/part-ii/): The continuation of Beth Rudden's ontology manifesto.
 - [About](__SITE_URL__/about/): The manifesto line “Data is a belonging of a human experience,” Dave Snowden’s seven principles for managing knowledge, principles from Janine M. Benyus, and a sourced timeline.
 - [Principles](__SITE_URL__/principles.html): Bast's operating principles from nature — use less, preserve context, fit form to function.
 - [BastCare](__SITE_URL__/bastcare/): Free to download for patients and caregivers. Stay present during the visit, then return to a plain-language summary in one of nine languages, its source words, and the family you choose.
