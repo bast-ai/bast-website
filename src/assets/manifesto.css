@@ -185,3 +185,45 @@
   .manifesto-pullquote { break-inside: avoid; }
 }
 .manifesto-person { text-decoration-thickness: 1px; }
+
+/* ==== Series navigation (Part I and Part II). Bast tokens: accent #0090cc,
+   deep #075985 for text, 16px radius, 4px grid. Readers 70+: 18px minimum, near-black ink. ==== */
+.manifesto-series-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 1rem; font-size: 1.125rem; line-height: 1.4; color: var(--ink); }
+.manifesto-series-strip-label { font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: #075985; }
+.manifesto-series-strip ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.manifesto-series-strip a, .manifesto-series-strip-current {
+  display: inline-block; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: 999px;
+  font-weight: var(--fw-semibold); line-height: 1.6; text-decoration: none;
+}
+.manifesto-series-strip a { color: #075985; border: 2px solid #0090cc; background: #fff; }
+.manifesto-series-strip a:hover { background: rgba(0, 144, 204, 0.1); }
+.manifesto-series-strip-current { color: #fff; background: #075985; border: 2px solid #075985; }
+.manifesto-series-strip a:focus-visible, .manifesto-series-card:focus-visible { outline: 3px solid #0090cc; outline-offset: 4px; }
+
+.manifesto-series {
+  max-width: 46rem; margin: clamp(3rem, 7vw, 5rem) auto 0; padding: clamp(24px, 4vw, 40px);
+  border-radius: 16px; background: #e8ecf0; color: var(--ink);
+  box-shadow: -6px -6px 16px rgba(255, 255, 255, 0.85), 6px 6px 16px rgba(13, 41, 53, 0.12);
+}
+.manifesto-series-eyebrow { margin: 0 0 8px; font-size: 1.125rem; font-weight: var(--fw-semibold); letter-spacing: 0.1em; text-transform: uppercase; color: #075985; }
+.manifesto-series-title { margin: 0 0 24px; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); font-weight: var(--fw-semibold); line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); }
+.manifesto-series-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.manifesto-series-card {
+  display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 20px 24px;
+  border-radius: 16px; background: #fff; border: 2px solid transparent; color: var(--ink); text-decoration: none;
+  font-size: 1.125rem; line-height: 1.5; transition: border-color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+a.manifesto-series-card { box-shadow: 4px 4px 12px rgba(13, 41, 53, 0.1); }
+a.manifesto-series-card:hover { border-color: #0090cc; box-shadow: 6px 6px 16px rgba(13, 41, 53, 0.14); }
+.is-current .manifesto-series-card { border-left: 6px solid #0090cc; background: #f5f7fa; }
+.manifesto-series-part { font-size: 1.5rem; font-weight: var(--fw-semibold); line-height: 1.2; color: var(--ink); }
+.manifesto-series-name { font-size: 1.25rem; font-weight: var(--fw-medium); color: var(--ink); }
+.manifesto-series-date { color: var(--ink); }
+.manifesto-series-action { margin-top: auto; padding-top: 12px; font-weight: var(--fw-semibold); color: #075985; }
+a.manifesto-series-card .manifesto-series-action { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 600px) {
+  .manifesto-series-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .manifesto-series-strip, .manifesto-series { display: none; }
+}

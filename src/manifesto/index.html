@@ -74,12 +74,15 @@
   <input class="nav-toggle" id="nav-toggle" type="checkbox">
   <label class="nav-menu-button" for="nav-toggle"><span class="nav-menu-open">Menu</span><span class="nav-menu-close">Close</span></label>
   <nav class="site-nav" aria-label="Primary">
+    <a href="/#why-ontology">Why ontology</a>
+    <a href="/about/#timeline-title">Since 2022</a>
     <a href="/bastcare/">BastCare</a>
     <a href="/pilot/">Founding partners</a>
     <a href="/evidence/">Evidence library</a>
     <a href="/platform/">Platform</a>
-    <a href="/about/">About</a>
-    <a class="nav-cta" href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433" data-app-store-placement="site-header">Download BastCare</a>
+    <a aria-current="page" href="/manifesto/">Manifesto</a>
+    <a class="nav-app" href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433" data-app-store-placement="site-header">Download BastCare</a>
+    <a class="nav-cta" href="https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled" data-lead-type="bastcare_demo" data-lead-placement="site-header">Book a demo</a>
   </nav>
 </header>
 <main id="main" class="manifesto" tabindex="-1">
@@ -90,6 +93,7 @@
       <p class="manifesto-subtitle">A manifesto for Bast AI</p>
       <p class="manifesto-byline">Beth Rudden · <time datetime="2026-10-04">4 October 2026</time></p>
       <p class="manifesto-status">The opening of an evolving manifesto. Updated <time datetime="2026-10-06">6 October 2026</time>.</p>
+      <nav class="manifesto-series-strip" aria-label="The Ontological Rosetta Stone series"><span class="manifesto-series-strip-label">Series</span><ol><li><span class="manifesto-series-strip-current" aria-current="page">Part I</span></li><li><a href="/manifesto/part-ii/">Part II</a></li></ol></nav>
     </header>
     <figure class="manifesto-art">
       <img id="manifesto-art-image" src="/assets/manifesto/data-belonging-periwinkle-organic.png" data-animation-src="/assets/manifesto/data-belonging-periwinkle-organic.gif" alt="A child with arms raised beside an ocean wave. Text: Data is a belonging of a human experience." width="960" height="540">
@@ -132,6 +136,14 @@
       <p>That obligation continues after deployment. We have to examine what happens when people use what we build, and change our work when the evidence calls for it. It includes what our systems ask of the living world that sustains us.</p>
       <p>This manifesto began on 4 October 2026, the fourth anniversary of Bast’s formation. This is the work I want to make explicit: how we build belongs in what we explain. Whether someone can construct and inspect an interpretation belongs in how we judge our work.</p>
     </div>
+    <nav class="manifesto-series" aria-labelledby="manifesto-series-title">
+      <p class="manifesto-series-eyebrow">Read the series</p>
+      <h2 class="manifesto-series-title" id="manifesto-series-title">The Ontological Rosetta Stone</h2>
+      <ol class="manifesto-series-list">
+        <li class="manifesto-series-item is-current"><div class="manifesto-series-card" aria-current="page"><span class="manifesto-series-part">Part I</span><span class="manifesto-series-name">The opening</span><span class="manifesto-series-date"><time datetime="2026-10-04">4 October 2026</time></span><span class="manifesto-series-action">You are reading this part</span></div></li>
+        <li class="manifesto-series-item"><a class="manifesto-series-card" href="/manifesto/part-ii/"><span class="manifesto-series-part">Part II</span><span class="manifesto-series-name">The continuation</span><span class="manifesto-series-date"><time datetime="2026-12-06">6 December 2026</time></span><span class="manifesto-series-action">Read Part II <span aria-hidden="true">→</span></span></a></li>
+      </ol>
+    </nav>
     <footer class="manifesto-edition" aria-label="Publication history">
       <p>Opening · First published <time datetime="2026-10-04">4 October 2026</time>, on Bast’s fourth anniversary.</p>
       <p>Updated <time datetime="2026-10-06">6 October 2026</time> through editorial dialogue with Bob Beth.</p>
@@ -164,6 +176,27 @@ An explanation owes something to the person receiving it. Reuse owes something t
 Beth Rudden · Bast AI
 Source: __SITE_URL__/manifesto/
 -->
+  <section class="section site-next" aria-labelledby="site-next-title">
+    <div class="site-next-heading">
+      <p class="section-kicker">Your next step</p>
+      <h2 id="site-next-title">Bring BastCare into the room.</h2>
+    </div>
+    <div class="site-next-grid">
+      <article class="card site-next-card">
+        <p class="card-kicker">For hospitals, clinics and senior living</p>
+        <h3>See a demo on your own data.</h3>
+        <p>Book a 30-minute call. We run BastCare on your visits and show you the summary and its sources.</p>
+        <p class="site-next-action"><a class="button button-primary" href="https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled" data-lead-type="bastcare_demo" data-lead-placement="site-next-step">Book a demo</a></p>
+        <p class="site-next-more"><a class="card-link" href="/pilot/">Become a founding partner <span aria-hidden="true">&rarr;</span></a></p>
+      </article>
+      <article class="card site-next-card">
+        <p class="card-kicker">For patients and families</p>
+        <h3>Be in the room.</h3>
+        <p>BastCare turns a doctor visit into a plain-language summary you can return to. Free to download.</p>
+        <p class="site-next-action"><a class="button button-secondary" href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433" data-app-store-placement="site-next-step">Download BastCare</a></p>
+      </article>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="footer-top">
@@ -183,17 +216,20 @@ Source: __SITE_URL__/manifesto/
         <p class="footer-head">Founding partners</p>
         <a href="/evidence/">Evidence library</a>
         <a href="/pilot/#book">Start here</a>
+        <a href="https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled" data-lead-type="bastcare_demo" data-lead-placement="footer">Book a demo</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">Platform</p>
         <a href="/platform/">Overview</a>
         <a href="/platform/architecture/">Architecture</a>
         <a href="/demos/">Demos</a>
+        <a href="/market/">Ontology market</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">Company</p>
         <a href="/about/">About</a>
         <a href="/manifesto/">Manifesto</a>
+        <a href="/manifesto/part-ii/">Manifesto, Part II</a>
         <a href="/principles.html">Principles from nature</a>
         <a href="/faq/">FAQ</a>
       </div>
