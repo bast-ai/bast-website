@@ -349,7 +349,7 @@ const requiredHomepageSnippets = [
   },
   {
     label: "homepage download wording",
-    needle: "free to download on iPhone",
+    needle: ">Download BastCare, free to try right now</a>",
   },
   {
     label: "homepage consent wording",
@@ -1459,6 +1459,25 @@ assertExcludes(demoLandingHtml, "http-equiv=\"refresh\"", "demo page is a real p
 assertIncludes(demoLandingHtml, 'src="/assets/analytics-consent.js?v=', "demo page analytics after consent");
 assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
 const marketPageHtml = await readFile(path.join(distDir, "market/index.html"), "utf8");
+// Dash guard (Dec 14, 2026): authored copy uses en dashes, never em dashes, and a
+// hyphenated compound or number-unit never turns into an en dash (e.g. "30–minute").
+{
+  const srcDir = path.join(root, "src");
+  const authored = (await collectFiles(srcDir)).filter((f) => /\.(html|txt|css)$/.test(f));
+  for (const file of authored) {
+    const text = await readFile(file, "utf8");
+    const rel = path.relative(srcDir, file);
+    if (text.includes("\u2014")) throw new Error(`Em dash (U+2014) in ${rel}; use an en dash (U+2013) outside verbatim quotes`);
+    const joined = text.match(/.{0,20}[A-Za-z0-9]\u2013[a-z].{0,20}/);
+    if (joined) throw new Error(`En dash joins a compound in ${rel}: "${joined[0]}" – restore the hyphen (U+002D)`);
+  }
+  for (const [html, needle, label] of [
+    [marketPageHtml, "show-your-work", "market close kicker hyphens"],
+    [marketPageHtml, "Book a 30-minute call.", "market close 30-minute hyphen"],
+    [indexHtml, "Book a 30-minute call.", "homepage demo 30-minute hyphen"],
+  ]) assertIncludes(html, needle, label);
+}
+
 // Proof strip: every tile must match its entry in library.json (strength, source, numbers).
 {
   const proof = JSON.parse(await readFile(path.join(root, "src/assets/data/demo-proof.json"), "utf8"));
@@ -1500,7 +1519,8 @@ const marketPageHtml = await readFile(path.join(distDir, "market/index.html"), "
       if (at < 0 || at < last) throw new Error(`homepage order broken at ${order[i]}`);
       last = at;
     });
-    assertIncludes(indexHtml, "BastCare, free to download on iPhone.", "family door copy");
+    assertIncludes(indexHtml, "BastCare, free to try right now on iPhone.", "family door copy");
+    assertExcludes(indexHtml, "free to download on iPhone", "homepage repeats download wording");
     assertIncludes(indexHtml, 'href="/pilot/">Become a founding partner', "hospital door link");
     assertIncludes(indexHtml, "Retain more of the conversation, so you can be present in the room.", "hero line");
     if ((indexHtml.match(/Lurie Cancer Center at Northwestern runs Bast in production\./g) || []).length !== 1) throw new Error("homepage repeats the Lurie line");
