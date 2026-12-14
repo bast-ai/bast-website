@@ -269,7 +269,7 @@ function assertGlobalHeader(contents, label) {
     throw new Error(`Expected exactly nine primary links on ${label} page; found ${primaryLinkCount}`);
   }
   const NAV_LINKS = [
-    ["/#why-ontology", "Why ontology"],
+    ["/market/", "Why ontology"],
     ["/about/#timeline-title", "Since 2022"],
     ["/bastcare/", "BastCare"],
     ["/pilot/", "Founding partners"],
