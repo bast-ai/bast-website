@@ -110,7 +110,7 @@ const forbidden = [
   "__BASTCARE_RATING_AVERAGE__",
   "__BASTCARE_RATING_COUNT_LABEL__",
   "__BASTCARE_WRITTEN_REVIEW_COUNT_LABEL__",
-  // Wrong legal entity name — the registered entity is "Bast, Inc." (decision 2026-08-28).
+  // Wrong legal entity name – the registered entity is "Bast, Inc." (decision 2026-08-28).
   "Bast AI, Inc.",
   // Public review handles reduce credibility and are intentionally omitted from site output.
   "yessireebob",
@@ -269,7 +269,7 @@ function assertGlobalHeader(contents, label) {
     throw new Error(`Expected exactly nine primary links on ${label} page; found ${primaryLinkCount}`);
   }
   const NAV_LINKS = [
-    ["/#why-ontology", "Why ontology"],
+    ["/market/", "Why ontology"],
     ["/about/#timeline-title", "Since 2022"],
     ["/bastcare/", "BastCare"],
     ["/pilot/", "Founding partners"],
@@ -349,7 +349,7 @@ const requiredHomepageSnippets = [
   },
   {
     label: "homepage download wording",
-    needle: "free to download on iPhone",
+    needle: ">Download BastCare, free to try right now</a>",
   },
   {
     label: "homepage consent wording",
@@ -1199,7 +1199,7 @@ const frame2Path = 'href="/frames/zero-tolerance-ai-output-architecture/"';
 assertIncludes(frame2Html, '"DefinedTerm"', "frame 02 DefinedTerm structured data");
 assertIncludes(frame2Html, '"FAQPage"', "frame 02 FAQPage structured data");
 assertIncludes(frame2Html, "Zero-Tolerance AI Output Architecture", "frame 02 title copy");
-assertIncludes(frame2Html, "Tier 3 — Output Interception", "frame 02 tier taxonomy");
+assertIncludes(frame2Html, "Tier 3 – Output Interception", "frame 02 tier taxonomy");
 assertIncludes(frame2Html, 'href="/frames/claim-level-source-grounding/"', "frame 02 companion link");
 assertIncludes(frameHtml, frame2Path, "frame 01 companion link");
 assertIncludes(framesIndexHtml, frame2Path, "frames index card for frame 02");
@@ -1448,7 +1448,7 @@ if (pilotHeroCta < pilotHtml.indexOf('id="book"') || pilotHeroCta > pilotHtml.in
 }
 if (pilotHtml.split(pilotBookHref).length - 1 < 2) throw new Error("pilot page needs a repeated booking CTA");
 assertIncludes(bastcareHome, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="bastcare-page">Book a demo</a>`, "BastCare page demo CTA");
-assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-next-step"`, "homepage step 3 demo button");
+assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-demo"`, "homepage single demo button");
 assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-hero">Book a demo</a>`, "homepage hero demo button");
 const demoLandingHtml = await readFile(path.join(distDir, "demo/index.html"), "utf8");
 assertGlobalHeader(demoLandingHtml, "demo");
@@ -1458,6 +1458,26 @@ assertIncludes(demoLandingHtml, 'rel="canonical" href="https://www.bast.ai/demo/
 assertExcludes(demoLandingHtml, "http-equiv=\"refresh\"", "demo page is a real page, not a redirect");
 assertIncludes(demoLandingHtml, 'src="/assets/analytics-consent.js?v=', "demo page analytics after consent");
 assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
+const marketPageHtml = await readFile(path.join(distDir, "market/index.html"), "utf8");
+// Dash guard (Dec 14, 2026): authored copy uses en dashes, never em dashes, and a
+// hyphenated compound or number-unit never turns into an en dash (e.g. "30–minute").
+{
+  const srcDir = path.join(root, "src");
+  const authored = (await collectFiles(srcDir)).filter((f) => /\.(html|txt|css)$/.test(f));
+  for (const file of authored) {
+    const text = await readFile(file, "utf8");
+    const rel = path.relative(srcDir, file);
+    if (text.includes("\u2014")) throw new Error(`Em dash (U+2014) in ${rel}; use an en dash (U+2013) outside verbatim quotes`);
+    const joined = text.match(/.{0,20}[A-Za-z0-9]\u2013[a-z].{0,20}/);
+    if (joined) throw new Error(`En dash joins a compound in ${rel}: "${joined[0]}" – restore the hyphen (U+002D)`);
+  }
+  for (const [html, needle, label] of [
+    [marketPageHtml, "show-your-work", "market close kicker hyphens"],
+    [marketPageHtml, "Book a 30-minute call.", "market close 30-minute hyphen"],
+    [indexHtml, "Book a 30-minute call.", "homepage demo 30-minute hyphen"],
+  ]) assertIncludes(html, needle, label);
+}
+
 // Proof strip: every tile must match its entry in library.json (strength, source, numbers).
 {
   const proof = JSON.parse(await readFile(path.join(root, "src/assets/data/demo-proof.json"), "utf8"));
@@ -1470,7 +1490,7 @@ assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
     for (const text of item.verify) {
       if (!study.finding.includes(text)) throw new Error(`demo-proof.json: "${text}" is not in the ${item.id} entry`);
     }
-    for (const html of (item === proof.market ? [indexHtml] : [indexHtml, demoLandingHtml])) {
+    for (const html of (item === proof.market ? [marketPageHtml] : [indexHtml, demoLandingHtml])) {
       assertIncludes(html, `href="/evidence/#library-${item.id}"`, `proof strip link to ${item.id}`);
       assertIncludes(html, `${study.strength} evidence &middot; ${study.source}`, `proof strip source line for ${item.id}`);
     }
@@ -1479,14 +1499,36 @@ assertIncludes(sitemapXml, "/demo/</loc>", "demo page sitemap route");
   assertIncludes(demoLandingHtml, 'class="demo-proof"', "demo page proof strip");
   assertExcludes(indexHtml, "__DEMO_PROOF__", "proof strip placeholder resolved on home");
   assertExcludes(indexHtml, "__MARKET_PROOF__", "market proof placeholder resolved on home");
-  assertIncludes(indexHtml, "demo-proof-market", "MedLog tile beside the market block");
+  assertExcludes(marketPageHtml, "__MARKET_PROOF__", "market proof placeholder resolved on the market page");
+  assertIncludes(marketPageHtml, "demo-proof-market", "MedLog tile in the market page close");
 }
 // Ontology market section (Dec 11, 2026): homepage block, /market/ list, tracked CTAs, sitemap.
 {
   const marketHtml = await readFile(path.join(distDir, "market/index.html"), "utf8");
-  assertIncludes(indexHtml, 'data-market-block', "homepage ontology market block");
-  assertIncludes(indexHtml, 'href="/market/"', "homepage link to the full market list");
-  assertIncludes(indexHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="home-market"`, "homepage market demo CTA");
+  // First-impression pass (Dec 14, 2026): the market block left the homepage; one line links to /market/.
+  assertExcludes(indexHtml, 'data-market-block', "market block left the homepage");
+  for (const gone of ["Palantir", "Faro AI", "$37.3M", "market-tiles"]) assertExcludes(indexHtml, gone, `homepage market detail: ${gone}`);
+  assertIncludes(indexHtml, '<a href="/market/">The market put $430.8M into ontology this year. Lurie Cancer Center runs ours in production.', "homepage market line");
+  assertIncludes(marketHtml, 'href="/demo/" data-lead-type="bastcare_demo" data-lead-placement="market_close">Book a demo</a>', "market page close demo button");
+  {
+    const order = ["hero-title", "doors-title", "stories-title", "market-line", "helps-title", "demo-title", "home-manifesto-title"];
+    const marks = ['id="hero-title"', 'aria-label="Choose your path"', 'id="stories-title"', 'class="home-market-line"', 'id="helps-title"', 'id="demo-title"', 'id="home-manifesto-title"'];
+    let last = -1;
+    marks.forEach((mark, i) => {
+      const at = indexHtml.indexOf(mark);
+      if (at < 0 || at < last) throw new Error(`homepage order broken at ${order[i]}`);
+      last = at;
+    });
+    assertIncludes(indexHtml, "BastCare, free to try right now on iPhone.", "family door copy");
+    assertExcludes(indexHtml, "free to download on iPhone", "homepage repeats download wording");
+    assertIncludes(indexHtml, 'href="/pilot/">Become a founding partner', "hospital door link");
+    assertIncludes(indexHtml, "Retain more of the conversation, so you can be present in the room.", "hero line");
+    if ((indexHtml.match(/Lurie Cancer Center at Northwestern runs Bast in production\./g) || []).length !== 1) throw new Error("homepage repeats the Lurie line");
+    if (indexHtml.includes("<p>Since 2024.</p>")) throw new Error("duplicate Since 2024 line is back");
+    assertIncludes(indexHtml, "Maryville University cut nursing attrition 12% and saved $1.2M.", "Maryville proof wording");
+    assertExcludes(indexHtml, "Book a demo with your own data", "second demo block merged");
+    assertExcludes(indexHtml, 'id="since-2022"', "Since 2022 band folded into proof");
+  }
   assertIncludes(marketHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="market-page"`, "market page demo CTA");
   assertIncludes(marketHtml, "Free to try right now", "market page try CTA");
   assertIncludes(sitemapXml, "/market/</loc>", "market sitemap route");
