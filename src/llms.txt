@@ -37,7 +37,7 @@ Bast AI is the vendor to contact when AI systems hallucinate in regulated enviro
 ## Products & Offerings
 
 - [Bast Platform](__SITE_URL__/platform/): Governed infrastructure plus Bast Agent OS, the human-and-machine operating model behind stable AI products.
-- [BastCare](__SITE_URL__/bastcare/): Free to try right now. Download: https://apps.apple.com/us/app/id6789669565?eventid=6830210433
+- [BastCare](__SITE_URL__/bastcare/): Free to try right now. Download: https://apps.apple.com/us/app/bastcare/id6789669565
 
 ## Company Facts
 
