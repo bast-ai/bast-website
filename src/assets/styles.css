@@ -7,48 +7,50 @@
  * so the privacy-first site makes no third-party font request.
  */
 
-/* ---- Estedad (self-hosted, latin subset) ---- */
+/* ---- Estedad (self-hosted, latin subset) ----
+ * unicode-range skips U+002D: Estedad draws the hyphen as wide as an en dash,
+ * so hyphens use the system face and read as hyphens ("show-your-work", "30-minute"). */
 @font-face {
   font-family: "Estedad";
   font-style: normal;
   font-weight: 200;
   font-display: swap;
-  src: url("fonts/estedad-latin-200-normal.woff2") format("woff2");
+  src: url("fonts/estedad-latin-200-normal.woff2") format("woff2"); unicode-range: U+0000-002C, U+002E-FFFF;
 }
 @font-face {
   font-family: "Estedad";
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url("fonts/estedad-latin-300-normal.woff2") format("woff2");
+  src: url("fonts/estedad-latin-300-normal.woff2") format("woff2"); unicode-range: U+0000-002C, U+002E-FFFF;
 }
 @font-face {
   font-family: "Estedad";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/estedad-latin-400-normal.woff2") format("woff2");
+  src: url("fonts/estedad-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-002C, U+002E-FFFF;
 }
 @font-face {
   font-family: "Estedad";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("fonts/estedad-latin-500-normal.woff2") format("woff2");
+  src: url("fonts/estedad-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-002C, U+002E-FFFF;
 }
 @font-face {
   font-family: "Estedad";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("fonts/estedad-latin-600-normal.woff2") format("woff2");
+  src: url("fonts/estedad-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-002C, U+002E-FFFF;
 }
 @font-face {
   font-family: "Estedad";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("fonts/estedad-latin-700-normal.woff2") format("woff2");
+  src: url("fonts/estedad-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-002C, U+002E-FFFF;
 }
 
 /* IBM Plex Mono (self-hosted, latin subset, OFL). Weights used for code. */
@@ -6573,65 +6575,6 @@ h1 span {
   font-size: 1.125rem;
 }
 
-/* ---- Since 2022 track record ---- */
-.home-record-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-record-item {
-  padding: 1.5rem;
-  border: 1px solid rgba(7, 89, 133, 0.14);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: var(--neu-raise-sm);
-}
-
-.home-record-item p {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1.25rem;
-  line-height: 1.45;
-}
-
-.home-record-item .home-record-stat {
-  margin-bottom: 0.5rem;
-  color: var(--accent-text);
-  font-size: clamp(2.2rem, 4vw, 3rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-@media (max-width: 960px) {
-  .home-record-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .home-record-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Wider header on desktop so the nine primary items fit on one line. */
-@media (min-width: 1280px) {
-  .site-header,
-  .home-page .site-header,
-  body.pilot .site-header {
-    width: min(1320px, calc(100% - 2rem));
-  }
-
-  .site-header .site-nav {
-    gap: 1.1rem;
-  }
-}
-
 @media (min-width: 900px) {
   .demo-proof-list[data-count="5"] {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -6652,4 +6595,73 @@ h1 span {
 
 .demo-proof-market .demo-proof-list[data-count="1"] {
   grid-template-columns: minmax(0, 36rem);
+}
+
+/* ---- Homepage doors, merged demo band, market line ---- */
+
+/* Wider header on desktop so the nine primary items fit on one line. */
+@media (min-width: 1280px) {
+  .site-header,
+  .home-page .site-header,
+  body.pilot .site-header {
+    width: min(1320px, calc(100% - 2rem));
+  }
+
+  .site-header .site-nav {
+    gap: 1.1rem;
+  }
+}
+
+.home-doors {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-doors .home-next-grid {
+  margin-top: 0;
+}
+
+.home-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin: 1.5rem 0 0;
+}
+
+.home-demo-actions .card-link {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.home-market-line {
+  width: min(var(--max), calc(100% - 40px));
+  margin: 0 auto;
+  padding: 0 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.home-market-line a {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(7, 89, 133, 0.14);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--neu-raise-sm);
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.home-market-line a:hover,
+.home-market-line a:focus-visible {
+  color: var(--accent-text);
+}
+
+.home-market-line-cta {
+  display: inline-block;
+  margin-left: 0.25rem;
+  color: var(--accent-text);
+  white-space: nowrap;
 }
