@@ -14,6 +14,7 @@ const requiredFiles = [
   "assets/manifesto/data-belonging-periwinkle-organic.gif",
   "assets/manifesto/robert-w-beth-manifesto-retold.pdf",
   "manifesto/part-ii/index.html",
+  "manifesto/part-ii/original/index.html",
   "assets/manifesto/part-ii/rosetta-stone.jpg",
   "assets/manifesto/part-ii/rosetta-stone-share.jpg",
   "assets/manifesto/part-ii/gripsholm-lion.jpg",
@@ -1139,12 +1140,35 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
 
 // Manifesto Part II (Beth Rudden, 2026-12-06): linked from the opening's
 // publication history, in the sitemap, sources anchored, images credited.
+// Beth's original essay lives at /manifesto/part-ii/original/ (Beth, 2026-12-15:
+// /manifesto/part-ii/ now carries Robert W. Beth's retelling, linked to her original).
 {
   const openingHtml = await readFile(path.join(distDir, "manifesto/index.html"), "utf8");
-  const partTwoHtml = await readFile(path.join(distDir, "manifesto/part-ii/index.html"), "utf8");
+  const retoldHtml = await readFile(path.join(distDir, "manifesto/part-ii/index.html"), "utf8");
+  const partTwoHtml = await readFile(path.join(distDir, "manifesto/part-ii/original/index.html"), "utf8");
   assertIncludes(openingHtml, 'href="/manifesto/part-ii/"', "opening manifesto link to Part II");
   assertIncludes(sitemapXml, "/manifesto/part-ii/</loc>", "manifesto Part II sitemap route");
+  assertIncludes(sitemapXml, "/manifesto/part-ii/original/</loc>", "manifesto Part II original sitemap route");
   assertIncludes(partTwoHtml, 'href="/manifesto/"', "Part II link to the opening");
+  assertIncludes(partTwoHtml, 'manifesto/part-ii/original/">', "Part II original canonical URL");
+  // The retelling keeps the Part II URL, title and share image, and links Beth's original.
+  assertIncludes(retoldHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title kept on the retelling");
+  assertIncludes(retoldHtml, "/assets/manifesto/part-ii/rosetta-stone-share.jpg", "Part II share image kept on the retelling");
+  assertIncludes(retoldHtml, 'class="manifesto-choice"', "Beth's statement at the top of the retelling");
+  assertIncludes(retoldHtml, '<a href="/manifesto/part-ii/original/">Read my original version here</a>', "retelling link to Beth's original");
+  assertIncludes(retoldHtml, '<details class="manifesto-note manifesto-lineage">', "retelling editorial lineage note");
+  assertIncludes(retoldHtml, 'href="/manifesto/part-ii/original/#sources-and-lineage"', "retelling link to Beth's numbered sources");
+  assertIncludes(retoldHtml, 'href="/manifesto/"', "retelling link to the opening");
+  assertIncludes(retoldHtml, 'class="manifesto-series"', "retelling series block");
+  assertIncludes(retoldHtml, '"name": "Robert W. Beth"', "retelling author in structured data");
+  assertExcludes(retoldHtml, "\u2014", "em dash in the Part II retelling");
+  if ((retoldHtml.match(/<table class="manifesto-table/g) || []).length !== 2) throw new Error("Part II retelling needs the patents table and the who's who table");
+  const choiceAt = retoldHtml.indexOf('class="manifesto-choice"');
+  const textAt = retoldHtml.indexOf('class="manifesto-text"');
+  if (choiceAt < 0 || textAt < 0 || choiceAt > textAt) throw new Error("Beth's statement must come before the retelling text");
+  for (const [, anchor] of retoldHtml.matchAll(/href="\/manifesto\/part-ii\/original\/#([^"]+)"/g)) {
+    assertIncludes(partTwoHtml, 'id="' + anchor + '"', "retelling anchor into the original: " + anchor);
+  }
   for (let n = 1; n <= 10; n += 1) assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II source ${n}`);
   for (const [, n] of partTwoHtml.matchAll(/href="#source-(\d+)"/g)) {
     assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II citation target ${n}`);
@@ -1155,7 +1179,7 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
   assertExcludes(partTwoHtml, "\u2014", "em dash in manifesto Part II");
   assertExcludes(partTwoHtml, 'id="source-11"', "Part II has ten sources");
   assertIncludes(partTwoHtml, 'id="changelog"', "Part II changelog");
-  assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title en dash");
+  assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II, original essay \u2013 Beth Rudden", "Part II original title en dash");
   assertIncludes(partTwoHtml, "Bast holds 5 patents", "Part II five-patent count");
   assertExcludes(openingHtml, "\u2014", "em dash in the opening manifesto");
   // Editorial pull quotes: aria-hidden asides that repeat Beth's exact sentences.
