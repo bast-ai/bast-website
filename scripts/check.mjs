@@ -276,7 +276,7 @@ function assertGlobalHeader(contents, label) {
     ["/evidence/", "Evidence library"],
     ["/platform/", "Platform"],
     ["/manifesto/", "Manifesto"],
-    ["https://apps.apple.com/us/app/id6789669565?eventid=6830210433", "Download BastCare"],
+    ["https://apps.apple.com/us/app/bastcare/id6789669565", "Download BastCare"],
     ["https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled", "Book a demo"],
   ];
   for (const [href, text] of NAV_LINKS) {
@@ -676,14 +676,14 @@ assertIncludes(analyticsConsentJs, 'window.bastTrack("book_call_click"', "foundi
 assertIncludes(siteJs, 'lead_type: "contact"', "contact lead type on confirmed leads");
 assertIncludes(appleAssociation, "N9WW75Q3VS.ai.bast.careloop", "BastCare App ID association");
 assertIncludes(appleAssociation, '"/careteam/invite"', "CareTeam invitation path");
-assertIncludes(careteamInvite, 'href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433"', "BastCare installation link");
+assertIncludes(careteamInvite, 'href="https://apps.apple.com/us/app/bastcare/id6789669565"', "BastCare installation link");
 assertIncludes(careteamInvite, "After installing, return to the invitation message", "post-install invitation recovery");
 assertIncludes(careteamInvite, 'name="referrer" content="no-referrer"', "invitation referrer protection");
 assertExcludes(careteamInvite, "current TestFlight invitation", "obsolete tester-only installation instructions");
 assertExcludes(careteamInvite, "analytics-consent", "analytics on private invitation fallback");
 assertExcludes(careteamInvite, "location.hash", "invitation token parsing in website fallback");
 
-const bastcareEventUrl = "https://apps.apple.com/us/app/id6789669565?eventid=6830210433";
+const bastcareEventUrl = "https://apps.apple.com/us/app/bastcare/id6789669565";
 const bastcarePages = [
   [bastcareHome, "home"],
   [bastcarePrivacy, "privacy"],
@@ -1003,7 +1003,7 @@ assertIncludes(principlesHtml, 'href="/frames/claim-level-source-grounding/"', "
 assertIncludes(llmsTxt, "Bast, Inc.", "llms.txt legal entity");
 assertIncludes(llmsTxt, "/platform/", "llms.txt Platform entry");
 assertIncludes(llmsTxt, "nine languages", "llms.txt BastCare languages");
-assertIncludes(llmsTxt, "eventid=6830210433", "llms.txt event install URL");
+assertIncludes(llmsTxt, bastcareEventUrl, "llms.txt main App Store listing");
 assertExcludes(llmsTxt, "Not a medical device", "llms.txt medical-device marketing line");
 assertIncludes(llmsTxt, "/demos/", "llms.txt Demos entry");
 assertIncludes(llmsTxt, "/frames/claim-level-source-grounding/", "llms.txt frame entry");
@@ -1332,7 +1332,7 @@ for (const file of files) {
     }
     for (const match of contents.matchAll(/https:\/\/apps\.apple\.com\/[^"'\s)<]+/g)) {
       const url = match[0].replace(/&amp;/g, "&");
-      if (url !== "https://apps.apple.com/us/app/id6789669565?eventid=6830210433") {
+      if (url !== "https://apps.apple.com/us/app/bastcare/id6789669565") {
         throw new Error(`App Store URL must be the event install link in ${rel}: ${match[0]}`);
       }
     }
