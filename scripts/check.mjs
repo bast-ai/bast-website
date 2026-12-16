@@ -14,6 +14,7 @@ const requiredFiles = [
   "assets/manifesto/data-belonging-periwinkle-organic.gif",
   "assets/manifesto/robert-w-beth-manifesto-retold.pdf",
   "manifesto/part-ii/index.html",
+  "manifesto/part-ii/original/index.html",
   "assets/manifesto/part-ii/rosetta-stone.jpg",
   "assets/manifesto/part-ii/rosetta-stone-share.jpg",
   "assets/manifesto/part-ii/gripsholm-lion.jpg",
@@ -276,7 +277,7 @@ function assertGlobalHeader(contents, label) {
     ["/evidence/", "Evidence library"],
     ["/platform/", "Platform"],
     ["/manifesto/", "Manifesto"],
-    ["https://apps.apple.com/us/app/id6789669565?eventid=6830210433", "Download BastCare"],
+    ["https://apps.apple.com/us/app/bastcare/id6789669565", "Download BastCare"],
     ["https://bookings.cloud.microsoft/book/MeetwithBethRudden@bast.ai/?ismsaljsauthenabled", "Book a demo"],
   ];
   for (const [href, text] of NAV_LINKS) {
@@ -676,14 +677,14 @@ assertIncludes(analyticsConsentJs, 'window.bastTrack("book_call_click"', "foundi
 assertIncludes(siteJs, 'lead_type: "contact"', "contact lead type on confirmed leads");
 assertIncludes(appleAssociation, "N9WW75Q3VS.ai.bast.careloop", "BastCare App ID association");
 assertIncludes(appleAssociation, '"/careteam/invite"', "CareTeam invitation path");
-assertIncludes(careteamInvite, 'href="https://apps.apple.com/us/app/id6789669565?eventid=6830210433"', "BastCare installation link");
+assertIncludes(careteamInvite, 'href="https://apps.apple.com/us/app/bastcare/id6789669565"', "BastCare installation link");
 assertIncludes(careteamInvite, "After installing, return to the invitation message", "post-install invitation recovery");
 assertIncludes(careteamInvite, 'name="referrer" content="no-referrer"', "invitation referrer protection");
 assertExcludes(careteamInvite, "current TestFlight invitation", "obsolete tester-only installation instructions");
 assertExcludes(careteamInvite, "analytics-consent", "analytics on private invitation fallback");
 assertExcludes(careteamInvite, "location.hash", "invitation token parsing in website fallback");
 
-const bastcareEventUrl = "https://apps.apple.com/us/app/id6789669565?eventid=6830210433";
+const bastcareAppStoreUrl = "https://apps.apple.com/us/app/bastcare/id6789669565";
 const bastcarePages = [
   [bastcareHome, "home"],
   [bastcarePrivacy, "privacy"],
@@ -721,7 +722,7 @@ for (const [contents, label] of bastcarePages) {
   }
   const bastcareColumn = contents.match(/<p class="footer-head">BastCare<\/p>([\s\S]*?)<\/div>/);
   if (!bastcareColumn) throw new Error(`Missing BastCare footer column on ${label} page`);
-  assertIncludes(bastcareColumn[1], `href="${bastcareEventUrl}"`, `event install link on ${label} page`);
+  assertIncludes(bastcareColumn[1], `href="${bastcareAppStoreUrl}"`, `main App Store listing on ${label} page`);
   assertIncludes(bastcareColumn[1], ">Legal<", `Legal label on ${label} page`);
   assertExcludes(bastcareColumn[1], "How BastCare works", `How BastCare works label on ${label} page`);
   assertExcludes(bastcareColumn[1], "Privacy Q&amp;A", `separate privacy Q&A footer label on ${label} page`);
@@ -865,9 +866,9 @@ assertIncludes(bastcareHome, "BastCare summaries created", "BastCare aggregate p
 assertIncludes(bastcareHome, 'data-app-store-placement="hero"', "hero App Store download action");
 assertIncludes(bastcareHome, 'data-app-store-placement="tour"', "tour App Store download action");
 assertIncludes(bastcareHome, 'data-app-store-placement="proof"', "proof App Store download action");
-const bastcareAppStoreLink = `href="${bastcareEventUrl}"`;
+const bastcareAppStoreLink = `href="${bastcareAppStoreUrl}"`;
 if (bastcareHome.split(bastcareAppStoreLink).length - 1 < 3) {
-  throw new Error("BastCare event install link must appear in the download actions");
+  throw new Error("BastCare main App Store listing must appear in the download actions");
 }
 assertIncludes(siteJs, "value >= 1000000", "token counters use millions at one million");
 assertIncludes(siteJs, "return `${whole}.0M`", "million token counters keep a decimal place");
@@ -1003,7 +1004,7 @@ assertIncludes(principlesHtml, 'href="/frames/claim-level-source-grounding/"', "
 assertIncludes(llmsTxt, "Bast, Inc.", "llms.txt legal entity");
 assertIncludes(llmsTxt, "/platform/", "llms.txt Platform entry");
 assertIncludes(llmsTxt, "nine languages", "llms.txt BastCare languages");
-assertIncludes(llmsTxt, "eventid=6830210433", "llms.txt event install URL");
+assertIncludes(llmsTxt, bastcareAppStoreUrl, "llms.txt main App Store listing");
 assertExcludes(llmsTxt, "Not a medical device", "llms.txt medical-device marketing line");
 assertIncludes(llmsTxt, "/demos/", "llms.txt Demos entry");
 assertIncludes(llmsTxt, "/frames/claim-level-source-grounding/", "llms.txt frame entry");
@@ -1139,12 +1140,35 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
 
 // Manifesto Part II (Beth Rudden, 2026-12-06): linked from the opening's
 // publication history, in the sitemap, sources anchored, images credited.
+// Beth's original essay lives at /manifesto/part-ii/original/ (Beth, 2026-12-15:
+// /manifesto/part-ii/ now carries Robert W. Beth's retelling, linked to her original).
 {
   const openingHtml = await readFile(path.join(distDir, "manifesto/index.html"), "utf8");
-  const partTwoHtml = await readFile(path.join(distDir, "manifesto/part-ii/index.html"), "utf8");
+  const retoldHtml = await readFile(path.join(distDir, "manifesto/part-ii/index.html"), "utf8");
+  const partTwoHtml = await readFile(path.join(distDir, "manifesto/part-ii/original/index.html"), "utf8");
   assertIncludes(openingHtml, 'href="/manifesto/part-ii/"', "opening manifesto link to Part II");
   assertIncludes(sitemapXml, "/manifesto/part-ii/</loc>", "manifesto Part II sitemap route");
+  assertIncludes(sitemapXml, "/manifesto/part-ii/original/</loc>", "manifesto Part II original sitemap route");
   assertIncludes(partTwoHtml, 'href="/manifesto/"', "Part II link to the opening");
+  assertIncludes(partTwoHtml, 'manifesto/part-ii/original/">', "Part II original canonical URL");
+  // The retelling keeps the Part II URL, title and share image, and links Beth's original.
+  assertIncludes(retoldHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title kept on the retelling");
+  assertIncludes(retoldHtml, "/assets/manifesto/part-ii/rosetta-stone-share.jpg", "Part II share image kept on the retelling");
+  assertIncludes(retoldHtml, 'class="manifesto-choice"', "Beth's statement at the top of the retelling");
+  assertIncludes(retoldHtml, '<a href="/manifesto/part-ii/original/">Read my original version here</a>', "retelling link to Beth's original");
+  assertIncludes(retoldHtml, '<details class="manifesto-note manifesto-lineage">', "retelling editorial lineage note");
+  assertIncludes(retoldHtml, 'href="/manifesto/part-ii/original/#sources-and-lineage"', "retelling link to Beth's numbered sources");
+  assertIncludes(retoldHtml, 'href="/manifesto/"', "retelling link to the opening");
+  assertIncludes(retoldHtml, 'class="manifesto-series"', "retelling series block");
+  assertIncludes(retoldHtml, '"name": "Robert W. Beth"', "retelling author in structured data");
+  assertExcludes(retoldHtml, "\u2014", "em dash in the Part II retelling");
+  if ((retoldHtml.match(/<table class="manifesto-table/g) || []).length !== 2) throw new Error("Part II retelling needs the patents table and the who's who table");
+  const choiceAt = retoldHtml.indexOf('class="manifesto-choice"');
+  const textAt = retoldHtml.indexOf('class="manifesto-text"');
+  if (choiceAt < 0 || textAt < 0 || choiceAt > textAt) throw new Error("Beth's statement must come before the retelling text");
+  for (const [, anchor] of retoldHtml.matchAll(/href="\/manifesto\/part-ii\/original\/#([^"]+)"/g)) {
+    assertIncludes(partTwoHtml, 'id="' + anchor + '"', "retelling anchor into the original: " + anchor);
+  }
   for (let n = 1; n <= 10; n += 1) assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II source ${n}`);
   for (const [, n] of partTwoHtml.matchAll(/href="#source-(\d+)"/g)) {
     assertIncludes(partTwoHtml, `id="source-${n}"`, `Part II citation target ${n}`);
@@ -1155,7 +1179,7 @@ assertIncludes(aboutHtml, "/assets/manifesto/data-belonging-periwinkle-organic.p
   assertExcludes(partTwoHtml, "\u2014", "em dash in manifesto Part II");
   assertExcludes(partTwoHtml, 'id="source-11"', "Part II has ten sources");
   assertIncludes(partTwoHtml, 'id="changelog"', "Part II changelog");
-  assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II \u2013 Beth Rudden", "Part II title en dash");
+  assertIncludes(partTwoHtml, "<title>The Ontological Rosetta Stone, Part II, original essay \u2013 Beth Rudden", "Part II original title en dash");
   assertIncludes(partTwoHtml, "Bast holds 5 patents", "Part II five-patent count");
   assertExcludes(openingHtml, "\u2014", "em dash in the opening manifesto");
   // Editorial pull quotes: aria-hidden asides that repeat Beth's exact sentences.
@@ -1332,8 +1356,11 @@ for (const file of files) {
     }
     for (const match of contents.matchAll(/https:\/\/apps\.apple\.com\/[^"'\s)<]+/g)) {
       const url = match[0].replace(/&amp;/g, "&");
-      if (url !== "https://apps.apple.com/us/app/id6789669565?eventid=6830210433") {
-        throw new Error(`App Store URL must be the event install link in ${rel}: ${match[0]}`);
+      if (/eventid/i.test(decodeURIComponent(url.replace(/%(?![0-9a-f]{2})/gi, "%25")))) {
+        throw new Error(`Ended App Store event link (eventid) in ${rel}: ${match[0]}`);
+      }
+      if (url !== "https://apps.apple.com/us/app/bastcare/id6789669565") {
+        throw new Error(`App Store URL must be the main BastCare listing in ${rel}: ${match[0]}`);
       }
     }
   }
@@ -1544,7 +1571,7 @@ const marketPageHtml = await readFile(path.join(distDir, "market/index.html"), "
 }
 assertIncludes(privacyHtml, "The evidence library uses the same consent-based analytics as the rest of the site.", "privacy page evidence analytics line");
 if (pilotHtml.split(`${pilotBookHref} data-lead-type="founding_partner"`).length - 1 < 2) throw new Error("every pilot booking CTA needs founding_partner lead tracking");
-assertIncludes(pilotHtml, `href="${bastcareEventUrl}"`, "pilot App Store link");
+assertIncludes(pilotHtml, `href="${bastcareAppStoreUrl}"`, "pilot App Store link");
 assertExcludes(pilotHtml, 'href="/assets/bastcare-pilot-one-pager.pdf"', "pilot page does not feature the one-pager");
 assertIncludes(pilotHtml, 'alt="Beth Rudden with her sister"', "pilot photo alt text");
 assertIncludes(pilotHtml, "Your pilot measures results with the Zarit caregiver survey.", "pilot Zarit measure");
@@ -1620,9 +1647,9 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
   }
   assertIncludes(evidenceHtml, '<meta name="referrer" content="no-referrer">', "evidence referrer policy");
   assertIncludes(evidenceHtml, `<link rel="canonical" href="${evidenceSiteUrl}/evidence/">`, "evidence canonical URL");
-  assertIncludes(evidenceHtml, '<time datetime="2026-12-11">December 11, 2026</time>', "evidence last-updated date");
-  assertIncludes(evidenceHtml, '<span data-evidence-count>92</span> studies', "evidence header study count");
-  assertIncludes(evidenceHtml, 'All <span data-evidence-count>92</span> studies', "evidence library study count");
+  assertIncludes(evidenceHtml, '<time datetime="2026-12-15">December 15, 2026</time>', "evidence last-updated date");
+  assertIncludes(evidenceHtml, '<span data-evidence-count>98</span> studies', "evidence header study count");
+  assertIncludes(evidenceHtml, 'All <span data-evidence-count>98</span> studies', "evidence library study count");
   assertIncludes(evidenceHtml, "Updated when we add studies", "evidence updates when studies are added");
   assertExcludes(evidenceHtml, "weekly", "evidence page does not claim a weekly refresh");
   assertIncludes(evidenceHtml, "preliminary vendor report", "Kansas pilot vendor-report label");
@@ -1684,22 +1711,22 @@ for (const [contents, label] of [[bastcarePrivacy, "BastCare legal page"]]) {
   {
     const libraryFile = path.join(distDir, "assets/data/library.json");
     const libraryBytes = await readFile(libraryFile);
-    if (libraryBytes.length !== 104794) {
-      throw new Error(`library.json must be 104794 bytes, found ${libraryBytes.length}`);
+    if (libraryBytes.length !== 113377) {
+      throw new Error(`library.json must be 113377 bytes, found ${libraryBytes.length}`);
     }
     const librarySha = createHash("sha256").update(libraryBytes).digest("hex");
-    if (librarySha !== "e0775f8dfec1aa37852765c6fa022563b03c885c5afd89674e8f3c2b7d4d9112") {
+    if (librarySha !== "0a4bad62d0afb913cde398cf07bbbab5967efb123dce536116d7f671529ebc65") {
       throw new Error(`library.json sha256 mismatch: ${librarySha}`);
     }
     const libraryJson = JSON.parse(libraryBytes.toString("utf8"));
-    if (!Array.isArray(libraryJson.studies) || libraryJson.studies.length !== 92) {
-      throw new Error("library.json must contain 92 studies");
+    if (!Array.isArray(libraryJson.studies) || libraryJson.studies.length !== 98) {
+      throw new Error("library.json must contain 98 studies");
     }
     if (libraryJson.studies.some((study) => study && study.id === "B12")) {
       throw new Error("retracted study B12 is still in the library");
     }
-    if (libraryJson.lastUpdated !== "2026-12-11") {
-      throw new Error(`library.json lastUpdated must be 2026-12-11, found ${libraryJson.lastUpdated}`);
+    if (libraryJson.lastUpdated !== "2026-12-15") {
+      throw new Error(`library.json lastUpdated must be 2026-12-15, found ${libraryJson.lastUpdated}`);
     }
   }
   const evidenceUrls = evidenceJs.match(/https?:\/\/[^\s"'`)]+/g) || [];

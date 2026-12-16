@@ -227,3 +227,36 @@ a.manifesto-series-card .manifesto-series-action { text-decoration: underline; t
 @media print {
   .manifesto-series-strip, .manifesto-series { display: none; }
 }
+
+/* ==== Part II, retold (Robert W. Beth, Dec 2026). Same Part II tokens.
+   Readers 70+: 18px minimum, near-black ink. ==== */
+.manifesto-choice {
+  box-sizing: border-box; max-width: var(--mp-measure); margin: 0 auto clamp(2.5rem, 5vw, 3.5rem); padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--mp-blue); border-radius: 16px; background: #f5f7fa; box-shadow: 4px 4px 12px rgba(13, 41, 53, 0.08);
+  color: var(--ink); font-size: clamp(1.1875rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.6;
+}
+.manifesto-choice p { margin: 0 0 0.5rem; }
+.manifesto-choice p:last-child { margin-bottom: 0; }
+.manifesto-choice a { color: var(--mp-blue-deep); font-weight: var(--fw-semibold); text-underline-offset: 0.2em; }
+.manifesto-choice-sign { font-weight: var(--fw-semibold); }
+.manifesto-retold .manifesto-text p.manifesto-retold-intro { font-style: italic; }
+.manifesto-part-two .manifesto-text h3 {
+  margin-top: 2.75rem; margin-bottom: 1rem; font-size: clamp(1.5rem, 1.15rem + 1.1vw, 1.9rem);
+  font-weight: var(--fw-semibold); line-height: 1.25; letter-spacing: -0.015em; color: var(--ink);
+}
+.manifesto-retold-quote { margin-top: 2rem; margin-bottom: 2rem; padding-left: 1.25rem; border-left: 4px solid var(--mp-blue); }
+.manifesto-part-two .manifesto-text .manifesto-retold-quote p { margin: 0; font-style: italic; font-size: 1.1em; line-height: 1.55; color: var(--ink); }
+.manifesto-list-numbered { list-style: decimal; }
+.manifesto-part-two .manifesto-text > .manifesto-table-wrap { max-width: var(--mp-wide); margin: 2rem auto 2.5rem; overflow-x: auto; border-radius: 16px; }
+.manifesto-table-wrap:focus-visible { outline: 3px solid var(--mp-blue); outline-offset: 4px; }
+.manifesto-table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 1.125rem; line-height: 1.5; color: var(--ink); }
+.manifesto-table-who { min-width: 46rem; }
+.manifesto-table th, .manifesto-table td { padding: 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #c5ced6; }
+.manifesto-table thead th { background: #f5f7fa; border-bottom: 3px solid var(--mp-blue); font-weight: var(--fw-semibold); }
+.manifesto-table tbody th { font-weight: var(--fw-semibold); }
+.manifesto-part-two .manifesto-text p.manifesto-retold-source { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+@media print {
+  .manifesto-table-wrap { overflow: visible; }
+  .manifesto-table, .manifesto-table-who { min-width: 0; }
+  .manifesto-table tr { break-inside: avoid; }
+}
