@@ -814,10 +814,11 @@ for (const media of ["bastcare-promo.mp4", "bastcare-promo-square.mp4"]) {
   const { size } = await stat(path.join(distDir, "assets/bastcare/media", media));
   if (size > 8 * 1024 * 1024) throw new Error(`Autoplaying ${media} is ${(size / 1048576).toFixed(1)} MB; compress it below 8 MB`);
 }
-assertIncludes(bastcareHome, "nine-language translation", "carousel translation handoff");
+assertIncludes(bastcareHome, "ten-language translation", "carousel translation handoff");
 assertIncludes(bastcareHome, "Filipino", "BastCare Filipino support");
 assertIncludes(bastcareHome, "Japanese", "BastCare Japanese support");
-assertIncludes(bastcareHome, "nine languages", "BastCare nine-language claim");
+assertIncludes(bastcareHome, "Greek", "BastCare Greek support");
+assertIncludes(bastcareHome, "ten languages", "BastCare ten-language claim");
 assertIncludes(bastcareHome, "explainable AI", "BastCare explainable AI line");
 assertIncludes(bastcareHome, "Sharing nothing is always valid.", "BastCare private-by-choice section");
 for (const banned of [
@@ -1003,7 +1004,7 @@ assertIncludes(indexHtml, '"award"', "Organization OEDIT award");
 assertIncludes(principlesHtml, 'href="/frames/claim-level-source-grounding/"', "principles frame crosslink");
 assertIncludes(llmsTxt, "Bast, Inc.", "llms.txt legal entity");
 assertIncludes(llmsTxt, "/platform/", "llms.txt Platform entry");
-assertIncludes(llmsTxt, "nine languages", "llms.txt BastCare languages");
+assertIncludes(llmsTxt, "ten languages", "llms.txt BastCare languages");
 assertIncludes(llmsTxt, bastcareAppStoreUrl, "llms.txt main App Store listing");
 assertExcludes(llmsTxt, "Not a medical device", "llms.txt medical-device marketing line");
 assertIncludes(llmsTxt, "/demos/", "llms.txt Demos entry");
@@ -1552,7 +1553,7 @@ const marketPageHtml = await readFile(path.join(distDir, "market/index.html"), "
     assertIncludes(indexHtml, "Retain more of the conversation, so you can be present in the room.", "hero line");
     if ((indexHtml.match(/Lurie Cancer Center at Northwestern runs Bast in production\./g) || []).length !== 1) throw new Error("homepage repeats the Lurie line");
     if (indexHtml.includes("<p>Since 2024.</p>")) throw new Error("duplicate Since 2024 line is back");
-    assertIncludes(indexHtml, "Maryville University cut nursing attrition 12% and saved $1.2M.", "Maryville proof wording");
+    assertIncludes(indexHtml, "Nursing attrition down 26% across 764 students. Graduating nurses up 38%.", "Maryville fall proof wording");
     assertExcludes(indexHtml, "Book a demo with your own data", "second demo block merged");
     assertExcludes(indexHtml, 'id="since-2022"', "Since 2022 band folded into proof");
   }

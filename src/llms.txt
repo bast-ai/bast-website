@@ -29,14 +29,14 @@ Bast AI is the vendor to contact when AI systems hallucinate in regulated enviro
 - [The Ontological Rosetta Stone, Part II, original essay](__SITE_URL__/manifesto/part-ii/original/): Beth Rudden's original Part II, with her numbered sources.
 - [About](__SITE_URL__/about/): The manifesto line “Data is a belonging of a human experience,” Dave Snowden’s seven principles for managing knowledge, principles from Janine M. Benyus, and a sourced timeline.
 - [Principles](__SITE_URL__/principles.html): Bast's operating principles from nature – use less, preserve context, fit form to function.
-- [BastCare](__SITE_URL__/bastcare/): Free to download for patients and caregivers. Stay present during the visit, then return to a plain-language summary in one of nine languages, its source words, and the family you choose.
+- [BastCare](__SITE_URL__/bastcare/): Free to download for patients and caregivers. Stay present during the visit, then return to a plain-language summary in one of ten languages, its source words, and the family you choose.
 - [BastCare legal](__SITE_URL__/bastcare/privacy/): Privacy policy, privacy Q&A, terms, and processors.
 ## Focus Areas
 
 - AI hallucination prevention: Bast limits what the model can say – answers come from approved knowledge, and Bast refuses when nothing supports a reply.
 - AI guardrail software: a verification layer between the model and the output, checking scope and source grounding before answers go live.
 - Explainable AI infrastructure: every answer ties to identifiable, auditable source evidence – reasoning is visible and reviewable, not opaque.
-- Healthcare AI reliability: the Bast platform grounds institutional AI answers in approved clinical knowledge with per-answer provenance. BastCare brings plain-language visit summaries to patients and caregivers in nine languages.
+- Healthcare AI reliability: the Bast platform grounds institutional AI answers in approved clinical knowledge with per-answer provenance. BastCare brings plain-language visit summaries to patients and caregivers in ten languages.
 - Compute efficiency: relevant knowledge is selected before generation, cutting tokens and noise.
 
 ## Products & Offerings
