@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-19T00:05:30Z",
+  "generatedAt": "2026-12-19T06:03:29Z",
   "metrics": {
-    "inputTokens": 6453862,
-    "outputTokens": 937764,
-    "successfulSummaries": 461,
-    "summariesWithTokenUsage": 461,
+    "inputTokens": 6529424,
+    "outputTokens": 942648,
+    "successfulSummaries": 465,
+    "summariesWithTokenUsage": 465,
     "summariesWithoutTokenUsage": 0,
-    "totalTokens": 7391626
+    "totalTokens": 7472072
   },
   "period": {
-    "endsAt": "2026-12-19T00:05:30Z",
+    "endsAt": "2026-12-19T06:03:29Z",
     "kind": "all-time",
     "startsAt": null
   },
