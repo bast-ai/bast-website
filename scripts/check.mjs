@@ -93,6 +93,7 @@ const requiredFiles = [
   "frames/zero-tolerance-ai-output-architecture/index.html",
   "evidence/index.html",
   "market/index.html",
+  "2026/index.html",
   "assets/market.css",
   "assets/evidence.css",
   "assets/evidence.js",
@@ -1560,6 +1561,7 @@ const marketPageHtml = await readFile(path.join(distDir, "market/index.html"), "
   assertIncludes(marketHtml, `${pilotBookHref} data-lead-type="bastcare_demo" data-lead-placement="market-page"`, "market page demo CTA");
   assertIncludes(marketHtml, "Free to try right now", "market page try CTA");
   assertIncludes(sitemapXml, "/market/</loc>", "market sitemap route");
+  assertIncludes(sitemapXml, "/2026/</loc>", "2026 wrapped sitemap route");
   const marketEntries = marketHtml.match(/<li class="card market-entry"/g) || [];
   if (marketEntries.length !== 45) throw new Error(`market page lists ${marketEntries.length} entries, expected 44 companies and 1 standard`);
   for (const entryHtml of marketHtml.split('<li class="card market-entry"').slice(1)) {
