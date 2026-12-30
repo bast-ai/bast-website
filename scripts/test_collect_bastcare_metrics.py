@@ -212,16 +212,10 @@ class MetricsCollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outputTokens must be an integer >= 0"):
             MODULE.require_publishable_snapshot(boolean, 1)
 
-    def test_committed_public_file_is_publishable(self):
-        path = Path(__file__).resolve().parents[1] / "src/assets/data/bastcare-metrics.json"
-        document = json.loads(path.read_text(encoding="utf-8"))
-        validated = MODULE.require_publishable_snapshot(
-            document, document["metrics"]["successfulSummaries"]
-        )
-        self.assertEqual(
-            path.read_text(encoding="utf-8"),
-            json.dumps(validated, indent=2, sort_keys=True) + "\n",
-        )
+    def test_public_metrics_file_is_not_published(self):
+        # Wave 1 (Dec 29, 2026): the raw metrics JSON left the public site.
+        root = Path(__file__).resolve().parents[1]
+        self.assertFalse((root / "src/assets/data/bastcare-metrics.json").exists())
 
     def test_written_snapshot_matches_canonical_json(self):
         import tempfile

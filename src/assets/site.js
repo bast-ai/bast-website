@@ -226,65 +226,6 @@
     });
   }
 
-  function validBastCareReviewSnapshot(document) {
-    const rating = document && document.rating;
-    const reviews = document && document.reviews;
-    const validReviews = Array.isArray(reviews) && reviews.every((review) =>
-      review &&
-      typeof review.id === "string" && review.id.length > 0 &&
-      typeof review.title === "string" && review.title.length > 0 &&
-      typeof review.excerpt === "string" && review.excerpt.length > 0 &&
-      Number.isSafeInteger(review.rating) && review.rating >= 1 && review.rating <= 5 &&
-      typeof review.version === "string" && review.version.length > 0 &&
-      typeof review.updatedAt === "string"
-    );
-
-    return document &&
-      document.schemaVersion === 1 &&
-      document.app && document.app.id === 6789669565 &&
-      typeof document.app.appStoreUrl === "string" &&
-      document.app.appStoreUrl.startsWith("https://apps.apple.com/") &&
-      rating && typeof rating.average === "number" &&
-      rating.average >= 0 && rating.average <= 5 &&
-      Number.isSafeInteger(rating.count) && rating.count >= 0 &&
-      Number.isSafeInteger(rating.writtenReviewCount) &&
-      document.app && typeof document.app.version === "string" &&
-      /^[0-9]+(\.[0-9]+){1,3}$/.test(document.app.version) &&
-      Array.isArray(reviews) && rating.count >= reviews.length &&
-      rating.count >= rating.writtenReviewCount &&
-      validReviews;
-  }
-
-  function createBastCareReviewCard(review, index, total) {
-    const card = document.createElement("article");
-    card.className = "bastcare-review-card";
-    card.setAttribute("aria-label", "Review " + (index + 1) + " of " + total + ": " + review.title);
-
-    const headingGroup = document.createElement("div");
-    const stars = document.createElement("div");
-    stars.className = "bastcare-review-stars";
-    stars.setAttribute("aria-label", review.rating + " out of 5 stars");
-    const starText = document.createElement("span");
-    starText.setAttribute("aria-hidden", "true");
-    starText.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
-    stars.appendChild(starText);
-    const title = document.createElement("h3");
-    title.textContent = review.title;
-    headingGroup.append(stars, title);
-
-    const quote = document.createElement("blockquote");
-    const quoteText = document.createElement("p");
-    quoteText.textContent = "“" + review.excerpt + "”";
-    quote.appendChild(quoteText);
-
-    const meta = document.createElement("p");
-    meta.className = "bastcare-review-meta";
-    meta.textContent = "Verified App Store review";
-
-    card.append(headingGroup, quote, meta);
-    return card;
-  }
-
   function setupBastCareReviewCarousel(section) {
     if (section.dataset.reviewCarouselReady === "true") return;
     const track = section.querySelector("[data-review-track]");
@@ -347,150 +288,14 @@
   }
 
   function initBastCareReviews() {
-    const sections = Array.from(document.querySelectorAll("[data-bastcare-reviews]"));
-    const ratingOutputs = document.querySelectorAll("[data-bastcare-rating-average], [data-bastcare-rating-count]");
-    if (!sections.length && !ratingOutputs.length) return;
-
-    fetch("/assets/data/bastcare-reviews.json", { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) throw new Error("Reviews unavailable");
-        return response.json();
-      })
-      .then((reviewDocument) => {
-        if (!validBastCareReviewSnapshot(reviewDocument)) throw new Error("Invalid review snapshot");
-        const average = reviewDocument.rating.average.toFixed(1);
-
-        document.querySelectorAll("[data-bastcare-rating-average]").forEach((output) => {
-          output.textContent = average;
-        });
-        document.querySelectorAll("[data-bastcare-rating-line]").forEach((line) => {
-          line.setAttribute("aria-label", average + " on the App Store");
-        });
-        document.querySelectorAll("[data-bastcare-review-source]").forEach((link) => {
-          link.href = reviewDocument.app.appStoreUrl;
-        });
-
-        const generated = new Date(reviewDocument.generatedAt);
-        const generatedLabel = Number.isNaN(generated.valueOf()) ? "" : generated.toLocaleDateString("en-US", {
-          month: "short", day: "numeric", year: "numeric"
-        });
-
-        sections.forEach((section) => {
-          const track = section.querySelector("[data-review-track]");
-          if (track && reviewDocument.reviews.length) {
-            const fragment = document.createDocumentFragment();
-            reviewDocument.reviews.forEach((review, index) => {
-              fragment.appendChild(createBastCareReviewCard(review, index, reviewDocument.reviews.length));
-            });
-            track.replaceChildren(fragment);
-          }
-          const note = section.querySelector("[data-bastcare-review-note]");
-          if (note) {
-            note.textContent = (generatedLabel ? "Latest verified " + generatedLabel + ". " : "") + "Reviews shown are from the U.S. App Store and approved before publishing.";
-          }
-          setupBastCareReviewCarousel(section);
-        });
-      })
-      .catch(() => {
-        sections.forEach(setupBastCareReviewCarousel);
-      });
-  }
-
-  function floorDiv(value, divisor) {
-    const quotient = Math.trunc(value / divisor);
-    const remainder = value - quotient * divisor;
-    if (remainder < 0) return quotient - 1;
-    if (remainder >= divisor) return quotient + 1;
-    return quotient;
-  }
-
-  // Shared by the input and output token cards. Totals at or above one million
-  // render as millions with one or two decimal places (4.48M). Smaller totals
-  // stay in whole thousands (744k), without a thousands separator.
-  function formatTokenCount(value) {
-    if (value >= 1000000) {
-      const quotient = floorDiv(value, 10000);
-      const remainder = value - quotient * 10000;
-      const hundredths = remainder >= 5000 ? quotient + 1 : quotient;
-      const whole = floorDiv(hundredths, 100);
-      const fraction = hundredths - whole * 100;
-      if (fraction === 0) return `${whole}.0M`;
-      if (fraction % 10 === 0) return `${whole}.${fraction / 10}M`;
-      return `${whole}.${String(fraction).padStart(2, "0")}M`;
-    }
-    return `${floorDiv(value, 1000)}k`;
-  }
-
-  function formatBastCareMetric(name, value) {
-    if (!Number.isSafeInteger(value) || value < 0) return null;
-    if (name === "successfulSummaries") return value.toLocaleString("en-US");
-    return formatTokenCount(value);
-  }
-
-  function initBastCareMetrics() {
-    const panels = Array.from(document.querySelectorAll("[data-bastcare-metrics]"));
-    if (!panels.length) return;
-
-    return fetch("/assets/data/bastcare-metrics.json", { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) throw new Error("Metrics unavailable");
-        return response.json();
-      })
-      .then((document) => {
-        const metrics = document && document.metrics;
-        const displayed = ["successfulSummaries", "inputTokens", "outputTokens"];
-        const required = [...displayed, "summariesWithTokenUsage"];
-        const valid = document && document.schemaVersion === 1 && metrics && required.every((name) =>
-          Number.isSafeInteger(metrics[name]) && metrics[name] >= 0
-        );
-
-        if (!valid || metrics.successfulSummaries < 1) return;
-
-        const labels = displayed.map((name) => formatBastCareMetric(name, metrics[name]));
-        if (labels.some((label) => typeof label !== "string" || label.length === 0)) return;
-
-        const coverage = metrics.summariesWithTokenUsage;
-        const updated = new Date(document.generatedAt);
-        const updatedDate = Number.isNaN(updated.valueOf())
-          ? ""
-          : updated.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-
-        panels.forEach((panel) => {
-          displayed.forEach((name, index) => {
-            const output = panel.querySelector(`[data-bastcare-metric="${name}"]`);
-            if (output) output.textContent = labels[index];
-          });
-
-          const note = panel.querySelector("[data-bastcare-metrics-note]");
-          const isGrowthCounter = panel.getAttribute("data-bastcare-metrics-context") === "growth";
-
-          if (note && isGrowthCounter) {
-            note.textContent = `${updatedDate ? `Updated ${updatedDate}. ` : ""}Each successful BastCare summary moves this number.`;
-          } else if (note) {
-            const updatedLabel = updatedDate ? ` Updated ${updatedDate}.` : "";
-            note.textContent = Number.isSafeInteger(coverage) && coverage < metrics.successfulSummaries
-              ? `Token totals cover ${coverage.toLocaleString("en-US")} of ${metrics.successfulSummaries.toLocaleString("en-US")} successful runs.${updatedLabel}`
-              : `Every successful summary moves this number.${updatedLabel}`;
-          }
-
-          panel.hidden = false;
-        });
-      })
-      .catch(() => {
-        // Keep the proof block hidden until a validated aggregate is available.
-      });
-  }
-
-  if (typeof globalThis !== "undefined" && globalThis.__BAST_TEST_HOOKS__) {
-    globalThis.__BAST_TEST_HOOKS__.formatBastCareMetric = formatBastCareMetric;
-    globalThis.__BAST_TEST_HOOKS__.initBastCareMetrics = initBastCareMetrics;
+    // Reviews and the App Store rating are rendered into the HTML at build time.
+    document.querySelectorAll("[data-bastcare-reviews]").forEach(setupBastCareReviewCarousel);
   }
 
   document.addEventListener("DOMContentLoaded", function() {
     handleContactForm();
     initBastCareTour();
     initBastCareReviews();
-    initBastCareMetrics();
 
     document.querySelectorAll("[data-mode]").forEach((tab) => {
       tab.addEventListener("click", function() {

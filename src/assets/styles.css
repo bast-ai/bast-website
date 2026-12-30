@@ -6009,7 +6009,7 @@ h1 span {
 
 .home-mcp-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 420px);
   gap: clamp(1.15rem, 2vw, 1.75rem);
 }
 
