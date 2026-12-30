@@ -61,7 +61,7 @@
   },
   {
     "file": "bastcare/privacy/index.html",
-    "phrase": "the workspace, unless you set permissions Only you, unless you choose to share What the",
+    "phrase": "the workspace, unless you set permissions You, and the people you choose to share a summary with. Anthropic or OpenAI processes a masked copy when you request a summary or translation. What the",
     "reason": "Privacy policy: the word is the legal limit on who sees a visit, what Bast retains, and which provider receives a request."
   },
   {
@@ -96,7 +96,7 @@
   },
   {
     "file": "bastcare/privacy/index.html",
-    "phrase": "included Names and ID numbers are masked first Which AI processes it Often not disclosed",
+    "phrase": "included Your configured name is masked first. If you have not set a name, nothing is masked. Which AI processes it Often not disclosed",
     "reason": "Privacy policy: the word is the legal limit on who sees a visit, what Bast retains, and which provider receives a request."
   },
   {
