@@ -96,11 +96,6 @@
   },
   {
     "file": "bastcare/privacy/index.html",
-    "phrase": "included Your configured name is masked first. If you have not set a name, nothing is masked. Which AI processes it Often not disclosed",
-    "reason": "Privacy policy: the word is the legal limit on who sees a visit, what Bast retains, and which provider receives a request."
-  },
-  {
-    "file": "bastcare/privacy/index.html",
     "phrase": "your phone until you delete them. We keep only basic technical data that holds no visit",
     "reason": "Privacy Q&A: Bast keeps basic technical data and not visit content."
   },
