@@ -1614,7 +1614,7 @@ for (const [rel, maxBytes] of [["assets/pilot/beth-and-sister.webp", 250_000], [
 for (const approved of [
   '<h2 id="privacy-qa-title">Your data. Your call.</h2>',
   "Here's how BastCare handles your data, in plain words.",
-  "<p>Audio is deleted once the summary is saved. Bast's servers don't save the transcript. Summaries belong to the user. They stay on your phone until you delete them. We keep only basic technical data that holds no visit content.</p>",
+  "<p>Audio is deleted once the summary is saved. Bast's servers don't save the transcript unless you opt in under Settings. Summaries belong to the user. They stay on your phone until you delete them. We keep only basic technical data that holds no visit content.</p>",
   "<p>Yes. BastCare is safe for kids. A child's doctor visit should include an adult.</p>",
   'See the <a href="/bastcare/processors/">provider list</a>.',
   '<a href="/bastcare/delete-account/">Delete your account</a> anytime in Settings.',

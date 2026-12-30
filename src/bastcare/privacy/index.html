@@ -27,7 +27,7 @@
       "@id": "__SITE_URL__/bastcare/privacy/#privacy-qa",
       "url": "__SITE_URL__/bastcare/privacy/#privacy-qa",
       "name": "Your data. Your call.",
-      "dateModified": "2026-10-25",
+      "dateModified": "2026-12-29",
       "publisher": {
         "@id": "__SITE_URL__/#organization"
       },
@@ -53,7 +53,7 @@
           "name": "How long do you keep it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Audio is deleted once the summary is saved. Bast's servers don't save the transcript. Summaries belong to the user. They stay on your phone until you delete them. We keep only basic technical data that holds no visit content."
+            "text": "Audio is deleted once the summary is saved. Bast's servers don't save the transcript unless you opt in under Settings. Summaries belong to the user. They stay on your phone until you delete them. We keep only basic technical data that holds no visit content."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Who can read my visits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You, and the people you choose. Shared summaries are locked with a key that lives on your phone, so even Bast can't open them."
+            "text": "You, and the people you choose. Shared summaries are locked with a key that lives on your phone, so even Bast can't open them. When you request a summary or translation, BastCare sends a masked copy through Bast to Anthropic or OpenAI for processing."
           }
         },
         {
@@ -93,7 +93,7 @@
           "name": "Is health information protected?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Names are masked before a transcript is summarized, and our servers never log diagnoses or medications. Your health information belongs to you."
+            "text": "Yes. Your configured name is masked before a transcript is summarized, and our servers never log diagnoses or medications. Your health information belongs to you."
           }
         },
         {
@@ -153,7 +153,7 @@
     <h1>Your visit stays yours.</h1>
     <p class="lede">BastCare is built so you choose when to record, what to keep, and who can see a summary.</p>
     <div class="policy-meta" aria-label="Policy version">
-      <span>Effective October 25, 2026</span><span>Version 1.4</span>
+      <span>Effective December 29, 2026</span><span>Version 1.5</span>
     </div>
     <p class="legal-jump"><a class="text-link" href="#privacy-qa">Privacy Q&amp;A</a> <a class="text-link" href="#terms">Terms</a> <a class="text-link" href="#processors">Processors</a></p>
   </section>
@@ -163,7 +163,7 @@
     <h2 id="plain-title">The short version</h2>
     <p>BastCare asks for consent before recording. You receive a plain-language summary. Audio stays on your iPhone until your summary is saved, then BastCare deletes it.</p>
     <p>When you request a summary, BastCare masks configured names in a separate copy of your transcript and sends it securely through Bast to an AI provider for processing.</p>
-    <p>Bast’s servers do not save or log the transcript text used for this processing. Your saved transcript, summary, and available information about how the summary was made stay on your phone.</p>
+    <p>Bast’s servers do not save or log the transcript text used for this processing, unless you opt in under Settings. Your saved transcript, summary, and available information about how the summary was made stay on your phone.</p>
     <p>Translation also sends text for AI processing, with configured names masked. You can find the services we use in our <a class="text-link" href="#processors">AI providers list</a>.</p>
     <p>We do not sell your data.</p>
   </section>
@@ -186,17 +186,17 @@
           <tr role="row">
             <th scope="row" role="rowheader" id="compare-where">Where your transcript lives</th>
             <td role="cell" headers="compare-where compare-typical" data-label="Typical note apps">In the company’s cloud</td>
-            <td role="cell" headers="compare-where compare-bastcare" data-label="BastCare">On your phone</td>
+            <td role="cell" headers="compare-where compare-bastcare" data-label="BastCare">On your phone. When you request a summary, a masked copy is sent through Bast to Anthropic or OpenAI for processing.</td>
           </tr>
           <tr role="row">
             <th scope="row" role="rowheader" id="compare-who">Who can see it</th>
             <td role="cell" headers="compare-who compare-typical" data-label="Typical note apps">Anyone in the workspace, unless you set permissions</td>
-            <td role="cell" headers="compare-who compare-bastcare" data-label="BastCare">Only you, unless you choose to share</td>
+            <td role="cell" headers="compare-who compare-bastcare" data-label="BastCare">You, and the people you choose to share a summary with. Anthropic or OpenAI processes a masked copy when you request a summary or translation.</td>
           </tr>
           <tr role="row">
             <th scope="row" role="rowheader" id="compare-sees">What the AI sees</th>
             <td role="cell" headers="compare-sees compare-typical" data-label="Typical note apps">The full text, names included</td>
-            <td role="cell" headers="compare-sees compare-bastcare" data-label="BastCare">Names and ID numbers are masked first</td>
+            <td role="cell" headers="compare-sees compare-bastcare" data-label="BastCare">Whatever name you have configured is masked by Bast.</td>
           </tr>
           <tr role="row">
             <th scope="row" role="rowheader" id="compare-which">Which AI processes it</th>
@@ -265,7 +265,7 @@
       <section id="never">
         <h2>How we protect your information</h2>
         <p>Audio stays on your iPhone until your summary is saved, then BastCare deletes it. If processing is unfinished, audio is kept for a 72-hour retry window and deleted when the app reopens after that window.</p>
-        <p>Bast’s servers do not save or log the transcript text used for this processing. Your saved transcript, summary, and available information about how the summary was made stay on your phone.</p>
+        <p>Bast’s servers do not save or log the transcript text used for this processing, unless you opt in under Settings. Your saved transcript, summary, and available information about how the summary was made stay on your phone.</p>
         <p>If you share a summary, Bast stores a locked copy so your chosen care team can receive it. This protection is called encryption. Your encryption keys stay on your device. Bast does not have the keys needed to unlock the stored sharing copy.</p>
         <p>We also keep account information and technical records, such as whether a request succeeded.</p>
       </section>
@@ -334,7 +334,7 @@
 
     <article class="faq-item">
       <h2>How long do you keep it?</h2>
-      <p>Audio is deleted once the summary is saved. Bast's servers don't save the transcript. Summaries belong to the user. They stay on your phone until you delete them. We keep only basic technical data that holds no visit content.</p>
+      <p>Audio is deleted once the summary is saved. Bast's servers don't save the transcript unless you opt in under Settings. Summaries belong to the user. They stay on your phone until you delete them. We keep only basic technical data that holds no visit content.</p>
     </article>
 
     <article class="faq-item">
@@ -349,7 +349,7 @@
 
     <article class="faq-item">
       <h2>Who can read my visits?</h2>
-      <p>You, and the people you choose. Shared summaries are locked with a key that lives on your phone, so even Bast can't open them.</p>
+      <p>You, and the people you choose. Shared summaries are locked with a key that lives on your phone, so even Bast can't open them. When you request a summary or translation, BastCare sends a masked copy through Bast to Anthropic or OpenAI for processing.</p>
     </article>
 
     <article class="faq-item">
@@ -359,7 +359,7 @@
 
     <article class="faq-item">
       <h2>Is health information protected?</h2>
-      <p>Yes. Names are masked before a transcript is summarized, and our servers never log diagnoses or medications. Your health information belongs to you.</p>
+      <p>Yes. Your configured name is masked before a transcript is summarized, and our servers never log diagnoses or medications. Your health information belongs to you.</p>
     </article>
 
     <article class="faq-item">
@@ -407,8 +407,8 @@
   <section aria-labelledby="providers-title">
     <div class="section-heading"><p class="panel-label">Current providers</p><h2 id="providers-title">Who supports BastCare</h2><p>The exact model version and individual software-library versions may change without changing these purposes or data boundaries.</p></div>
     <div class="processor-grid">
-      <article><p class="processor-name">Anthropic</p><h3>Requested summaries and translations</h3><p><strong>Information:</strong> transcript or translation text with configured names masked, and the resulting model response.</p><p><strong>Purpose:</strong> create or regenerate summaries, or translate text, as requested by the user when an Anthropic model is selected. Bast’s servers do not save or log the transcript text used for this processing.</p></article>
-      <article><p class="processor-name">OpenAI</p><h3>Requested summaries and translations</h3><p><strong>Information:</strong> transcript or translation text with configured names masked, and the resulting model response.</p><p><strong>Purpose:</strong> create or regenerate summaries, or translate text, as requested by the user when an OpenAI model is selected. Bast’s servers do not save or log the transcript text used for this processing.</p></article>
+      <article><p class="processor-name">Anthropic</p><h3>Requested summaries and translations</h3><p><strong>Information:</strong> transcript or translation text with configured names masked, and the resulting model response.</p><p><strong>Purpose:</strong> create or regenerate summaries, or translate text, as requested by the user when an Anthropic model is selected. Bast’s servers do not save or log the transcript text used for this processing, unless you opt in under Settings. Under Anthropic’s commercial API terms, API inputs and outputs are not used to train models and are deleted within 30 days under standard abuse-monitoring retention.</p></article>
+      <article><p class="processor-name">OpenAI</p><h3>Requested summaries and translations</h3><p><strong>Information:</strong> transcript or translation text with configured names masked, and the resulting model response.</p><p><strong>Purpose:</strong> create or regenerate summaries, or translate text, as requested by the user when an OpenAI model is selected. Bast’s servers do not save or log the transcript text used for this processing, unless you opt in under Settings. Under OpenAI’s commercial API terms, API inputs and outputs are not used to train models and are deleted within 30 days under standard abuse-monitoring retention.</p></article>
       <article><p class="processor-name">Amazon Web Services</p><h3>Bast infrastructure</h3><p><strong>Information:</strong> encrypted network traffic, account and operational metadata, and temporary request processing through Bast-hosted services.</p><p><strong>Purpose:</strong> securely host and operate Bast authentication, summary, and CareTeam relay services.</p></article>
       <article><p class="processor-name">MongoDB</p><h3>Account records, technical records, and encrypted sharing</h3><p><strong>Information:</strong> MongoDB stores account information, records showing whether the service worked, and locked copies of summaries you choose to share.</p><p><strong>Purpose:</strong> support your account, show whether requests succeeded, and deliver summaries to your chosen care team. Bast does not hold the device keys needed to unlock those shared copies.</p></article>
       <article><p class="processor-name">Apple</p><h3>iPhone platform services</h3><p><strong>Information:</strong> information needed for device speech, Sign in with Apple, app distribution, and content-free notification delivery.</p><p><strong>Purpose:</strong> provide core iPhone capabilities and account authentication.</p></article>
