@@ -21,7 +21,7 @@ const assetVersion = (
 // from Apple just before this build (scripts/collect-bastcare-reviews.py).
 // The snapshot version stays available to the review queue and is not printed.
 const bastcareSnapshot = JSON.parse(
-  await readFile(path.join(srcDir, "assets/data/bastcare-reviews.json"), "utf8"),
+  await readFile(path.join(root, "data/bastcare-reviews/snapshot.json"), "utf8"),
 );
 const bastcareVersion = bastcareSnapshot.app?.version;
 const bastcareRating = bastcareSnapshot.rating ?? {};

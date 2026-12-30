@@ -41,7 +41,7 @@ REVIEWS_URL = (
     f"https://itunes.apple.com/{STOREFRONT}/rss/customerreviews/"
     f"id={APP_ID}/sortBy=mostRecent/json"
 )
-DEFAULT_OUTPUT = Path("src/assets/data/bastcare-reviews.json")
+DEFAULT_OUTPUT = Path("data/bastcare-reviews/snapshot.json")
 QUEUE_DIR = Path("data/bastcare-reviews")
 BASTCARE_PAGE = Path("src/bastcare/index.html")
 RELEASE_NOTES_PATTERN = re.compile(r'data-bastcare-release-notes-version="([0-9.]+)"')

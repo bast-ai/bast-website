@@ -32,17 +32,7 @@ const requiredFiles = [
   "assets/analytics-consent.js",
   "assets/bast-logo.svg",
   "assets/og/bast-share.png",
-  "assets/platform/admin-interaction-log.jpg",
-  "assets/platform/admin-usage-analytics.jpg",
-  "assets/bastcare/screens/home-build-51.jpg",
-  "assets/bastcare/screens/consent-build-51.jpg",
-  "assets/bastcare/screens/recording-build-51.jpg",
-  "assets/bastcare/screens/processing-build-51.jpg",
-  "assets/bastcare/screens/summary-build-51.jpg",
-  "assets/bastcare/screens/visits.webp",
   "assets/bastcare/screens/careteam-build-51.jpg",
-  "assets/bastcare/screens/sharing-settings-build-51.jpg",
-  "assets/bastcare/screens/share-preview-build-51.jpg",
   "assets/bastcare/screens/home-1-0-9.jpg",
   "assets/bastcare/screens/visits-1-0-9.jpg",
   "assets/bastcare/screens/summary-1-0-9.jpg",
@@ -56,8 +46,6 @@ const requiredFiles = [
   "assets/bastcare/media/bastcare-promo.mp4",
   "assets/bastcare/media/bastcare-promo-square.mp4",
   "assets/bastcare/media/bastcare-promo-poster.jpg",
-  "assets/data/bastcare-metrics.json",
-  "assets/data/bastcare-reviews.json",
   "assets/bast-narrative.pdf",
   "assets/bast-narrative-cover.png",
   "advisory/index.html",
@@ -65,16 +53,11 @@ const requiredFiles = [
   ".well-known/apple-app-site-association",
   "careteam/invite/index.html",
   "platform/index.html",
-  "platform/architecture/index.html",
-  "platform/delivery/index.html",
-  "platform/evidence/index.html",
-  "platform/demo/index.html",
   "demos/index.html",
   "pilot/index.html",
   "assets/pilot/pilot.css",
   "assets/pilot/beth-and-sister.webp",
   "assets/pilot/beth-and-sister.jpg",
-  "assets/bastcare-pilot-one-pager.pdf",
   "bastcare/index.html",
   "bastcare/privacy/index.html",
   "bastcare/privacy-faq/index.html",
@@ -83,7 +66,6 @@ const requiredFiles = [
   "bastcare/terms/index.html",
   "bastcare/delete-account/index.html",
   "bastcare/architecture/index.html",
-  "bastcare/architecture/bastcare-solution-architecture.pdf",
   "llms.txt",
   "faq/index.html",
   "team/index.html",
@@ -218,10 +200,6 @@ for (const file of requiredFiles) {
 
 const indexHtml = await readFile(path.join(distDir, "index.html"), "utf8");
 const platformHtml = await readFile(path.join(distDir, "platform/index.html"), "utf8");
-const platformArchitectureHtml = await readFile(path.join(distDir, "platform/architecture/index.html"), "utf8");
-const platformDeliveryHtml = await readFile(path.join(distDir, "platform/delivery/index.html"), "utf8");
-const platformEvidenceHtml = await readFile(path.join(distDir, "platform/evidence/index.html"), "utf8");
-const platformDemoHtml = await readFile(path.join(distDir, "platform/demo/index.html"), "utf8");
 const principlesHtml = await readFile(path.join(distDir, "principles.html"), "utf8");
 const privacyHtml = await readFile(path.join(distDir, "privacy.html"), "utf8");
 const advisoryArchiveStub = await readFile(path.join(distDir, "advisory/index.html"), "utf8");
@@ -236,10 +214,9 @@ assertBalancedCssBlocks(siteCss, "site stylesheet");
 assertBalancedCssBlocks(platformCss, "platform stylesheet");
 assertBalancedCssBlocks(evidenceCss, "evidence stylesheet");
 assertIncludes(siteCss, ".outcome-stat .case-badge", "readable homepage case-study badge override");
-const bastcareMetrics = JSON.parse(await readFile(
-  path.join(distDir, "assets/data/bastcare-metrics.json"), "utf8"));
+// App Store rating snapshot lives outside src/ so it is never published.
 const bastcareReviews = JSON.parse(await readFile(
-  path.join(distDir, "assets/data/bastcare-reviews.json"), "utf8"));
+  path.join(root, "data/bastcare-reviews/snapshot.json"), "utf8"));
 const appleAssociation = await readFile(
   path.join(distDir, ".well-known/apple-app-site-association"), "utf8");
 const careteamInvite = await readFile(
@@ -322,8 +299,8 @@ const requiredHomepageSnippets = [
     needle: "translate-1-0-9.jpg",
   },
   {
-    label: "homepage sharing-settings screen",
-    needle: "sharing-settings-build-51.jpg",
+    label: "homepage sharing screen",
+    needle: "share-1-0-9.jpg",
   },
   {
     label: "homepage CareTeam screen",
@@ -332,10 +309,6 @@ const requiredHomepageSnippets = [
   {
     label: "homepage evidence library action",
     needle: 'href="/evidence/">Read the evidence library</a>',
-  },
-  {
-    label: "homepage console",
-    needle: "Questions and answers, kept.",
   },
   {
     label: "homepage MCP heading",
@@ -414,6 +387,22 @@ const replacedHomepageSnippets = [
   {
     label: "homepage share-preview screen",
     needle: "share-preview-build-51.jpg",
+  },
+  {
+    label: "homepage sharing-settings screen with account email and Plus",
+    needle: "sharing-settings-build-51.jpg",
+  },
+  {
+    label: "homepage console interaction-log screenshot",
+    needle: "admin-interaction-log.jpg",
+  },
+  {
+    label: "homepage console analytics screenshot",
+    needle: "admin-usage-analytics.jpg",
+  },
+  {
+    label: "homepage console heading",
+    needle: "Questions and answers, kept.",
   },
   {
     label: "homepage fictional-visit caption",
@@ -538,7 +527,6 @@ assertIncludes(platformHtml, "Shows where it came from.", "source visibility ben
 assertIncludes(platformHtml, "People stay in charge.", "human accountability benefit");
 assertIncludes(platformHtml, "The platform in the palm of your hand", "BastCare product proof");
 assertIncludes(platformHtml, 'href="/bastcare/"', "Platform BastCare link");
-assertIncludes(platformHtml, 'href="/platform/architecture/"', "architecture link in the platform footer");
 assertExcludes(platformHtml, "Want to go deeper", "platform diligence band");
 assertExcludes(platformHtml, 'href="/platform/evidence/"', "claims link on the platform overview");
 assertExcludes(platformHtml, 'href="/platform/delivery/"', "Agent OS link on the platform overview");
@@ -552,13 +540,28 @@ assertExcludes(indexHtml, "2 of 5", "retired 2 of 5 patent count on the home pag
 assertExcludes(platformHtml, "2 of 5", "retired 2 of 5 patent count on the platform page");
 assertIncludes(platformHtml, 'data-mode="refuse"', "platform refuse mode");
 assertIncludes(platformHtml, 'id="technology"', "platform technology stack");
-assertIncludes(indexHtml, "/assets/platform/admin-interaction-log.jpg", "homepage interaction-log view");
-assertIncludes(indexHtml, "/assets/platform/admin-usage-analytics.jpg", "homepage analytics view");
+for (const removed of [
+  "assets/platform/admin-interaction-log.jpg",
+  "assets/platform/admin-usage-analytics.jpg",
+  "assets/bastcare/screens/sharing-settings-build-51.jpg",
+  "assets/data/bastcare-metrics.json",
+  "assets/data/bastcare-reviews.json",
+  "assets/bastcare-pilot-one-pager.pdf",
+  "bastcare/architecture/bastcare-solution-architecture.pdf",
+  "platform/architecture/index.html",
+  "platform/delivery/index.html",
+  "platform/evidence/index.html",
+  "platform/demo/index.html",
+]) {
+  let published = true;
+  try { await exists(removed); } catch { published = false; }
+  if (published) throw new Error("Removed Wave 1 file is still published: " + removed);
+}
 assertExcludes(platformHtml, "/assets/platform/admin-interaction-log.jpg", "console left the platform page");
 assertExcludes(platformHtml, "/assets/platform/admin-usage-analytics.jpg", "console analytics left the platform page");
 assertExcludes(platformHtml, "Questions and answers, kept.", "console heading left the platform page");
-assertIncludes(indexHtml, 'href="/platform/delivery/"', "homepage Agent OS card");
-assertIncludes(indexHtml, 'href="/platform/evidence/"', "homepage claims card");
+assertExcludes(indexHtml, 'href="/platform/delivery/"', "homepage Agent OS card");
+assertExcludes(indexHtml, 'href="/platform/evidence/"', "homepage claims card");
 assertIncludes(indexHtml, 'href="/frames/">Open the frames', "homepage reliability card");
 assertIncludes(indexHtml, "Agents and tools run on Bast.", "homepage MCP heading");
 assertIncludes(platformHtml, 'href="/demos/">Watch the demos</a>', "platform demos link");
@@ -574,7 +577,7 @@ assertIncludes(platformHtml, 'href="/demos/">Watch the demos</a>', "platform dem
   }
   assertIncludes(early, 'href="/demos/"', "platform demos page link near the top");
   assertIncludes(early, 'href="/assets/bastcare/media/bastcare-walkthrough-captioned.mp4"', "platform BastCare walkthrough near the top");
-  assertIncludes(early, 'href="/platform/demo/"', "platform demo guide near the top");
+  assertExcludes(early, 'href="/platform/demo/"', "platform demo guide near the top");
 }
 assertExcludes(platformHtml, "sexiest", "retired DVC wording on the platform page");
 assertExcludes(platformHtml, "Small local models", "retired principles teaser on the platform page");
@@ -587,30 +590,10 @@ assertExcludes(platformHtml, "Commit history helps us find change", "commit-hist
 assertExcludes(platformHtml, "detect-remediate-verify-rollback", "recovery-loop marketing copy");
 assertExcludes(platformHtml, 'class="evidence-nav"', "evidence navigation on primary Platform page");
 assertExcludes(platformHtml, 'class="maturity ', "maturity taxonomy on primary Platform page");
-for (const [contents, label] of [
-  [platformArchitectureHtml, "architecture"],
-  [platformDeliveryHtml, "delivery"],
-  [platformEvidenceHtml, "evidence"],
-  [platformDemoHtml, "demo"],
-]) {
-  assertIncludes(contents, 'class="evidence-nav"', `${label} evidence navigation`);
-  assertIncludes(contents, 'href="/platform/architecture/"', `${label} architecture link`);
-  assertIncludes(contents, 'href="/platform/delivery/"', `${label} delivery link`);
-  assertIncludes(contents, 'href="/platform/evidence/"', `${label} evidence link`);
-  assertIncludes(contents, 'href="/platform/demo/"', `${label} demo link`);
-}
-assertIncludes(platformArchitectureHtml, "one microservice per agent remains a direction", "bounded agent microservice language");
-assertIncludes(platformArchitectureHtml, "BastCare on the new AWS path", "current BastCare delivery path");
-assertIncludes(platformArchitectureHtml, "Retire the remaining Duplo estate", "bounded Duplo transition language");
-assertIncludes(platformArchitectureHtml, "detect, remediate within bounds, verify recovery", "self-healing definition");
-assertIncludes(platformEvidenceHtml, "BAST-AGENT-001", "evidence claim identifier");
-assertIncludes(platformEvidenceHtml, "Review needed", "publication review state");
-assertIncludes(platformDemoHtml, "Too broad without bounded comparative evidence", "quality comparison boundary");
 assertIncludes(siteJs, 'window.bastTrack("lead_submit_success", leadParams)', "successful lead tracking");
 assertIncludes(siteJs, 'window.bastTrack("generate_lead", leadParams)', "confirmed lead tracking");
-assertIncludes(siteJs, 'fetch("/assets/data/bastcare-metrics.json"', "privacy-safe BastCare metrics loading");
-assertIncludes(siteJs, 'data-bastcare-metrics-context', "BastCare growth counter context");
-assertIncludes(siteJs, 'fetch("/assets/data/bastcare-reviews.json"', "privacy-safe App Store review loading");
+assertExcludes(siteJs, "bastcare-metrics.json", "browser-side BastCare metrics loading");
+assertExcludes(siteJs, "bastcare-reviews.json", "browser-side App Store review loading");
 assertIncludes(siteJs, 'setupBastCareReviewCarousel', "accessible App Store review carousel behavior");
 assertExcludes(siteJs, 'https://itunes.apple.com/', "browser-side Apple review request");
 if (bastcareReviews.schemaVersion !== 1 ||
@@ -661,11 +644,6 @@ for (const review of [...reviewQueue.pending, ...reviewQueue.rejected]) {
 }
 if (!reviewQueue.approved.some((review) => review.placement === "featured" && review.title === "This app is a Godsend")) {
   throw new Error("Featured Australian review is not recorded in approved.json");
-}
-if (bastcareMetrics.schemaVersion !== 1 ||
-    !Number.isSafeInteger(bastcareMetrics.metrics?.successfulSummaries) ||
-    bastcareMetrics.metrics.successfulSummaries < 1) {
-  throw new Error("Invalid BastCare public metrics snapshot");
 }
 assertExcludes(siteJs, 'function handlePdfDownloads()', "duplicate PDF click handler");
 assertIncludes(analyticsConsentJs, 'resource: link.getAttribute("data-resource") || undefined', "PDF resource tracking");
@@ -732,7 +710,7 @@ for (const [contents, label] of bastcarePages) {
   if (!footerNav) throw new Error(`Missing footer navigation on ${label} page`);
   assertIncludes(footerNav[0], 'href="/evidence/"', `evidence library in footer on ${label} page`);
   assertIncludes(footerNav[0], 'href="/platform/">Overview</a>', `platform overview in footer on ${label} page`);
-  assertIncludes(footerNav[0], 'href="/platform/architecture/"', `architecture in footer on ${label} page`);
+  assertExcludes(footerNav[0], 'href="/platform/architecture/"', `architecture in footer on ${label} page`);
   assertIncludes(footerNav[0], 'href="/demos/"', `demos in footer on ${label} page`);
   assertExcludes(footerNav[0], 'href="/frames/"', `reliability frames in footer on ${label} page`);
   assertExcludes(footerNav[0], "Claims and proof", `claims label in footer on ${label} page`);
@@ -860,11 +838,13 @@ assertIncludes(bastcareHome, "Privacy and trust - so needed", "latest verified r
 assertIncludes(bastcareHome, "Loved the ease and accuracy", "BastCare verified review quote");
 assertIncludes(bastcareHome, "Verified App Store review", "BastCare review source attribution");
 assertExcludes(bastcareHome, `${bastcareReviews.rating.writtenReviewCount} written reviews`, "BastCare written review count stays off the page");
-assertIncludes(siteJs, 'average + " on the App Store"', "App Store rating label without a count");
+assertIncludes(bastcareHome, 'aria-label="' + bastcareReviews.rating.average.toFixed(1) + ' on the App Store"', "App Store rating label without a count");
+assertIncludes(indexHtml, 'aria-label="' + bastcareReviews.rating.average.toFixed(1) + ' on the App Store"', "homepage App Store rating label without a count");
 assertExcludes(siteJs, "ratingCountLabel", "rating-count label helper");
 assertExcludes(siteJs, "written reviews", "written-review count label");
 assertIncludes(bastcareHome, "data-review-track", "BastCare App Store review carousel");
-assertIncludes(bastcareHome, "BastCare summaries created", "BastCare aggregate proof metrics");
+assertExcludes(bastcareHome, "BastCare summaries created", "BastCare aggregate proof metrics stay off the page");
+assertExcludes(bastcareHome, "data-bastcare-metrics", "BastCare metrics panel stays off the page");
 assertIncludes(bastcareHome, 'data-app-store-placement="hero"', "hero App Store download action");
 assertIncludes(bastcareHome, 'data-app-store-placement="tour"', "tour App Store download action");
 assertIncludes(bastcareHome, 'data-app-store-placement="proof"', "proof App Store download action");
@@ -872,10 +852,6 @@ const bastcareAppStoreLink = `href="${bastcareAppStoreUrl}"`;
 if (bastcareHome.split(bastcareAppStoreLink).length - 1 < 3) {
   throw new Error("BastCare main App Store listing must appear in the download actions");
 }
-assertIncludes(siteJs, "value >= 1000000", "token counters use millions at one million");
-assertIncludes(siteJs, "return `${whole}.0M`", "million token counters keep a decimal place");
-assertIncludes(siteJs, "return `${floorDiv(value, 1000)}k`", "smaller token counters stay in whole thousands");
-assertExcludes(siteJs, 'Math.floor(value / 1000).toLocaleString("en-US") + "k"', "token counters do not render thousands with a comma");
 assertExcludes(siteJs, "No transcript text is included", "metrics note drops the transcript disclaimer");
 assertIncludes(bastcarePrivacy, approvedVisitPrivacyCopy, "approved policy privacy copy");
 assertExcludes(bastcareHome, 'href="/bastcare/processors/"', "processing essay link stays off the BastCare marketing page");
@@ -919,7 +895,8 @@ assertIncludes(bastcareDeleteAccount, "Choose Delete BastCare Account", "in-app 
 assertIncludes(bastcareDeleteAccount, "Only after server success", "server-first deletion order");
 assertIncludes(bastcareArchitecture, "Functional requirements", "architecture FRs");
 assertIncludes(bastcareArchitecture, "Non-functional requirements", "architecture NFRs");
-assertIncludes(bastcareArchitecture, "bastcare-solution-architecture.pdf", "architecture PDF download");
+assertExcludes(bastcareArchitecture, "bastcare-solution-architecture.pdf", "architecture PDF download stays removed");
+assertExcludes(bastcareArchitecture, "Download PDF", "architecture PDF download button stays removed");
 assertExcludes(bastcarePublicCopy, "add a note", "deferred patient-note wording");
 for (const internalPhrase of [
   "pre-submission",
@@ -944,7 +921,7 @@ for (const videoId of ["SjxGRh3G1JI", "b2l16nkB0f8", "Sa-uNxoRjos"]) {
 }
 assertIncludes(demosHtml, "data-demo-player", "demos page click-to-load player");
 assertIncludes(demosHtml, 'src="/assets/site.js?v=', "demos page player behavior");
-assertIncludes(demosHtml, 'href="/platform/demo/"', "demos page demo-guide link");
+assertExcludes(demosHtml, 'href="/platform/demo/"', "demos page demo-guide link stays removed");
 assertIncludes(demosHtml, 'href="/assets/bastcare/media/bastcare-walkthrough-captioned.mp4"', "demos page BastCare captioned walkthrough link");
 assertIncludes(demosHtml, 'href="/demos/"', "demos page link to itself");
 assertIncludes(indexHtml, 'href="/demos/"', "homepage link to the demos page");
@@ -963,12 +940,12 @@ for (const [contents, label] of [[demosHtml, "demos"], [indexHtml, "home"]]) {
 const demoCardCount = (demosHtml.match(/class="demo-card"/g) || []).length;
 const pilotLabelCount = (demosHtml.match(/class="demo-pilot-label">Pilot</g) || []).length;
 // Only the Lucid Therapeutics demo is a pilot (Beth, 2026-10-12).
-if (demoCardCount !== 5 || pilotLabelCount !== 1) {
-  throw new Error(`Expected five demos with only Lucid labeled Pilot; found ${demoCardCount} demos and ${pilotLabelCount} labels`);
+if (demoCardCount !== 4 || pilotLabelCount !== 1) {
+  throw new Error(`Expected four demo cards with only Lucid labeled Pilot; found ${demoCardCount} demos and ${pilotLabelCount} labels`);
 }
 
 for (const route of ["architecture", "delivery", "evidence", "demo"]) {
-  assertIncludes(sitemapXml, `/platform/${route}/</loc>`, `Platform ${route} sitemap route`);
+  assertExcludes(sitemapXml, `/platform/${route}/</loc>`, `removed Platform ${route} sitemap route`);
 }
 assertIncludes(sitemapXml, "/bastcare/</loc>", "BastCare home sitemap route");
 for (const route of [
@@ -1005,6 +982,9 @@ assertIncludes(indexHtml, '"award"', "Organization OEDIT award");
 assertIncludes(principlesHtml, 'href="/frames/claim-level-source-grounding/"', "principles frame crosslink");
 assertIncludes(llmsTxt, "Bast, Inc.", "llms.txt legal entity");
 assertIncludes(llmsTxt, "/platform/", "llms.txt Platform entry");
+for (const route of ["architecture", "delivery", "evidence", "demo"]) {
+  assertExcludes(llmsTxt, `/platform/${route}/`, `removed Platform ${route} llms.txt entry`);
+}
 assertIncludes(llmsTxt, "ten languages", "llms.txt BastCare languages");
 assertIncludes(llmsTxt, bastcareAppStoreUrl, "llms.txt main App Store listing");
 assertExcludes(llmsTxt, "Not a medical device", "llms.txt medical-device marketing line");
@@ -1604,7 +1584,7 @@ assertExcludes(pilotHtml, "tel:+13037176099", "pilot phone link");
 for (const banned of [/\$\s?\d/, /Craig/i, /\btrac(e|es|ed|ing)\b/i, /\bno audio or transcript\b/i, /\bfree (iPhone )?app\b/i, /\b\d+\s*(licenses|seats|weeks|months|days)\b/i, /\b(per|a) (month|year|license|seat)\b/i]) {
   if (banned.test(pilotHtml)) throw new Error(`pilot page contains banned wording: ${banned}`);
 }
-for (const [rel, maxBytes] of [["assets/pilot/beth-and-sister.webp", 250_000], ["assets/pilot/beth-and-sister.jpg", 250_000], ["assets/bastcare-pilot-one-pager.pdf", 600_000]]) {
+for (const [rel, maxBytes] of [["assets/pilot/beth-and-sister.webp", 250_000], ["assets/pilot/beth-and-sister.jpg", 250_000]]) {
   const { size } = await stat(path.join(distDir, rel));
   if (size > maxBytes) throw new Error(`${rel} is ${size} bytes; limit ${maxBytes}`);
 }
@@ -1916,11 +1896,20 @@ for (const file of files) {
   }
   const footerNav = contents.match(/<nav class="footer-nav"[\s\S]*?<\/nav>/);
   if (!footerNav) continue;
-  for (const needle of ['href="/platform/">Overview</a>', 'href="/platform/architecture/"', 'href="/demos/"']) {
+  for (const needle of ['href="/platform/">Overview</a>', 'href="/demos/"']) {
     if (!footerNav[0].includes(needle)) throw new Error(`Missing ${needle} in the footer of ${rel}`);
   }
   for (const [needle, label] of retiredFooterNeedles) {
     if (footerNav[0].includes(needle)) throw new Error(`${label} remains in the footer of ${rel}`);
+  }
+}
+
+for (const file of await collectFiles(distDir)) {
+  const contents = await readFile(file, "utf8");
+  for (const route of ["architecture", "delivery", "evidence", "demo"]) {
+    if (contents.includes(`/platform/${route}`)) {
+      throw new Error(`Link to removed /platform/${route}/ in ${path.relative(distDir, file)}`);
+    }
   }
 }
 
