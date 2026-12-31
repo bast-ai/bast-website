@@ -311,10 +311,6 @@ const requiredHomepageSnippets = [
     needle: 'href="/evidence/">Read the evidence library</a>',
   },
   {
-    label: "homepage MCP heading",
-    needle: "Agents and tools run on Bast.",
-  },
-  {
     label: "dedicated Bast Platform homepage link",
     needle: 'href="/platform/"',
   },
@@ -581,7 +577,6 @@ assertExcludes(platformHtml, "/assets/platform/admin-usage-analytics.jpg", "cons
 assertExcludes(platformHtml, "Questions and answers, kept.", "console heading left the platform page");
 assertExcludes(indexHtml, 'href="/platform/delivery/"', "homepage Agent OS card");
 assertExcludes(indexHtml, 'href="/platform/evidence/"', "homepage claims card");
-assertIncludes(indexHtml, "Agents and tools run on Bast.", "homepage MCP heading");
 assertIncludes(platformHtml, 'href="/demos/">Watch the demos</a>', "platform demos link");
 {
   const demosAt = platformHtml.indexOf('id="platform-demos"');
@@ -1025,11 +1020,6 @@ assertExcludes(
   indexHtml,
   "BastCare is the application families use. Bast is the horizontal platform organizations run. Bast has 5 patents.",
   "glance intro left the homepage",
-);
-assertIncludes(
-  indexHtml,
-  "Bast is the platform. Agents and tools connect over MCP, with context, scope, and the route back to the source on every call.",
-  "homepage MCP description",
 );
 assertExcludes(indexHtml, "Agents call tools over MCP.", "squished MCP line on the homepage");
 assertExcludes(platformHtml, "Agents call tools over MCP.", "squished MCP line on the platform page");
