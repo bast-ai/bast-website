@@ -72,9 +72,6 @@ const requiredFiles = [
   "faq/index.html",
   "team/index.html",
   "about/index.html",
-  "frames/index.html",
-  "frames/claim-level-source-grounding/index.html",
-  "frames/zero-tolerance-ai-output-architecture/index.html",
   "evidence/index.html",
   "market/index.html",
   "2026/index.html",
@@ -367,14 +364,6 @@ const replacedHomepageSnippets = [
     needle: "/assets/bastcare/screens/share-preview.webp",
   },
   {
-    label: "homepage technical-frame promotion",
-    needle: 'href="/frames/claim-level-source-grounding/"',
-  },
-  {
-    label: "homepage zero-tolerance frame promotion",
-    needle: 'href="/frames/zero-tolerance-ai-output-architecture/"',
-  },
-  {
     label: "old homepage Platform control-path diagram",
     needle: 'class="platform-system-figure offering-platform-figure"',
   },
@@ -564,7 +553,6 @@ assertExcludes(platformHtml, "/assets/platform/admin-usage-analytics.jpg", "cons
 assertExcludes(platformHtml, "Questions and answers, kept.", "console heading left the platform page");
 assertExcludes(indexHtml, 'href="/platform/delivery/"', "homepage Agent OS card");
 assertExcludes(indexHtml, 'href="/platform/evidence/"', "homepage claims card");
-assertIncludes(indexHtml, 'href="/frames/">Open the frames', "homepage reliability card");
 assertIncludes(indexHtml, "Agents and tools run on Bast.", "homepage MCP heading");
 assertIncludes(platformHtml, 'href="/demos/">Watch the demos</a>', "platform demos link");
 {
@@ -714,7 +702,6 @@ for (const [contents, label] of bastcarePages) {
   assertIncludes(footerNav[0], 'href="/platform/">Overview</a>', `platform overview in footer on ${label} page`);
   assertExcludes(footerNav[0], 'href="/platform/architecture/"', `architecture in footer on ${label} page`);
   assertIncludes(footerNav[0], 'href="/demos/"', `demos in footer on ${label} page`);
-  assertExcludes(footerNav[0], 'href="/frames/"', `reliability frames in footer on ${label} page`);
   assertExcludes(footerNav[0], "Claims and proof", `claims label in footer on ${label} page`);
   assertExcludes(footerNav[0], 'href="/platform/delivery/"', `Agent OS in footer on ${label} page`);
   assertExcludes(footerNav[0], 'href="/about/#team"', `team link in footer on ${label} page`);
@@ -953,9 +940,6 @@ assertIncludes(sitemapXml, "/bastcare/</loc>", "BastCare home sitemap route");
 for (const route of [
   "faq/",
   "about/",
-  "frames/",
-  "frames/claim-level-source-grounding/",
-  "frames/zero-tolerance-ai-output-architecture/",
 ]) {
   assertIncludes(sitemapXml, `/${route}</loc>`, `GEO ${route} sitemap route`);
 }
@@ -974,14 +958,8 @@ const llmsTxt = await readFile(path.join(distDir, "llms.txt"), "utf8");
 assertExcludes(llmsTxt, "not a production deployment", "production disclaimer in llms.txt");
 const faqHtml = await readFile(path.join(distDir, "faq/index.html"), "utf8");
 const teamHtml = await readFile(path.join(distDir, "team/index.html"), "utf8");
-const frameHtml = await readFile(
-  path.join(distDir, "frames/claim-level-source-grounding/index.html"), "utf8");
-const frame2Html = await readFile(
-  path.join(distDir, "frames/zero-tolerance-ai-output-architecture/index.html"), "utf8");
-const framesIndexHtml = await readFile(path.join(distDir, "frames/index.html"), "utf8");
 assertIncludes(indexHtml, '"legalName": "Bast, Inc."', "Organization legalName");
 assertIncludes(indexHtml, '"award"', "Organization OEDIT award");
-assertIncludes(principlesHtml, 'href="/frames/claim-level-source-grounding/"', "principles frame crosslink");
 assertIncludes(llmsTxt, "Bast, Inc.", "llms.txt legal entity");
 assertIncludes(llmsTxt, "/platform/", "llms.txt Platform entry");
 for (const route of ["architecture", "delivery", "evidence", "demo"]) {
@@ -991,7 +969,6 @@ assertIncludes(llmsTxt, "ten languages", "llms.txt BastCare languages");
 assertIncludes(llmsTxt, bastcareAppStoreUrl, "llms.txt main App Store listing");
 assertExcludes(llmsTxt, "Not a medical device", "llms.txt medical-device marketing line");
 assertIncludes(llmsTxt, "/demos/", "llms.txt Demos entry");
-assertIncludes(llmsTxt, "/frames/claim-level-source-grounding/", "llms.txt frame entry");
 assertIncludes(llmsTxt, "not affiliated with Vast.ai", "llms.txt Vast.ai disambiguation");
 assertIncludes(faqHtml, "Is Bast AI affiliated with Vast.ai?", "FAQ Vast.ai disambiguation question");
 assertIncludes(faqHtml, '"FAQPage"', "FAQ structured data");
@@ -1197,35 +1174,13 @@ assertExcludes(indexHtml, "CEO &amp; Chair", "retired Chair title on the homepag
 assertIncludes(llmsTxt, "/about/", "llms.txt About entry");
 assertExcludes(llmsTxt, "/team/", "llms.txt does not list the retired team URL");
 assertIncludes(indexHtml, 'href="/platform/"', "homepage platform link");
-assertIncludes(frameHtml, '"DefinedTerm"', "frame DefinedTerm structured data");
-assertIncludes(frameHtml, "Claim-Level Source Grounding", "frame page title copy");
 assertIncludes(bastcareHome, '"operatingSystem": "iOS"', "BastCare SoftwareApplication schema");
 assertIncludes(bastcareArchitecture, '"BreadcrumbList"', "architecture BreadcrumbList schema");
 
-// GEO layer, second drop (2026-09-05): frame 02 + verified identity additions.
-const frame2Path = 'href="/frames/zero-tolerance-ai-output-architecture/"';
-assertIncludes(frame2Html, '"DefinedTerm"', "frame 02 DefinedTerm structured data");
-assertIncludes(frame2Html, '"FAQPage"', "frame 02 FAQPage structured data");
-assertIncludes(frame2Html, "Zero-Tolerance AI Output Architecture", "frame 02 title copy");
-assertIncludes(frame2Html, "Tier 3 – Output Interception", "frame 02 tier taxonomy");
-assertIncludes(frame2Html, 'href="/frames/claim-level-source-grounding/"', "frame 02 companion link");
-assertIncludes(frameHtml, frame2Path, "frame 01 companion link");
-assertIncludes(framesIndexHtml, frame2Path, "frames index card for frame 02");
-assertIncludes(framesIndexHtml, '"name": "Zero-Tolerance AI Output Architecture"', "frames index DefinedTermSet entry");
-assertIncludes(principlesHtml, frame2Path, "principles frame 02 crosslink");
-assertIncludes(faqHtml, frame2Path, "FAQ frame 02 crosslink");
-assertIncludes(faqHtml, "bast.ai/frames/zero-tolerance-ai-output-architecture/", "FAQ schema frame 02 reference");
-assertIncludes(llmsTxt, "/frames/zero-tolerance-ai-output-architecture/", "llms.txt frame 02 entry");
+// Verified identity additions (2026-09-05).
 assertIncludes(llmsTxt, "https://github.com/bast-ai", "llms.txt GitHub profile");
 assertIncludes(indexHtml, '"https://github.com/bast-ai"', "Organization GitHub sameAs");
 assertIncludes(indexHtml, '"name": "Bast Platform"', "Organization Bast Platform offer");
-// Gate B1 (2026-09-05; review notes in private bast-ai/ai-workspace website/): no named customer deployment claim until Beth approves the wording.
-assertExcludes(frame2Html, "Lucid Therapeutics", "unapproved customer claim on frame 02");
-// Policy (decision 2026-08-28): frames define categories without naming other vendors.
-for (const vendor of ["OpenAI", "Anthropic", "Galileo", "Arthur AI", "Guardrails AI", "Fiddler", "Arize", "Patronus", "LangChain"]) {
-  assertExcludes(frameHtml, vendor, `vendor name on frame 01: ${vendor}`);
-  assertExcludes(frame2Html, vendor, `vendor name on frame 02: ${vendor}`);
-}
 
 const requiredPrinciplesSnippets = [
   "Nature runs on sunlight.",
@@ -1880,20 +1835,18 @@ if (confidenceFailures.length) {
   throw new Error(`Marketing confidence check failed:\n${confidenceFailures.slice(0, 30).join("\n")}`);
 }
 
-// Footer removals (Beth, 2026-11-05): Agent OS, Claims and proof, Reliability
-// frames, Team, and Investors leave the site footer. Overview, Architecture,
+// Footer removals (Beth, 2026-11-05): Agent OS, Claims and proof,
+// Team, and Investors leave the site footer. Overview, Architecture,
 // and Demos stay. Care-teams / founding-partners wording is not asserted here.
 const retiredFooterNeedles = [
   ['href="/platform/delivery/"', "Agent OS"],
   ['href="/platform/evidence/"', "Claims and proof"],
-  ['href="/frames/"', "Reliability frames"],
   ['href="/about/#team"', "Team"],
   ['href="/investors.html"', "Investors"],
   [">Team<", "Team label"],
   [">Investors<", "Investors label"],
   [">Agent OS<", "Agent OS label"],
   [">Claims and proof<", "Claims and proof label"],
-  [">Reliability frames<", "Reliability frames label"],
 ];
 for (const file of files) {
   if (path.extname(file) !== ".html") continue;
