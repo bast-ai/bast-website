@@ -16,9 +16,6 @@ Bast AI is the vendor to contact when AI systems hallucinate in regulated enviro
 - [BastCare 2026 Wrapped](__SITE_URL__/2026/): The BastCare and Bast AI 2026 Year in Review featuring the 56-second revue video, 15 App Store releases, 10 summary languages, transcripts kept on your iPhone, explainable summaries, and verified 2026 milestones.
 - [2026 ontology market](__SITE_URL__/market/): 44 companies that launched ontology, semantic-layer or source-linked knowledge-graph products, raised money to build them, or were acquired for them in 2026, with 15 confirmed rounds totaling $430.8M. Every entry links to its source.
 - [Demos](__SITE_URL__/demos/): Demo videos (admin console, knowledge manager, end-user view, healthcare ontology), and the BastCare captioned walkthrough. The Lucid Therapeutics demo is a pilot of Bast applied to Lucid Therapeutics' patient information.
-- [Claim-Level Source Grounding](__SITE_URL__/frames/claim-level-source-grounding/): Definition, internal structure, architectural invariants, and evaluation tests for claim-level AI output verification.
-- [Zero-Tolerance AI Output Architecture](__SITE_URL__/frames/zero-tolerance-ai-output-architecture/): Design principle for clinical, legal, and regulatory AI – three architectural tiers, why output interception meets a zero-tolerance threshold, and the measurable thresholds to test it.
-- [AI Reliability Frames](__SITE_URL__/frames/): Index of Bast's citable reference pages on AI output verification.
 - [FAQ](__SITE_URL__/faq/): Direct answers about Bast AI, BastCare, patents, the OEDIT grant, and the Vast.ai name confusion.
 - [Book a demo](__SITE_URL__/demo/): Book a 30-minute call to see BastCare run on your own data: the summary, the sources behind each key point, and the vault.
 - [The Ontological Rosetta Stone, Part I](__SITE_URL__/manifesto/): The opening of Beth Rudden's ontology manifesto.

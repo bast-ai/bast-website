@@ -1312,10 +1312,6 @@ h1 span {
   margin-top: 2.2rem;
 }
 
-.card-grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .card-grid-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -2540,7 +2536,6 @@ h1 span {
     min-height: 245px;
   }
 
-  .card-grid-2,
   .card-grid-3,
   .card-grid-4 {
     grid-template-columns: 1fr;
@@ -4735,32 +4730,7 @@ h1 span {
   }
 }
 
-/* Frame pages, FAQ, and team (GEO layer, 2026-08-28) */
-.frame-link {
-  margin: 28px auto 0;
-  max-width: 720px;
-  padding: 18px 22px;
-  background: var(--card-face);
-  border-radius: var(--radius);
-  box-shadow: var(--neu-raise-sm);
-}
-
-.frame-link p {
-  margin: 0;
-  font-size: var(--fs-body-sm);
-  color: var(--quiet);
-}
-
-.frame-link a {
-  color: var(--accent-text);
-  font-weight: var(--fw-semibold);
-}
-
-.section-plain .frame-link,
-.system-thesis .frame-link {
-  margin-top: 36px;
-}
-
+/* FAQ and About article pages */
 .frame-article {
   max-width: 880px;
   margin: 0 auto;
@@ -4794,11 +4764,6 @@ h1 span {
   letter-spacing: 0.02em;
 }
 
-.frame-meta .frame-id {
-  font-family: var(--font-mono);
-  font-size: 1.125rem;
-}
-
 .frame-article section {
   margin-top: 48px;
 }
@@ -4818,31 +4783,6 @@ h1 span {
 .frame-article p strong,
 .frame-article li strong {
   color: var(--ink);
-}
-
-.frame-definition {
-  margin: 0;
-  padding: 22px 26px;
-  background: var(--card-face);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  box-shadow: var(--neu-raise-sm);
-  color: var(--ink);
-  line-height: 1.65;
-}
-
-.frame-invariants {
-  display: grid;
-  gap: 14px;
-  padding-left: 22px;
-  margin: 0;
-}
-
-.table-scroll {
-  overflow-x: auto;
-  border-radius: var(--radius);
-  box-shadow: var(--neu-raise-sm);
-  background: var(--surface);
 }
 
 .frame-article table {
@@ -4887,17 +4827,6 @@ h1 span {
 .frame-article details[open] summary {
   border-bottom: 1px solid var(--line-subtle);
   margin-bottom: 8px;
-}
-
-.frame-cite .citation {
-  font-size: var(--fs-body-sm);
-}
-
-.frame-permalink code {
-  font-size: 1.125rem;
-  background: var(--card-face);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
 }
 
 .faq-list {
@@ -5995,61 +5924,6 @@ h1 span {
   line-height: 1.4;
 }
 
-.home-mcp-deeper {
-  margin-top: clamp(3.25rem, 6vw, 5rem);
-}
-
-.home-mcp-deeper-title {
-  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-
-.home-mcp-cards {
-  display: grid;
-  grid-template-columns: minmax(0, 420px);
-  gap: clamp(1.15rem, 2vw, 1.75rem);
-}
-
-.home-mcp-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 18rem;
-  margin: 0;
-  padding: clamp(1.75rem, 2.8vw, 2.5rem);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
-}
-
-.home-mcp-card .section-kicker {
-  color: var(--accent-text);
-}
-
-.home-mcp-card h3 {
-  max-width: 14em;
-  margin: 0.9rem 0 0.75rem;
-  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
-
-.home-mcp-card p {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1.25rem;
-  line-height: 1.45;
-}
-
-.home-mcp-card .card-link {
-  margin-top: auto;
-  padding-top: 1.5rem;
-  font-size: 1.125rem;
-}
-
 /* ---- Homepage next step ---- */
 .home-next h2 {
   font-weight: 600;
@@ -6217,14 +6091,6 @@ h1 span {
 
   .home-mcp {
     padding: clamp(2.25rem, 6vw, 3rem) 1.25rem;
-  }
-
-  .home-mcp-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .home-mcp-card {
-    min-height: 0;
   }
 }
 
