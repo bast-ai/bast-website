@@ -44,7 +44,9 @@ daily series, and no internal URLs, database names, or personal data.
 `scripts/check.mjs` validates the source file and the built
 `dist/assets/data/bastcare-metrics.json` against schema v2 on every build.
 
-No page loads the feed. The `/bastcare/` counter panel and the browser-side
+No page loads the feed. `scripts/build.mjs` writes the summary count and its
+Mountain Time date into the static HTML for the homepage and `/bastcare/`.
+The `/bastcare/` counter panel and the browser-side
 metrics loading stay removed.
 
 The private `growth_metrics` publisher job publishes the feed daily. Its single

@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { validateDownloadRedirect } from "./download-redirect.mjs";
+import { formatBastCareSummaryCounter } from "./bastcare-metrics-schema.mjs";
 
 const root = process.cwd();
 const srcDir = path.join(root, "src");
@@ -68,7 +69,13 @@ const marketProofHtml = `<div class="demo-proof demo-proof-market">
       </ul>
     </div>`;
 
+const bastcareSummaryCounter = formatBastCareSummaryCounter(
+  JSON.parse(await readFile(path.join(srcDir, "assets/data/bastcare-metrics.json"), "utf8")),
+);
+
 const replacements = new Map([
+  ["__BASTCARE_SUMMARIES_COUNT__", bastcareSummaryCounter.count],
+  ["__BASTCARE_SUMMARIES_UPDATED_DATE__", bastcareSummaryCounter.updatedDate],
   ["__DEMO_PROOF__", demoProofHtml],
   ["__MARKET_PROOF__", marketProofHtml],
   ["__BASTCARE_RATING_AVERAGE__", bastcareRating.average.toFixed(1)],

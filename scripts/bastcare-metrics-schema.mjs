@@ -82,3 +82,16 @@ export function assertBastCareMetricsV2(document, label) {
     throw new Error(`Invalid BastCare metrics schema v2 feed (${label}): ${errors.join("; ")}`);
   }
 }
+
+export function formatBastCareSummaryCounter(document, label = "src/assets/data/bastcare-metrics.json") {
+  assertBastCareMetricsV2(document, label);
+  return {
+    count: document.metrics.successfulSummaries.toLocaleString("en-US"),
+    updatedDate: new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Denver",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }).format(new Date(document.period.endsAt)),
+  };
+}
