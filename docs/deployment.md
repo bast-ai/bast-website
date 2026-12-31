@@ -37,20 +37,22 @@ Do not reuse the Beth Rudden site measurement id (`G-FL8JCB0PXZ`);
 
 ## BastCare public metrics
 
-`src/assets/data/bastcare-metrics.json` is served at
-`https://www.bast.ai/assets/data/bastcare-metrics.json`.
-`.github/workflows/bastcare-metrics.yml` refreshes it four times a day
-(`0 */6 * * *`) from production CareLoop and commits the file when the totals
-change. The API key is the repository secret `BASTCARE_METRICS_API_KEY`. It is
-not stored in this repo.
+`src/assets/data/bastcare-metrics.json` is a published JSON data feed, served at
+`https://www.bast.ai/assets/data/bastcare-metrics.json`. It uses schema v2 and
+carries one all-time count, `successfulSummaries`. It has no token totals, no
+daily series, and no internal URLs, database names, or personal data.
+`scripts/check.mjs` validates the source file and the built
+`dist/assets/data/bastcare-metrics.json` against schema v2 on every build.
 
-A push made with `GITHUB_TOKEN` does not start other workflows. After a
-metrics commit, this workflow dispatches Deploy (`workflow_dispatch` on
-`main`) and waits for it. That dispatch is how a metrics-only commit reaches
-www.bast.ai. Push and dispatch together are intentional, not a second cascade.
-`deploy.yml` also runs on a push to `main` from any other token, and on a
-manual run. There is no scheduled Deploy.
+No page loads the feed. The `/bastcare/` counter panel and the browser-side
+metrics loading stay removed.
 
-Turn off the old laptop/Duplo cron that ran `scripts/run-bastcare-metrics.sh`.
-That script remains for a manual run. See
-[decisions/2026-11-05-actions-cadence.md](./decisions/2026-11-05-actions-cadence.md).
+The private `growth_metrics` publisher job publishes the feed daily. Its single
+source of truth is `bastai_analytics.growth_metrics`. The job commits updates to
+`src/assets/data/bastcare-metrics.json` directly to `main` with a fine-grained
+GitHub token. That push triggers `.github/workflows/deploy.yml`, which builds
+and publishes the site.
+
+The old CareLoop collector (`scripts/collect-bastcare-metrics.py`,
+`scripts/run-bastcare-metrics.sh`) and `.github/workflows/bastcare-metrics.yml`
+are retired and removed.
