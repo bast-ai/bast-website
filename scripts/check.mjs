@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { isValidDownloadTarget, validateDownloadRedirect } from "./download-redirect.mjs";
+import { assertBastCareMetricsV2 } from "./bastcare-metrics-schema.mjs";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -546,7 +547,6 @@ for (const removed of [
   "assets/platform/admin-interaction-log.jpg",
   "assets/platform/admin-usage-analytics.jpg",
   "assets/bastcare/screens/sharing-settings-build-51.jpg",
-  "assets/data/bastcare-metrics.json",
   "assets/data/bastcare-reviews.json",
   "assets/bastcare-pilot-one-pager.pdf",
   "bastcare/architecture/bastcare-solution-architecture.pdf",
@@ -558,6 +558,34 @@ for (const removed of [
   let published = true;
   try { await exists(removed); } catch { published = false; }
   if (published) throw new Error("Removed Wave 1 file is still published: " + removed);
+}
+// BastCare metrics data feed (schema v2, successfulSummaries only). The source
+// file and the built copy must both exist and match schema v2 exactly.
+for (const [file, label] of [
+  [path.join(root, "src/assets/data/bastcare-metrics.json"), "src/assets/data/bastcare-metrics.json"],
+  [path.join(distDir, "assets/data/bastcare-metrics.json"), "dist/assets/data/bastcare-metrics.json"],
+]) {
+  let text;
+  try {
+    text = await readFile(file, "utf8");
+  } catch {
+    throw new Error(`BastCare metrics data feed is missing: ${label}`);
+  }
+  let document;
+  try {
+    document = JSON.parse(text);
+  } catch {
+    throw new Error(`BastCare metrics data feed is not valid JSON: ${label}`);
+  }
+  assertBastCareMetricsV2(document, label);
+}
+// The retired CareLoop metrics workflow stays deleted. The private
+// growth_metrics publisher commits the feed directly to main.
+try {
+  await access(path.join(root, ".github/workflows/bastcare-metrics.yml"));
+  throw new Error("Removed Wave 1 workflow is still present: .github/workflows/bastcare-metrics.yml");
+} catch (error) {
+  if (error && error.code !== "ENOENT") throw error;
 }
 assertExcludes(platformHtml, "/assets/platform/admin-interaction-log.jpg", "console left the platform page");
 assertExcludes(platformHtml, "/assets/platform/admin-usage-analytics.jpg", "console analytics left the platform page");
@@ -1952,6 +1980,17 @@ for (const file of await collectFiles(distDir)) {
   for (const file of await collectFiles(distDir)) {
     if (path.basename(file) === "download-redirect.json") {
       throw new Error("data/download-redirect.json must not be published");
+    }
+  }
+}
+
+// No browser code may load the metrics feed or render the removed counter panel.
+for (const file of await collectFiles(distDir)) {
+  if (!/\.(html|js)$/.test(file)) continue;
+  const contents = await readFile(file, "utf8");
+  for (const needle of ["bastcare-metrics.json", "initBastCareMetrics", "data-bastcare-metrics"]) {
+    if (contents.includes(needle)) {
+      throw new Error(`Browser-side BastCare metrics reference (${needle}) in ${path.relative(distDir, file)}`);
     }
   }
 }

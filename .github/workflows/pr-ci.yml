@@ -53,8 +53,5 @@ jobs:
           ROBOTS_META: "index, follow"
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID || 'G-0D3N068YJH' }}
 
-      - name: Run BastCare metrics checks
-        run: |
-          python3 -m unittest scripts/test_collect_bastcare_metrics.py
-          python3 -m unittest scripts/test_collect_bastcare_reviews.py
-          sh -n scripts/run-bastcare-metrics.sh
+      - name: Run BastCare review checks
+        run: python3 -m unittest scripts/test_collect_bastcare_reviews.py

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T09:40:00Z",
+  "period": {
+    "kind": "all-time",
+    "startsAt": null,
+    "endsAt": "2026-12-30T06:59:59Z"
+  },
+  "metrics": {
+    "successfulSummaries": 472
+  }
+}
