@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download BastCare – Be in the room.</title>
+<meta name="description" content="Free to download on iPhone. BastCare captures what happened, what matters, and what comes next at medical appointments.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.bast.ai/bastcare/">
+<link rel="icon" href="/assets/bast-logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Download BastCare – Be in the room.">
+<meta property="og:description" content="Free to download on iPhone. BastCare captures what happened, what matters, and what comes next at medical appointments.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bast.ai/download/">
+<meta property="og:site_name" content="Bast AI">
+<meta property="og:image" content="https://www.bast.ai/assets/og/bast-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bast logo with the headline Explainable Healthcare AI That Shows Its Work, and bast.ai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Download BastCare – Be in the room.">
+<meta name="twitter:description" content="Free to download on iPhone. BastCare captures what happened, what matters, and what comes next at medical appointments.">
+<meta name="twitter:image" content="https://www.bast.ai/assets/og/bast-share.png">
+<meta name="twitter:image:alt" content="Bast logo with the headline Explainable Healthcare AI That Shows Its Work, and bast.ai">
+<meta http-equiv="refresh" content="0; url=__DOWNLOAD_DEFAULT_URL__">
+<script>
+(function() {
+  const config = __DOWNLOAD_REDIRECT_CONFIG__;
+  const params = new URLSearchParams(window.location.search);
+  const campaign = params.get("c");
+  const target = campaign !== null && Object.prototype.hasOwnProperty.call(config.campaigns, campaign)
+    ? config.campaigns[campaign]
+    : config.defaultTarget;
+
+  function sanitize(value) {
+    if (!value || value.includes("@")) return "";
+    return value.replace(/[^A-Za-z0-9_-]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^[-_]+|[-_]+$/g, "")
+      .slice(0, 30)
+      .replace(/[-_]+$/g, "");
+  }
+
+  let ct = "";
+  for (const key of ["utm_campaign", "c", "utm_source"]) {
+    ct = sanitize(params.get(key));
+    if (ct) break;
+  }
+
+  let finalUrl = target;
+  const url = new URL(target);
+  if (ct && url.hostname === "apps.apple.com" && !url.searchParams.has("ct")) {
+    const extra = [];
+    if (!url.searchParams.has("mt")) extra.push("mt=8");
+    extra.push("ct=" + encodeURIComponent(ct));
+    const separator = !target.includes("?") ? "?" : (target.endsWith("?") || target.endsWith("&") ? "" : "&");
+    finalUrl = target + separator + extra.join("&");
+  }
+
+  document.querySelector('meta[http-equiv="refresh"]').setAttribute("content", "0; url=" + finalUrl);
+
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("download-bastcare").setAttribute("href", finalUrl);
+  });
+
+  window.location.replace(finalUrl);
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --surface: #efe9e0;
+    --text: #2c2620;
+    --hairline: rgba(44, 38, 32, 0.12);
+    --accent: #0090cc;
+    --button: #0078a8;
+    --link-text: #2c2620;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 18px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  main {
+    width: 100%;
+    max-width: 560px;
+    padding: 48px 32px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+  }
+  img { display: block; width: 120px; height: auto; margin-bottom: 32px; }
+  h1 { margin: 0 0 16px; font-size: 2rem; line-height: 1.2; font-weight: 600; }
+  p { margin: 0 0 32px; }
+  a { color: var(--link-text); font-weight: 500; text-underline-offset: 4px; }
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 12px 20px;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    background: var(--button);
+    color: var(--canvas);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+  .secondary { display: inline-block; padding: 8px 0; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 480px) { main { padding: 32px 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/bast-logo.svg" alt="Bast" width="120" height="40">
+  <h1>Download BastCare</h1>
+  <p>Free to download on iPhone. BastCare captures what happened, what matters, and what comes next at medical appointments.</p>
+  <a class="button" id="download-bastcare" href="__DOWNLOAD_DEFAULT_URL__">Download BastCare on the App Store</a>
+  <a class="secondary" href="https://www.bast.ai/bastcare/">Explore BastCare</a>
+</main>
+</body>
+</html>

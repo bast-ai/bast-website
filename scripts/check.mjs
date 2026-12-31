@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
+import { isValidDownloadTarget, validateDownloadRedirect } from "./download-redirect.mjs";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
 const requiredFiles = [
+  "download/index.html",
   "index.html",
   "principles.html",
   "manifesto/index.html",
@@ -1338,6 +1340,12 @@ for (const file of files) {
     }
     for (const match of contents.matchAll(/https:\/\/apps\.apple\.com\/[^"'\s)<]+/g)) {
       const url = match[0].replace(/&amp;/g, "&");
+      if (rel.split(path.sep).join("/") === "download/index.html") {
+        if (!isValidDownloadTarget(url)) {
+          throw new Error(`Invalid BastCare download URL in ${rel}: ${match[0]}`);
+        }
+        continue;
+      }
       if (/eventid/i.test(decodeURIComponent(url.replace(/%(?![0-9a-f]{2})/gi, "%25")))) {
         throw new Error(`Ended App Store event link (eventid) in ${rel}: ${match[0]}`);
       }
@@ -1909,6 +1917,41 @@ for (const file of await collectFiles(distDir)) {
   for (const route of ["architecture", "delivery", "evidence", "demo"]) {
     if (contents.includes(`/platform/${route}`)) {
       throw new Error(`Link to removed /platform/${route}/ in ${path.relative(distDir, file)}`);
+    }
+  }
+}
+
+// /download/: canonical BastCare download link (data/download-redirect.json).
+{
+  const downloadConfig = validateDownloadRedirect(
+    JSON.parse(await readFile(path.join(root, "data/download-redirect.json"), "utf8")),
+  );
+  const downloadHtml = await readFile(path.join(distDir, "download/index.html"), "utf8");
+  const escapeDownload = (value) => String(value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const defaultDownload = escapeDownload(downloadConfig.defaultTarget);
+  assertIncludes(downloadHtml, `<meta http-equiv="refresh" content="0; url=${defaultDownload}">`, "download redirect fallback");
+  assertIncludes(downloadHtml, `id="download-bastcare" href="${defaultDownload}"`, "download button");
+  assertIncludes(downloadHtml, '<meta name="robots" content="noindex">', "download page stays out of the index");
+  assertIncludes(downloadHtml, '<link rel="canonical" href="https://www.bast.ai/bastcare/">', "download page canonical");
+  assertIncludes(downloadHtml, '<meta property="og:url" content="https://www.bast.ai/download/">', "download share URL");
+  assertIncludes(downloadHtml, "window.location.replace(finalUrl)", "download script redirect");
+  assertExcludes(downloadHtml, "__DOWNLOAD_", "download build tokens");
+  assertExcludes(downloadHtml, "6830210433", "expired App Store event on download page");
+  assertExcludes(downloadHtml, "https://apps.apple.com/app/bastcare", "incorrect App Store URL on download page");
+  assertExcludes(downloadHtml, "googletagmanager", "analytics on download redirect");
+  assertExcludes(downloadHtml, "analytics-consent", "analytics script on download redirect");
+  assertExcludes(sitemapXml, "/download/", "download redirect stays out of the sitemap");
+  const injected = downloadHtml.match(/const config = (.*);/);
+  const published = injected ? JSON.parse(injected[1]) : null;
+  validateDownloadRedirect(published);
+  if (published.defaultTarget !== downloadConfig.defaultTarget ||
+      JSON.stringify(published.campaigns) !== JSON.stringify(downloadConfig.campaigns)) {
+    throw new Error("/download/ does not match data/download-redirect.json");
+  }
+  for (const file of await collectFiles(distDir)) {
+    if (path.basename(file) === "download-redirect.json") {
+      throw new Error("data/download-redirect.json must not be published");
     }
   }
 }

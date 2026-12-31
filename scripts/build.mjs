@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { validateDownloadRedirect } from "./download-redirect.mjs";
 
 const root = process.cwd();
 const srcDir = path.join(root, "src");
@@ -170,5 +171,22 @@ await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });
 await cp(srcDir, distDir, { recursive: true });
 await walk(distDir);
+
+// One canonical App Store download link. The config stays outside src/, and
+// changing data/download-redirect.json updates the redirect and fallback link.
+{
+  const downloadConfig = validateDownloadRedirect(
+    JSON.parse(await readFile(path.join(root, "data/download-redirect.json"), "utf8")),
+  );
+  const downloadPath = path.join(distDir, "download/index.html");
+  const downloadJson = JSON.stringify({
+    defaultTarget: downloadConfig.defaultTarget,
+    campaigns: downloadConfig.campaigns,
+  }).replace(/</g, "\\u003c");
+  const downloadHtml = await readFile(downloadPath, "utf8");
+  await writeFile(downloadPath, downloadHtml
+    .split("__DOWNLOAD_REDIRECT_CONFIG__").join(downloadJson)
+    .split("__DOWNLOAD_DEFAULT_URL__").join(htmlEscape(downloadConfig.defaultTarget)));
+}
 
 console.log(`Built ${path.relative(root, distDir)} for ${siteEnv} with assets ${assetVersion}`);

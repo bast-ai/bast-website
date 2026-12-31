@@ -27,6 +27,19 @@ pnpm preview
 
 Then open `http://localhost:8080`.
 
+## BastCare download link
+
+`https://www.bast.ai/download/` opens BastCare in the App Store.
+`data/download-redirect.json` sets the destination: edit `defaultTarget` to
+change it for every visitor, or set `campaigns` to map a name such as
+`"caregiver"` to another BastCare App Store URL for `/download/?c=caregiver`.
+Verify the new App Store URL before deploying through `main`.
+
+`utm_campaign`, `c`, or `utm_source` (in that order) is forwarded to Apple as
+`ct`. For App Store Connect campaign analytics, include Bast's provider token
+(`pt`) from an App Store Connect campaign link in the configured destination.
+The download page itself loads no analytics.
+
 ## Analytics
 
 Analytics are opt-in. GA4 does not load unless a visitor chooses "Allow
