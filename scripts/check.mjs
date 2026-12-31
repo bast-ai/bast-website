@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { isValidDownloadTarget, validateDownloadRedirect } from "./download-redirect.mjs";
-import { assertBastCareMetricsV2 } from "./bastcare-metrics-schema.mjs";
+import { assertBastCareMetricsV2, formatBastCareSummaryCounter } from "./bastcare-metrics-schema.mjs";
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -1935,6 +1935,31 @@ for (const file of await collectFiles(distDir)) {
     if (contents.includes(needle)) {
       throw new Error(`Browser-side BastCare metrics reference (${needle}) in ${path.relative(distDir, file)}`);
     }
+  }
+}
+
+{
+  const summaryCounter = formatBastCareSummaryCounter(
+    JSON.parse(await readFile(path.join(root, "src/assets/data/bastcare-metrics.json"), "utf8")),
+  );
+  for (const rel of ["index.html", "bastcare/index.html"]) {
+    const html = await readFile(path.join(distDir, rel), "utf8");
+    for (const placeholder of ["__BASTCARE_SUMMARIES_COUNT__", "__BASTCARE_SUMMARIES_UPDATED_DATE__"]) {
+      assertExcludes(html, placeholder, "unreplaced " + placeholder + " in dist/" + rel);
+    }
+    assertIncludes(html, summaryCounter.count, "BastCare summary count in dist/" + rel);
+    assertIncludes(
+      html,
+      '<p class="summary-counter-value">' + summaryCounter.count + "</p>",
+      "built BastCare summary counter in dist/" + rel,
+    );
+    assertIncludes(
+      html,
+      '<p class="summary-counter-date">Updated daily (through <span class="summary-counter-day">' + summaryCounter.updatedDate + "</span>).</p>",
+      "built BastCare summary counter date in dist/" + rel,
+    );
+    const section = html.match(/<section class="summary-counter-section"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assertIncludes(section, 'href="/download/"', "BastCare summary counter download link in dist/" + rel);
   }
 }
 

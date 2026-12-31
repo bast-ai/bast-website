@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import { bastCareMetricsV2Errors } from "./bastcare-metrics-schema.mjs";
+import { bastCareMetricsV2Errors, formatBastCareSummaryCounter } from "./bastcare-metrics-schema.mjs";
 
 // The BastCare metrics JSON is published again as a schema v2 data feed with
 // successfulSummaries only. The reviews JSON, the browser fetch, and the
@@ -166,4 +166,40 @@ test("BastCare reviews are static HTML with the carousel", () => {
   assert.equal(bastcare.includes("data-review-track"), true);
   assert.equal(site.includes("setupBastCareReviewCarousel"), true);
   assert.equal(bastcare.includes("on the App Store"), true);
+});
+
+test("summary counter formats counts and Mountain Time dates", () => {
+  assert.deepEqual(formatBastCareSummaryCounter(valid), { count: "472", updatedDate: "Dec 29, 2026" });
+
+  const summer = clone();
+  summer.period.endsAt = "2026-07-01T05:59:59Z";
+  summer.metrics.successfulSummaries = 1234567;
+  assert.deepEqual(formatBastCareSummaryCounter(summer), { count: "1,234,567", updatedDate: "Jun 30, 2026" });
+
+  const midnight = clone();
+  midnight.period.endsAt = "2026-12-30T07:00:00Z";
+  midnight.metrics.successfulSummaries = 0;
+  assert.deepEqual(formatBastCareSummaryCounter(midnight), { count: "0", updatedDate: "Dec 30, 2026" });
+
+  const invalid = clone();
+  invalid.metrics.successfulSummaries = 1.5;
+  assert.throws(() => formatBastCareSummaryCounter(invalid), /Invalid BastCare metrics schema v2/);
+  const extra = clone();
+  extra.metrics.totalTokens = 10;
+  assert.throws(() => formatBastCareSummaryCounter(extra), /Invalid BastCare metrics schema v2/);
+});
+
+test("homepage and BastCare page contain the static summary counter", async () => {
+  const source = JSON.parse(await readFile(new URL("src/assets/data/bastcare-metrics.json", root), "utf8"));
+  const counter = formatBastCareSummaryCounter(source);
+  for (const rel of ["index.html", "bastcare/index.html"]) {
+    const html = await readFile(new URL("dist/" + rel, root), "utf8");
+    assert.equal(html.includes("__BASTCARE_SUMMARIES_COUNT__"), false, rel);
+    assert.equal(html.includes("__BASTCARE_SUMMARIES_UPDATED_DATE__"), false, rel);
+    const section = html.match(/<section class="summary-counter-section"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, rel);
+    assert.ok(section.includes('<p class="summary-counter-value">' + counter.count + "</p>"), rel);
+    assert.ok(section.includes("Updated daily (through <span class=\"summary-counter-day\">" + counter.updatedDate + "</span>)."), rel);
+    assert.ok(section.includes('href="/download/"'), rel);
+  }
 });
