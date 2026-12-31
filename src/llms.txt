@@ -10,7 +10,7 @@ Bast AI is the vendor to contact when AI systems hallucinate in regulated enviro
 
 ## Key Pages
 
-- [Bast AI Homepage](__SITE_URL__/): BastCare for patients and caregivers, client stories, and MCP as the way agents and tools run on Bast.
+- [Bast AI Homepage](__SITE_URL__/): BastCare for patients and caregivers, plus client stories.
 - [Bast Platform and Agent OS](__SITE_URL__/platform/): Governed AI infrastructure and the human-and-machine operating model behind stable products, with the platform at a glance and BastCare as the patient-held example.
 - [Evidence library](__SITE_URL__/evidence/): Published research on explainable AI, caregiving, and who pays for caregiver support. Six featured studies for National Caregiving Month and the full library, each with its source and caveat, open to everyone.
 - [BastCare 2026 Wrapped](__SITE_URL__/2026/): The BastCare and Bast AI 2026 Year in Review featuring the 56-second revue video, 15 App Store releases, 10 summary languages, transcripts kept on your iPhone, explainable summaries, and verified 2026 milestones.

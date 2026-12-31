@@ -5900,30 +5900,6 @@ h1 span {
   margin-top: 0.5rem;
 }
 
-.home-mcp {
-  margin-top: clamp(4.5rem, 9vw, 7rem);
-  padding: clamp(3.25rem, 7vw, 5.5rem) clamp(1.75rem, 4vw, 3.5rem);
-  border-radius: 24px;
-  background: var(--surface);
-}
-
-.home-page .home-mcp h2 {
-  max-width: 11em;
-  margin: 0.7rem 0 1.25rem;
-  font-size: var(--fs-display);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-
-.home-mcp-lede {
-  max-width: 34rem;
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  line-height: 1.4;
-}
-
 /* ---- Homepage next step ---- */
 .home-next h2 {
   font-weight: 600;
@@ -6087,10 +6063,6 @@ h1 span {
 
   .home-stories .story-grid {
     grid-template-columns: 1fr;
-  }
-
-  .home-mcp {
-    padding: clamp(2.25rem, 6vw, 3rem) 1.25rem;
   }
 }
 
