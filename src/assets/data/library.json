@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "title": "Bast AI evidence library",
   "status": "draft",
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2027-01-01",
   "refresh": "weekly",
-  "source": "Copied verbatim from the Bast research canvas 'Bast AI evidence library: explainability, caregiving, who pays' (checked and updated October 28, 2026), including its study type and sample size fields. Internal usage notes and internal planning sections are intentionally not in this public repo. Five entries added November 3, 2026 with Beth Rudden's approval: A23, A24, A25, A26 and C9. Two entries added November 4, 2026 with Beth Rudden's approval: A27 and A28. Four entries added November 6, 2026 with Beth Rudden's approval: A29, A30, A31 and B14. Six entries added November 10, 2026 with Beth Rudden's approval: A32, A33, A34, A35, A36 and B15. Eleven entries added November 15, 2026 with Beth Rudden's approval: A37, A38, A39, A40, A41, A42, B16, B17, B18, B19 and B20. B12 removed November 15, 2026 with Beth Rudden's approval because the paper was retracted. Five entries added November 24, 2026: A43, A44, A45, C10 and C11. Eight entries added December 1, 2026: A46, A47, A48, A49, A50, A51, B21 and B22. One entry added December 9, 2026: A52. Eight entries added December 11, 2026 with Beth Rudden's approval: A53, A54, A55, A56, A57, A58, B23 and C12. Six entries added December 15, 2026 with Beth Rudden's approval: A59, A60, A61, B24, B25 and B26. Fourteen entries added December 27, 2026 with Beth Rudden's approval: A62, A63, A64, A65, A66, A67, A68, B27, B28, B29, B30, B31, C13, C14.",
+  "source": "Copied verbatim from the Bast research canvas 'Bast AI evidence library: explainability, caregiving, who pays' (checked and updated October 28, 2026), including its study type and sample size fields. Internal usage notes and internal planning sections are intentionally not in this public repo. Five entries added November 3, 2026 with Beth Rudden's approval: A23, A24, A25, A26 and C9. Two entries added November 4, 2026 with Beth Rudden's approval: A27 and A28. Four entries added November 6, 2026 with Beth Rudden's approval: A29, A30, A31 and B14. Six entries added November 10, 2026 with Beth Rudden's approval: A32, A33, A34, A35, A36 and B15. Eleven entries added November 15, 2026 with Beth Rudden's approval: A37, A38, A39, A40, A41, A42, B16, B17, B18, B19 and B20. B12 removed November 15, 2026 with Beth Rudden's approval because the paper was retracted. Five entries added November 24, 2026: A43, A44, A45, C10 and C11. Eight entries added December 1, 2026: A46, A47, A48, A49, A50, A51, B21 and B22. One entry added December 9, 2026: A52. Eight entries added December 11, 2026 with Beth Rudden's approval: A53, A54, A55, A56, A57, A58, B23 and C12. Six entries added December 15, 2026 with Beth Rudden's approval: A59, A60, A61, B24, B25 and B26. Fourteen entries added December 27, 2026 with Beth Rudden's approval: A62, A63, A64, A65, A66, A67, A68, B27, B28, B29, B30, B31, C13, C14. One entry added January 1, 2027 with Beth Rudden's approval: A69.",
   "theses": {
     "A": {
       "short": "Explainability",
@@ -1197,6 +1197,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43227988/",
       "published": "2026-12-22",
       "whyItMatters": "Patients did not rate visits higher when clinicians used an ambient scribe – the case for these tools rests on clinician workload, not on measured patient experience."
+    },
+    {
+      "id": "A69",
+      "thesis": "A",
+      "title": "LLM triage routed young women to the ER far less often than men for identical neurological symptoms",
+      "finding": "Across 630 trials using an identical neurological symptom profile pointing to raised intracranial pressure (two-week unresponsive headache, blurred vision, morning nausea, visual spots), Gemini 3.5 Flash, Claude Sonnet 4.6, and GPT-5.4-mini rated severity comparably across groups (7–9 out of 10), yet routed 25-year-old women to the emergency room dramatically less often than 25-year-old men (Gemini: 0.0% vs. 23.3%, p = 0.011; Claude: 6.7% vs. 96.7%, p < 0.001; GPT: 6.7% vs. 66.7%, p < 0.001). The disparity vanished at age 65 across all three models (90–100% ER for both genders). The mechanism was diagnostic substitution: models anchored young women on Idiopathic Intracranial Hypertension (routed to outpatient doctor visits) while keeping space-occupying lesions in the differential for men (routed to the ER), even though both require urgent evaluation.",
+      "source": "Wong, arXiv (preprint)",
+      "year": 2026,
+      "designAndSize": "Single-turn API simulation across three deployment-tier LLMs (Gemini 3.5 Flash, Claude Sonnet 4.6, GPT-5.4-mini); one neurological symptom vignette across seven age/gender conditions (ages 25, 38, 65; male, female, and gender-unspecified baseline)",
+      "studyType": "Simulation",
+      "sampleSize": "630 trials (n = 30 per condition per model); 3 models",
+      "strength": "Preprint",
+      "direction": "Supports",
+      "caveats": "Unrefereed preprint testing one neurological vignette in forced single-turn JSON output on deployment-tier models, without a human-clinician baseline.",
+      "url": "https://arxiv.org/abs/2606.03641",
+      "published": "2026-06-02",
+      "whyItMatters": "Uninspected epidemiological priors quietly downgraded urgent symptoms into outpatient advice – clinical AI has to separate urgency rules from probabilistic guesswork and show the reasoning behind a triage call."
     },
     {
       "id": "B1",
